@@ -21,17 +21,22 @@ export default function Home() {
       <Link className="header-cta" href="/book">Reserve your jump <span>↗</span></Link>
     </header>
 
-    <section className="hero">
-      <div className="hero-photo" />
-      <div className="hero-overlay" />
-      <div className="hero-inner">
-        <p className="eyebrow"><i/> SHIVPURI · RISHIKESH · HIMALAYAS</p>
-        <h1>THE EDGE<br/>OF <em>ORDINARY.</em></h1>
-        <p className="hero-sub">Some places change your perspective.<br/>Some moments change your story.</p>
-        <div className="hero-buttons"><Link href="#experiences" className="btn btn-orange">Find your jump <b>↗</b></Link><Link href="#the-day" className="hero-text-link">Explore the experience ↓</Link></div>
-        <div className="hero-bottom"><span>AN ADVENTURE ABOVE THE GANGA VALLEY</span><span>30° 07' N · RISHIKESH, INDIA</span></div>
+    <section className="hero hero-banner" aria-label="Jumping.in bungee experiences in Rishikesh">
+      <Image
+        src="/images/jumping-home-hero.webp"
+        alt="Illustrative scenic view of Rishikesh with the Ganga, temples and a bungee tower. The scene is a representative visualization and does not depict an actual existing tower or jump site."
+        width={1536}
+        height={512}
+        priority
+        sizes="100vw"
+        className="hero-banner-image"
+      />
+      <Link href="#experiences" className="hero-banner-hotspot" aria-label="Explore bungee jump experiences" />
+      <div className="hero-mobile-cta">
+        <p>FEEL THE RUSH. <em>LIVE THE ADVENTURE.</em></p>
+        <span>Two unforgettable bungee experiences in Rishikesh.</span>
+        <Link href="#experiences" className="btn btn-orange">Explore jumps <b>↗</b></Link>
       </div>
-      <div className="hero-side">MAKE THE MOMENT YOURS</div>
     </section>
 
     <section className="intro-band"><p>NOT A CHECKLIST DESTINATION.</p><h2>A memory you can <em>feel.</em></h2><span>Leave the familiar behind. Take home a story worth telling.</span></section>
