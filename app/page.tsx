@@ -50,7 +50,7 @@ export default function Home() {
       <header className="site-header">
         <Link href="/" className="brand" aria-label="Jumping.in home">
           <Image
-            src="/images/jumping-logo.png"
+            src="/images/jumping-logo.webp"
             alt="Jumping.in logo"
             width={220}
             height={110}
@@ -217,7 +217,7 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-top">
           <Image
-            src="/images/jumping-logo.png"
+            src="/images/jumping-logo.webp"
             alt="Jumping.in"
             width={190}
             height={95}
