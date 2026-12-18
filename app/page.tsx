@@ -32,17 +32,11 @@ export default function Home() {
         className="hero-banner-image"
       />
       <Link href="#experiences" className="hero-banner-hotspot" aria-label="Explore bungee jump experiences" />
-      <div className="hero-mobile-cta">
-        <p>FEEL THE RUSH. <em>LIVE THE ADVENTURE.</em></p>
-        <span>Two unforgettable bungee experiences in Rishikesh.</span>
-        <Link href="#experiences" className="btn btn-orange">Explore jumps <b>↗</b></Link>
-      </div>
+      
     </section>
 
-    <section className="intro-band"><p>NOT A CHECKLIST DESTINATION.</p><h2>A memory you can <em>feel.</em></h2><span>Leave the familiar behind. Take home a story worth telling.</span></section>
-
     <section className="experiences section" id="experiences">
-      <div className="section-top"><div><p className="kicker">CHOOSE YOUR ALTITUDE <span>01 / EXPERIENCES</span></p><h2>Two ways to<br/><em>meet the moment.</em></h2></div><p className="section-lead">Pick the leap that feels right. We’ll help you with the details before your visit.</p></div>
+      <div className="section-top"><div><p className="kicker">THE JUMP EXPERIENCES</p><h2>Choose your <em>jump.</em></h2></div><p className="section-lead">Pick the leap that feels right. We’ll help you with the details before your visit.</p></div>
       <div className="experience-grid">{experiences.map((item) => <article className="experience-card" key={item.number}>
         <Link href={item.href} className="experience-image"><Image src={item.image} alt={item.name + ' experience'} fill sizes="(max-width: 800px) 100vw, 50vw" priority={item.number === '01'} /><span className="experience-number">{item.number}</span><span className="image-tag">{item.tag}</span><span className="image-arrow">↗</span></Link>
         <div className="experience-info"><div><p className="kicker">BUNGEE JUMP · SHIVPURI</p><h3>{item.name}</h3><p>{item.copy}</p><strong className="included">✓ {item.note}</strong></div><div className="price-block"><small>PER PERSON</small><b>{item.price}</b><Link href={item.href}>View experience ↗</Link></div></div>
