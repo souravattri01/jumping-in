@@ -94,3 +94,117 @@
  .trust-strip{gap:14px}
  .final-cta{min-height:300px}
 }
+
+
+/* JUMPING.IN — Modern minimal / black, graphite & silver visual system */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+ --orange:#c4cbd3;--ink:#f3f5f7;--paper:#0b0e12;--muted:#929ba6;--line:#303741;
+ --silver:#c4cbd3;--graphite:#151a20;--deep:#090c10;
+}
+html{background:var(--deep);scroll-padding-top:78px}
+body{background:var(--deep);color:var(--ink);font-family:'DM Sans',sans-serif}
+a{color:inherit}
+.header{height:76px;padding:0 6%;background:rgba(10,13,17,.96);border-bottom:1px solid #252b33;backdrop-filter:blur(14px)}
+.brand{width:136px}
+.brand img{filter:grayscale(1) brightness(0) invert(1);opacity:.94}
+.header nav{gap:34px;color:#c3c9d0;font-size:10px;letter-spacing:.12em}
+.header nav a:hover,.under-link:hover{color:#fff}
+.header-cta{color:#f4f6f8;border-bottom:1px solid #aeb7c1}
+.header-cta span{color:#c4cbd3}
+.hero-banner{background:#090d12;border-bottom:1px solid #252c35}
+.hero-banner-image{object-fit:cover;object-position:center}
+.hero-banner-hotspot:focus-visible{outline-color:#e8edf2}
+.section{background:#0b0e12;color:#f3f5f7}
+.section-top{margin-bottom:36px}
+.kicker{color:#9da6b1;font-family:'Manrope',sans-serif;font-size:9px;font-weight:700;letter-spacing:.16em}
+.kicker span{color:#d4dae1}
+.section h2,.landscape-copy h2,.safety-content h2,.final-cta h2{
+ font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.055em;text-transform:none;line-height:.98;color:#f4f6f8
+}
+em{font-style:normal;color:#c4cbd3}
+.section-lead{color:#a6afb9;font-size:13px;line-height:1.8}
+.experience-grid{gap:22px}
+.experience-card{background:#151a20;border:1px solid #2b323b;transition:border-color .25s,transform .25s}
+.experience-card:hover{border-color:#8994a1;transform:translateY(-3px)}
+.experience-image{height:330px;background:#202832}
+.experience-image:after{background:linear-gradient(0deg,rgba(5,8,12,.65),transparent 58%)}
+.experience-number{font:700 26px 'Space Grotesk',sans-serif;color:#fff}
+.image-tag{background:rgba(12,16,21,.78);border:1px solid #8e99a6;color:#e5e9ee;padding:8px 11px;letter-spacing:.12em}
+.image-arrow{color:#fff}
+.experience-info{padding:23px}
+.experience-info .kicker{color:#9da6b1}
+.experience-info h3{font:700 27px 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:-.035em;color:#f4f6f8}
+.experience-info p:not(.kicker){color:#aab2bc;font-size:12px;line-height:1.75}
+.included{color:#d4dae1;font-size:11px}
+.price-block small{color:#929ca7}
+.price-block b{font:700 31px 'Space Grotesk',sans-serif;color:#fff}
+.price-block a{color:#e3e8ed;border-color:#aab3bd;font-size:10px}
+.price-note{color:#929ca7}
+.landscape-section{background:#151a20;color:#f4f6f8}
+.landscape-image{filter:saturate(.72) contrast(1.04)}
+.landscape-copy .kicker,.safety-content .kicker{color:#a5aeb8}
+.landscape-copy>p:not(.kicker),.safety-content>p:not(.kicker){color:#b2bac4}
+.under-link{color:#edf0f3;border-color:#9ba5b0}
+.journey{background:#10151b}
+.steps{border-color:#343c46}
+.step{border-color:#343c46}
+.step>span{font:600 23px 'Space Grotesk',sans-serif;color:#aeb8c3}
+.step h3{font:600 19px 'Space Grotesk',sans-serif;text-transform:none;color:#f0f3f6}
+.step p{color:#a5aeb8;font-size:11px}
+.safety-section{background:#151a20;color:#f4f6f8}
+.safety-photo{filter:saturate(.68) contrast(1.06)}
+.safety-content ul{color:#c3cad2}
+.safety-content small{color:#929ca7}
+.trust-strip{background:#c4cbd3;color:#10151b;padding:25px 8%}
+.trust-strip b{font:700 24px 'Space Grotesk',sans-serif}
+.trust-strip span{font-size:11px;font-weight:600}
+.faq{background:#0b0e12}
+.faq-list{border-color:#343c46}
+.faq-list details{border-color:#343c46}
+.faq-list summary{font:600 18px 'Space Grotesk',sans-serif;text-transform:none;color:#f0f3f6}
+.faq-list summary span{color:#c4cbd3}
+.faq-list details p{color:#aab3bd}
+.final-cta{background:#10151b}
+.final-cta-image{filter:saturate(.65) contrast(1.08)}
+.final-cta:after{background:linear-gradient(90deg,rgba(5,8,12,.92),rgba(5,8,12,.34))}
+.final-cta-copy .kicker{color:#d0d6dd}
+.btn,.btn-orange{background:#d5dbe2;color:#10151b;border:1px solid #d5dbe2;border-radius:2px;font:700 10px 'Manrope',sans-serif;letter-spacing:.1em;transition:background .2s,color .2s}
+.btn:hover,.btn-orange:hover{background:transparent;color:#fff}
+.btn-orange b{color:inherit}
+.footer{background:#080b0f;color:#eef1f4;border-top:1px solid #252c35}
+.footer-main p,.footer-main a,.footer-main span{color:#aab3bd}
+.footer-main h4{color:#e2e7ec}
+.footer-main img{filter:grayscale(1) brightness(0) invert(1);opacity:.94}
+.footer-bottom{border-color:#252c35;color:#89939f}
+.price-block a:hover,.footer-main a:hover{color:#fff}
+.inner-hero{background:#10151b;color:#f4f6f8}
+.inner-hero .kicker{color:#aab3bd}
+.inner-hero h1{font:700 clamp(48px,6vw,76px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.05em;text-transform:none}
+.inner-hero p{color:#b4bdc7}
+.content-page{color:#e9edf1}
+.content-page h2{font:700 28px 'Space Grotesk',sans-serif;text-transform:none;color:#f4f6f8}
+.content-page p,.content-page li{color:#b0bac4}
+.content-page .notice{background:#1a2028;border-left:2px solid #aeb8c3;color:#e1e6eb}
+.booking-form{background:#151a20;border:1px solid #303843;color:#f2f5f8}
+.booking-form label{color:#cbd2da}
+.booking-form input,.booking-form select,.booking-form textarea{background:#0d1116;border:1px solid #3b4550;color:#f2f5f8}
+.booking-aside{background:#090d12;border:1px solid #303843;color:#f4f6f8}
+.booking-aside p{color:#b1bac4}
+.booking-aside h3{font:600 26px 'Space Grotesk',sans-serif;text-transform:none}
+.booking-aside a{color:#d5dbe2}
+@media(max-width:850px){
+ .header{height:68px;padding:0 5%}
+ .section{padding:58px 6%}
+ .section-top{margin-bottom:27px}
+ .experience-image{height:290px}
+ .landscape-copy,.safety-content{padding:48px 7%}
+ .trust-strip{padding:22px 6%}
+ .footer{background:#080b0f}
+}
+@media(max-width:480px){
+ .experience-image{height:245px}
+ .experience-info h3{font-size:24px}
+ .section h2,.landscape-copy h2,.safety-content h2{font-size:38px}
+ .header-cta{font-size:8px}
+}
