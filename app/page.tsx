@@ -212,6 +212,14 @@ export default function Home() {
           ₹5,499 for the 230-metre experience. Prices and availability should
           be reconfirmed with the operating team before payment.
         </p>
+        <h3>Comparing the highest bungee jumping in India?</h3>
+        <p>
+          When comparing the highest bungee jumping in India, check the
+          documented jump height, operating company, eligibility rules and
+          current booking details. Jumping.in lists a 230-metre experience in
+          Shivpuri; confirm its measured height and any national ranking with
+          the operator before relying on a superlative claim.
+        </p>
       </section>
 
       <footer className="footer">
