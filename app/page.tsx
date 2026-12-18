@@ -136,10 +136,7 @@ export default function Home() {
                 <div className="card-buy">
                   <span className="price-label">STARTING AT</span>
                   <strong>{item.price}</strong>
-                  <a
-                    href={`mailto:hello@jumping.in?subject=${encodeURIComponent(`Enquiry: ${item.name}`)}`}
-                    aria-label={`Enquire about ${item.name}`}
-                  >
+                  <a href="#location" aria-label={`View visit details for ${item.name}`}>
                     ↗
                   </a>
                 </div>
@@ -239,7 +236,7 @@ export default function Home() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} JUMPING.IN</span>
           <span>SHIVPURI · RISHIKESH · INDIA</span>
-          <a href="mailto:hello@jumping.in">CONTACT ↗</a>
+          <a href="#location">VISIT DETAILS ↗</a>
         </div>
       </footer>
     </main>
