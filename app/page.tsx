@@ -16,7 +16,7 @@ const faqs = [
 export default function Home() {
   return <main>
     <header className="header">
-      <Link href="/" className="brand"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={190} height={90} priority /></Link>
+      <Link href="/" className="brand brand-wordmark" aria-label="Jumping.in home"><span className="brand-name">Jumping<span className="brand-dot">.</span><span className="brand-in">in</span></span></Link>
       <nav><a href="#experiences">Experiences</a><a href="#the-day">Your day</a><a href="#safety">Safety</a><a href="#faq">FAQs</a></nav>
       <Link className="header-cta" href="/book">Reserve your jump <span>↗</span></Link>
     </header>
@@ -58,6 +58,6 @@ export default function Home() {
 
     <section className="final-cta"><div className="final-cta-image"/><div className="final-cta-copy"><p className="kicker">YOUR NEXT STORY STARTS HERE</p><h2>Ready to<br/><em>feel alive?</em></h2><Link href="/book" className="btn btn-orange">Request a booking <b>↗</b></Link></div></section>
 
-    <footer className="footer"><div className="footer-main"><div><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={175} height={85}/><p>Find your edge. Make the moment yours.</p></div><div><h4>EXPLORE</h4><Link href="/experiences/230-metre-bungee-jump">230-Metre Bungee</Link><Link href="/experiences/55-metre-bungee-jump">55-Metre Bungee</Link><Link href="/safety">Safety information</Link><Link href="/book">Booking request</Link></div><div><h4>GET IN TOUCH</h4><a href="tel:+917889587969">+91 78895 87969</a><a href="mailto:indiajumping.in@gmail.com">indiajumping.in@gmail.com</a><span>Shivpuri, Rishikesh, Uttarakhand</span><a href="https://wa.me/917889587969" target="_blank" rel="noreferrer">WhatsApp us ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} JUMPING.IN</span><span>BOOKING IS SUBJECT TO OPERATOR CONFIRMATION</span><span>RISHIKESH · INDIA</span></div></footer>
+    <footer className="footer"><div className="footer-main"><div><Link href="/" className="footer-wordmark" aria-label="Jumping.in home">Jumping<span>.</span><i>in</i></Link><p>Find your edge. Make the moment yours.</p></div><div><h4>EXPLORE</h4><Link href="/experiences/230-metre-bungee-jump">230-Metre Bungee</Link><Link href="/experiences/55-metre-bungee-jump">55-Metre Bungee</Link><Link href="/safety">Safety information</Link><Link href="/book">Booking request</Link></div><div><h4>GET IN TOUCH</h4><a href="tel:+917889587969">+91 78895 87969</a><a href="mailto:indiajumping.in@gmail.com">indiajumping.in@gmail.com</a><span>Shivpuri, Rishikesh, Uttarakhand</span><a href="https://wa.me/917889587969" target="_blank" rel="noreferrer">WhatsApp us ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} JUMPING.IN</span><span>BOOKING IS SUBJECT TO OPERATOR CONFIRMATION</span><span>RISHIKESH · INDIA</span></div></footer>
   </main>;
 }
