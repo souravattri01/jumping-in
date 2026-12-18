@@ -6,11 +6,11 @@ const siteUrl = 'https://jumping.in';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Bungee Jumping in Rishikesh | Jumping.in',
+    default: 'Bungee Jumping in Rishikesh | Prices & Experiences',
     template: '%s | Jumping.in',
   },
   description:
-    'Explore bungee jumping in Rishikesh, Shivpuri. Compare jump experiences, check prices starting at ₹1,999, and enquire about your adventure with Jumping.in.',
+    'Explore the best bungee jumping in Rishikesh at Shivpuri. Compare 55m and listed 230m jumps, check prices from ₹1,999, and enquire with Jumping.in.',
   keywords: [
     'bungee jumping in Rishikesh',
     'best bungee jumping in Rishikesh',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: 'Jumping.in',
-    title: 'Bungee Jumping in Rishikesh | Jumping.in',
+    title: 'Bungee Jumping in Rishikesh | Prices & Experiences | Jumping.in',
     description:
       'Compare bungee jumping experiences in Shivpuri, Rishikesh. Find your jump and plan your next adventure.',
     images: ['/images/bungee-230m.webp'],
