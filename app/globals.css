@@ -3,3 +3,21 @@
 .inner-hero{background:#111919;color:white;padding:105px 10% 90px}.inner-hero .kicker{color:#aeb5af}.inner-hero h1{font:900 clamp(62px,9vw,112px)/.88 'Barlow Condensed';text-transform:uppercase;margin:28px 0}.inner-hero p{max-width:650px;color:#c4cbc5;line-height:1.9;font-size:14px}.content-page{max-width:1000px;margin:auto;padding:70px 8%;line-height:1.9}.content-page h2{font:800 34px 'Barlow Condensed';text-transform:uppercase;margin-top:38px}.content-page p,.content-page li{font-size:13px;color:#5d665f}.content-page .notice{background:#fff1e7;border-left:3px solid var(--orange);padding:17px 20px;color:#373d38;font-size:12px}.booking-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:45px}.booking-form{background:#fff;padding:32px}.booking-form label{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 7px}.booking-form input,.booking-form select,.booking-form textarea{width:100%;padding:14px;border:1px solid #d8d9d3;background:#fafaf8;font:13px 'DM Sans';border-radius:0}.booking-form button{border:0;cursor:pointer;margin-top:20px}.booking-aside{background:#171e1d;color:#fff;padding:32px;height:max-content}.booking-aside p{font-size:12px;line-height:1.9;color:#c2c8c2}.booking-aside h3{font:800 30px 'Barlow Condensed';text-transform:uppercase}.booking-aside a{color:var(--orange);font-size:12px}
 @media(max-width:850px){.header{height:75px;padding:0 5%}.brand{width:120px}.header nav{display:none}.hero{min-height:650px;height:calc(90vh - 75px)}.hero-inner{margin-left:7%;width:86%}.hero h1{font-size:clamp(68px,13vw,110px)}.hero-bottom{margin-top:75px;gap:20px;flex-wrap:wrap}.hero-side{display:none}.section{padding:80px 6%}.section-top{display:block}.section-lead{margin-top:24px}.experience-grid{grid-template-columns:1fr}.experience-image{height:350px}.landscape-section,.safety-section{grid-template-columns:1fr}.landscape-image,.safety-photo{min-height:380px}.landscape-copy,.safety-content{padding:65px 7%}.steps{grid-template-columns:1fr 1fr;gap:15px}.step{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:20px 10px 20px 0}.trust-strip{grid-template-columns:1fr 1fr;padding:28px 7%}.faq-list{margin-top:35px}.footer{padding:40px 7% 20px}.footer-main{grid-template-columns:1fr 1fr}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{flex-wrap:wrap}.booking-layout{grid-template-columns:1fr}}
 @media(max-width:480px){.header-cta{font-size:8px}.hero h1{font-size:64px}.hero-buttons{align-items:flex-start;flex-direction:column;gap:22px}.hero-bottom{font-size:7px}.intro-band{padding:70px 7%}.experience-image{height:270px}.experience-info{flex-direction:column}.price-block{align-items:flex-start}.price-block b{margin-bottom:7px}.steps{grid-template-columns:1fr}.trust-strip{grid-template-columns:1fr 1fr}.trust-strip span{font-size:9px}.footer-main{grid-template-columns:1fr}.footer-main>div:first-child{grid-column:auto}.booking-form{padding:22px}}
+
+
+/* Approved homepage hero artwork */
+.hero-banner{display:block;height:auto;min-height:0;padding:0;background:#101616;color:#fff;position:relative;overflow:hidden}
+.hero-banner-image{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+.hero-banner-hotspot{position:absolute;left:2.8%;top:62%;width:16.5%;height:18%;display:block;border-radius:14px;z-index:2}
+.hero-banner-hotspot:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero-mobile-cta{display:none}
+@media(max-width:850px){
+  .hero-banner{height:auto;min-height:0}
+  .hero-banner-image{width:100%;height:auto}
+  .hero-banner-hotspot{display:none}
+  .hero-mobile-cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 6% 30px;background:#111818}
+  .hero-mobile-cta p{font:900 clamp(27px,6vw,42px)/.95 'Barlow Condensed';letter-spacing:-.02em;margin:0;color:#fff}
+  .hero-mobile-cta p em{color:var(--orange)}
+  .hero-mobile-cta span{font-size:12px;line-height:1.6;color:#d4dad4}
+  .hero-mobile-cta .btn{margin-top:5px}
+}
