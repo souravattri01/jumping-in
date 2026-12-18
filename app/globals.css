@@ -21,3 +21,76 @@
   .hero-mobile-cta span{font-size:12px;line-height:1.6;color:#d4dad4}
   .hero-mobile-cta .btn{margin-top:5px}
 }
+
+
+/* Homepage refinement: tighter spacing, clearer hierarchy, and a visible hero */
+.header{height:72px;padding-inline:5.5%}
+.brand{width:132px;height:62px}
+.header nav{gap:28px;font-size:10px}
+.hero-banner{display:block;position:relative;height:clamp(360px,33.333vw,520px);min-height:0;padding:0;background:#102020;overflow:hidden}
+.hero-banner-image{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.hero-banner-hotspot{position:absolute;left:2%;top:61%;width:18%;height:20%;display:block;z-index:2;border-radius:12px}
+.hero-mobile-cta{display:none!important}
+.intro-band{display:none}
+.section{padding:76px 8%}
+.section-top{align-items:end;margin-bottom:34px}
+.section h2,.landscape-copy h2,.safety-content h2{font-size:clamp(42px,4.7vw,66px);line-height:.94;letter-spacing:-.025em;margin:16px 0 0}
+.kicker{font-size:9px;letter-spacing:.15em}
+.section-lead{max-width:270px;font-size:12px;line-height:1.7}
+.experience-grid{gap:20px}
+.experience-image{height:300px}
+.experience-info{padding:20px;gap:14px}
+.experience-info h3{font-size:28px}
+.experience-info p:not(.kicker){font-size:11px;line-height:1.65}
+.price-block b{font-size:30px}
+.landscape-section{min-height:470px}
+.landscape-image{min-height:470px}
+.landscape-copy{padding:56px 9%}
+.landscape-copy>p:not(.kicker),.safety-content>p:not(.kicker){font-size:12px;line-height:1.75}
+.journey.section,.faq.section{padding-block:76px}
+.step{padding-top:20px}
+.step h3{font-size:20px;margin:18px 0 8px}
+.step p{font-size:10px;line-height:1.65}
+.safety-photo{min-height:500px}
+.safety-content{padding:58px 9%}
+.safety-content ul{font-size:10px;line-height:1.8;margin:20px 0}
+.trust-strip{padding:26px 8%}
+.faq-list details{padding:17px 0}
+.faq-list summary{font-size:18px}
+.final-cta{min-height:390px}
+.final-cta-copy{margin-left:9%;padding:54px 0}
+.final-cta h2{font-size:clamp(48px,6vw,76px);line-height:.92;margin:18px 0 26px}
+.footer{padding:42px 8% 18px}
+.footer-main{gap:36px;padding-bottom:32px}
+@media(max-width:850px){
+ .header{height:68px;padding:0 5%}
+ .hero-banner{height:320px;min-height:0}
+ .hero-banner-image{object-position:left center}
+ .hero-banner-hotspot{left:3%;top:61%;width:43%;height:23%}
+ .section{padding:58px 6%}
+ .section-top{margin-bottom:26px}
+ .section h2,.landscape-copy h2,.safety-content h2{font-size:clamp(38px,7vw,54px);margin-top:13px}
+ .experience-image{height:300px}
+ .landscape-section{min-height:0}
+ .landscape-image{min-height:320px}
+ .landscape-copy,.safety-content{padding:48px 7%}
+ .safety-photo{min-height:330px}
+ .steps{gap:10px}
+ .step{padding:16px 12px 16px 0}
+ .trust-strip{padding:22px 6%}
+ .final-cta{min-height:330px}
+ .final-cta-copy{margin-left:7%;padding:42px 0}
+}
+@media(max-width:480px){
+ .hero-banner{height:300px}
+ .hero-banner-image{object-position:left center}
+ .hero-banner-hotspot{left:4%;top:62%;width:48%;height:22%}
+ .section{padding:48px 5%}
+ .section h2,.landscape-copy h2,.safety-content h2{font-size:40px}
+ .experience-image{height:250px}
+ .experience-info{padding:18px}
+ .landscape-image{min-height:260px}
+ .safety-photo{min-height:260px}
+ .trust-strip{gap:14px}
+ .final-cta{min-height:300px}
+}
