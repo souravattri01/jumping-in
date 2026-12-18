@@ -2,243 +2,63 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const experiences = [
-  {
-    name: '230-Metre Bungee Jump',
-    slug: '230-metre-bungee-jump',
-    price: '₹5,499',
-    note: 'Video included',
-    image: '/images/bungee-230m.webp',
-    alt: 'Bungee jumping experience at an elevated adventure platform in Rishikesh',
-    tag: 'For the fearless',
-    description:
-      'Take on a bigger challenge with an unforgettable free-fall experience in the mountains of Shivpuri, Rishikesh.',
-  },
-  {
-    name: '55-Metre Bungee Jump',
-    slug: '55-metre-bungee-jump',
-    price: '₹1,999',
-    note: 'Free DSLR video',
-    image: '/images/bungee-55m.webp',
-    alt: 'Bungee jumper leaping from an adventure platform above a green mountain valley',
-    tag: 'Your first leap',
-    description:
-      'Make your first leap count with an accessible bungee experience surrounded by the Rishikesh landscape.',
-  },
+  { name: '230-Metre Bungee', price: '₹5,499', note: 'Video included', image: '/images/bungee-230m.webp', tag: 'THE BIG LEAP', href: '/experiences/230-metre-bungee-jump', number: '01', copy: 'For the ones who came all this way to do something extraordinary.' },
+  { name: '55-Metre Bungee', price: '₹1,999', note: 'Free DSLR video', image: '/images/bungee-55m.webp', tag: 'YOUR FIRST LEAP', href: '/experiences/55-metre-bungee-jump', number: '02', copy: 'A first jump. A massive feeling. A story that stays with you.' },
 ];
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristAttraction',
-  name: 'Jumping.in - Bungee Jumping in Rishikesh',
-  description: 'Bungee jumping experiences in Shivpuri, Rishikesh, Uttarakhand.',
-  url: 'https://jumping.in',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Shivpuri, Rishikesh',
-    addressRegion: 'Uttarakhand',
-    addressCountry: 'IN',
-  },
-};
+const faqs = [
+  ['How do I reserve my jump?', 'Choose your experience and send a booking request. Our booking team will contact you to confirm availability, participant details and the final booking terms. Your slot is not confirmed until you receive confirmation from our team.'],
+  ['Is the video included?', 'The 230-metre experience includes a video. The 55-metre experience includes a free DSLR video, as listed with each package. Please confirm the exact deliverable with our team before payment.'],
+  ['What should I wear?', 'Wear comfortable, secure clothing and follow the operating team’s instructions. The jump team will advise you about footwear, accessories and anything that must be removed before the activity.'],
+  ['Are there age or weight limits?', 'Eligibility depends on the specific jump, equipment fit and the operating safety team’s assessment. Contact us before booking to confirm the current limits for your chosen experience.'],
+];
 
 export default function Home() {
-  return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-      <header className="site-header">
-        <Link href="/" className="brand" aria-label="Jumping.in home">
-          <Image
-            src="/images/jumping-logo.webp"
-            alt="Jumping.in logo"
-            width={220}
-            height={110}
-            priority
-          />
-        </Link>
-        <nav aria-label="Main navigation">
-          <a href="#experiences">Experiences</a>
-          <a href="#why-jump">Why Jumping.in</a>
-          <a href="#location">Location</a>
-        </nav>
-        <a className="nav-cta" href="#experiences">
-          Explore jumps <span>↗</span>
-        </a>
-      </header>
+  return <main>
+    <header className="header">
+      <Link href="/" className="brand"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={190} height={90} priority /></Link>
+      <nav><a href="#experiences">Experiences</a><a href="#the-day">Your day</a><a href="#safety">Safety</a><a href="#faq">FAQs</a></nav>
+      <Link className="header-cta" href="/book">Reserve your jump <span>↗</span></Link>
+    </header>
 
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <p className="eyebrow">
-            <span /> SHIVPURI · RISHIKESH · UTTARAKHAND
-          </p>
-          <h1>
-            Bungee Jumping in Rishikesh. <em>Feel the free fall.</em>
-          </h1>
-          <p className="hero-copy">
-            One leap. A thousand stories. Find your next adrenaline rush in the
-            mountains of Shivpuri.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-orange" href="#experiences">
-              Explore experiences <span>↗</span>
-            </a>
-            <a className="text-link" href="#location">
-              Discover the location ↓
-            </a>
-          </div>
-          <div className="hero-foot">
-            <span>01 / 02 EXPERIENCES</span>
-            <span>BUILT FOR THE BRAVE</span>
-          </div>
-        </div>
-        <div className="vertical-word">TAKE THE LEAP</div>
-      </section>
+    <section className="hero">
+      <div className="hero-photo" />
+      <div className="hero-overlay" />
+      <div className="hero-inner">
+        <p className="eyebrow"><i/> SHIVPURI · RISHIKESH · HIMALAYAS</p>
+        <h1>THE EDGE<br/>OF <em>ORDINARY.</em></h1>
+        <p className="hero-sub">Some places change your perspective.<br/>Some moments change your story.</p>
+        <div className="hero-buttons"><Link href="#experiences" className="btn btn-orange">Find your jump <b>↗</b></Link><Link href="#the-day" className="hero-text-link">Explore the experience ↓</Link></div>
+        <div className="hero-bottom"><span>AN ADVENTURE ABOVE THE GANGA VALLEY</span><span>30° 07' N · RISHIKESH, INDIA</span></div>
+      </div>
+      <div className="hero-side">MAKE THE MOMENT YOURS</div>
+    </section>
 
-      <section className="intro section-wrap" id="experiences">
-        <div className="section-kicker">
-          THE JUMP COLLECTION <span>— 01</span>
-        </div>
-        <div className="intro-heading">
-          <h2>
-            Two ways to
-            <br />
-            <em>defy gravity.</em>
-          </h2>
-          <p>
-            Whether it’s your first leap or your next big challenge, choose the
-            experience that gets your heart racing.
-          </p>
-        </div>
-        <div className="experience-grid">
-          {experiences.map((item, index) => (
-            <article className="experience-card" key={item.slug}>
-              <div className="card-image-wrap">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 800px) 100vw, 50vw"
-                  className="card-image"
-                />
-                <span className="card-index">0{index + 1}</span>
-                <span className="card-tag">{item.tag}</span>
-              </div>
-              <div className="card-details">
-                <div>
-                  <p className="card-kicker">BUNGEE EXPERIENCE · SHIVPURI</p>
-                  <h3>{item.name}</h3>
-                  <p className="card-description">{item.description}</p>
-                  <p className="included">✓ {item.note}</p>
-                </div>
-                <div className="card-buy">
-                  <span className="price-label">STARTING AT</span>
-                  <strong>{item.price}</strong>
-                  <a href="#location" aria-label={`View visit details for ${item.name}`}>
-                    ↗
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+    <section className="intro-band"><p>NOT A CHECKLIST DESTINATION.</p><h2>A memory you can <em>feel.</em></h2><span>Leave the familiar behind. Take home a story worth telling.</span></section>
 
-      <section className="manifesto" id="why-jump">
-        <div className="manifesto-inner">
-          <p className="section-kicker">
-            NOT JUST A JUMP <span>— 02</span>
-          </p>
-          <h2>
-            The view is beautiful.
-            <br />
-            <em>The feeling is unreal.</em>
-          </h2>
-          <p>
-            Come for the adventure. Leave with a story you’ll tell for years.
-            Your Rishikesh bungee jumping experience starts here.
-          </p>
-          <a className="button button-light" href="#experiences">
-            Find your jump <span>↗</span>
-          </a>
-        </div>
-        <div className="manifesto-mark">J!</div>
-      </section>
+    <section className="experiences section" id="experiences">
+      <div className="section-top"><div><p className="kicker">CHOOSE YOUR ALTITUDE <span>01 / EXPERIENCES</span></p><h2>Two ways to<br/><em>meet the moment.</em></h2></div><p className="section-lead">Pick the leap that feels right. We’ll help you with the details before your visit.</p></div>
+      <div className="experience-grid">{experiences.map((item) => <article className="experience-card" key={item.number}>
+        <Link href={item.href} className="experience-image"><Image src={item.image} alt={item.name + ' experience'} fill sizes="(max-width: 800px) 100vw, 50vw" priority={item.number === '01'} /><span className="experience-number">{item.number}</span><span className="image-tag">{item.tag}</span><span className="image-arrow">↗</span></Link>
+        <div className="experience-info"><div><p className="kicker">BUNGEE JUMP · SHIVPURI</p><h3>{item.name}</h3><p>{item.copy}</p><strong className="included">✓ {item.note}</strong></div><div className="price-block"><small>PER PERSON</small><b>{item.price}</b><Link href={item.href}>View experience ↗</Link></div></div>
+      </article>)}</div>
+      <p className="price-note">Prices shown are indicative package prices. Availability and final terms are confirmed by our booking team.</p>
+    </section>
 
-      <section className="location-section section-wrap" id="location">
-        <div>
-          <p className="section-kicker">
-            FIND YOUR EDGE <span>— 03</span>
-          </p>
-          <h2>
-            Meet us in
-            <br />
-            <em>Shivpuri, Rishikesh.</em>
-          </h2>
-        </div>
-        <div className="location-copy">
-          <p>
-            Set in the Himalayan foothills, Shivpuri is a well-known base for
-            outdoor adventure near Rishikesh. Plan your visit and confirm your
-            jump details before travelling.
-          </p>
-          <p className="location-note">
-            Exact meeting point and operator details will be shared after
-            booking confirmation.
-          </p>
-        </div>
-      </section>
+    <section className="landscape-section"><div className="landscape-image"/><div className="landscape-copy"><p className="kicker">THE PLACE · SHIVPURI</p><h2>Where the<br/><em>mountains meet</em><br/>the river.</h2><p>Set in the Himalayan foothills near Rishikesh, Shivpuri brings together dramatic landscapes, the Ganga valley and the kind of open air that makes an adventure feel even bigger.</p><Link href="/book" className="under-link">Plan your visit ↗</Link></div></section>
 
-      <section className="seo-copy section-wrap">
-        <p className="section-kicker">
-          YOUR RISHIKESH ADVENTURE GUIDE <span>— 04</span>
-        </p>
-        <h2>Looking for the best bungee jumping in Rishikesh?</h2>
-        <p>
-          Jumping.in helps you explore bungee jumping in Rishikesh, with
-          experiences based in Shivpuri. Compare the available jump options,
-          understand the bungee jumping price, and enquire before you book. Each
-          experience has its own listed inclusions, so check the details
-          carefully before confirming your adventure.
-        </p>
-        <h3>Bungee jumping price in Rishikesh</h3>
-        <p>
-          Current listed prices start at ₹1,999 for the 55-metre experience and
-          ₹5,499 for the 230-metre experience. Prices and availability should
-          be reconfirmed with the operating team before payment.
-        </p>
-        <h3>Comparing the highest bungee jumping in India?</h3>
-        <p>
-          When comparing the highest bungee jumping in India, check the
-          documented jump height, operating company, eligibility rules and
-          current booking details. Jumping.in lists a 230-metre experience in
-          Shivpuri; confirm its measured height and any national ranking with
-          the operator before relying on a superlative claim.
-        </p>
-      </section>
+    <section className="journey section" id="the-day"><div className="section-top"><div><p className="kicker">FROM ARRIVAL TO AFTERGLOW <span>02 / YOUR DAY</span></p><h2>Know what to<br/><em>expect.</em></h2></div><p className="section-lead">A clear journey makes it easier to enjoy the moment. The operating crew will guide you through each stage.</p></div>
+      <div className="steps">{[['01','Arrive & register','Meet the team and complete the required participant details.'],['02','Eligibility & briefing','The operating team checks your suitability and explains the activity rules.'],['03','Gear & final checks','Follow the crew’s instructions while the required equipment is fitted and checked.'],['04','Take your leap','Proceed only when the authorised jump team gives clearance.'],['05','Your moment, captured','Your package includes the video stated on its experience page.']].map(s=><div className="step" key={s[0]}><span>{s[0]}</span><div><h3>{s[1]}</h3><p>{s[2]}</p></div></div>)}</div>
+    </section>
 
-      <footer className="footer">
-        <div className="footer-top">
-          <Image
-            src="/images/jumping-logo.webp"
-            alt="Jumping.in"
-            width={190}
-            height={95}
-          />
-          <p>
-            TAKE THE LEAP.
-            <br />
-            MAKE IT COUNT.
-          </p>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} JUMPING.IN</span>
-          <span>SHIVPURI · RISHIKESH · INDIA</span>
-          <a href="#location">VISIT DETAILS ↗</a>
-        </div>
-      </footer>
-    </main>
-  );
+    <section className="safety-section" id="safety"><div className="safety-photo"/><div className="safety-content"><p className="kicker">THE MOST IMPORTANT PART <span>03 / SAFETY</span></p><h2>Big thrills.<br/><em>Clear protocols.</em></h2><p>Your jump is operated by the on-site adventure team. Participant suitability, equipment procedures and permission to jump are determined by that team—not by an online booking form.</p><ul><li>Follow the full safety briefing and every instruction from jump personnel.</li><li>Disclose relevant medical conditions and previous major surgery before participating.</li><li>Eligibility and equipment fit must be assessed by the operating team.</li><li>Weather or site conditions may require a delay, reschedule or cancellation.</li></ul><Link href="/safety" className="under-link">Read the safety information ↗</Link><small>Final operating procedures and eligibility are subject to the operator’s current rules and on-site safety assessment.</small></div></section>
+
+    <section className="trust-strip"><div><b>01</b><span>Two jump experiences</span></div><div><b>02</b><span>Clear package inclusions</span></div><div><b>03</b><span>Booking assistance</span></div><div><b>04</b><span>On-site safety assessment</span></div></section>
+
+    <section className="faq section" id="faq"><div className="section-top"><div><p className="kicker">GOOD TO KNOW <span>04 / FAQs</span></p><h2>Before you<br/><em>take the leap.</em></h2></div><p className="section-lead">Have a question that isn’t covered here? Talk to our booking team directly.</p></div><div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></section>
+
+    <section className="final-cta"><div className="final-cta-image"/><div className="final-cta-copy"><p className="kicker">YOUR NEXT STORY STARTS HERE</p><h2>Ready to<br/><em>feel alive?</em></h2><Link href="/book" className="btn btn-orange">Request a booking <b>↗</b></Link></div></section>
+
+    <footer className="footer"><div className="footer-main"><div><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={175} height={85}/><p>Find your edge. Make the moment yours.</p></div><div><h4>EXPLORE</h4><Link href="/experiences/230-metre-bungee-jump">230-Metre Bungee</Link><Link href="/experiences/55-metre-bungee-jump">55-Metre Bungee</Link><Link href="/safety">Safety information</Link><Link href="/book">Booking request</Link></div><div><h4>GET IN TOUCH</h4><a href="tel:+917889587969">+91 78895 87969</a><a href="mailto:indiajumping.in@gmail.com">indiajumping.in@gmail.com</a><span>Shivpuri, Rishikesh, Uttarakhand</span><a href="https://wa.me/917889587969" target="_blank" rel="noreferrer">WhatsApp us ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} JUMPING.IN</span><span>BOOKING IS SUBJECT TO OPERATOR CONFIRMATION</span><span>RISHIKESH · INDIA</span></div></footer>
+  </main>;
 }
