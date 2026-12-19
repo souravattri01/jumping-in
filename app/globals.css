@@ -643,3 +643,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
 .reel-control-play{display:block;width:0;height:0;margin-left:3px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid #fff}
 .reel-control-pause{display:flex;align-items:center;gap:4px;width:12px;height:14px}
 .reel-control-pause::before,.reel-control-pause::after{content:"";display:block;width:4px;height:13px;border-radius:1px;background:#fff}
+
+/* Remove arrow-icon placeholders from homepage CTAs and category cards */
+.product-category-card>b,
+.feature-bottom a>b,
+.chooser-action b,
+.hero-search a>b,
+.option-arrow,
+.primary-button span{display:none!important}
+.product-category-card{justify-content:flex-start}
+.product-category-card>span:nth-child(2){flex:1}
