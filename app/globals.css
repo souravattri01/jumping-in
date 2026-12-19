@@ -913,3 +913,47 @@ body{background:#fff;color:#17191c}
 @media(max-width:760px){
   .product-category-card .product-category-icon img{width:40px;height:40px}
 }
+
+
+/* Persistent cart shortcut in the site header, including mobile */
+.header-cart-icon{
+  position:relative;
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  border:1px solid #e5e5e5;
+  border-radius:50%;
+  background:#fff;
+  color:#17191c;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.header-cart-icon:hover{border-color:var(--brand-coral);background:var(--brand-coral-soft);transform:translateY(-1px)}
+.header-cart-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header-cart-count{
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  min-width:19px;
+  height:19px;
+  padding:0 5px;
+  display:grid;
+  place-items:center;
+  border:2px solid #fff;
+  border-radius:999px;
+  background:var(--brand-coral);
+  color:#fff;
+  font-size:9px;
+  line-height:1;
+  font-weight:800;
+}
+@media(max-width:760px){
+  .site-header{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:0 14px;height:68px}
+  .site-header .brand-logo{width:145px;height:44px}
+  .site-header nav{display:none}
+  .site-header .header-cart-icon{grid-column:2;grid-row:1;width:42px;height:42px}
+  .site-header .header-book{grid-column:3;grid-row:1;justify-self:end;min-height:40px;padding:10px 12px!important;font-size:8px;white-space:nowrap}
+}
