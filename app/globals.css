@@ -146,3 +146,26 @@
 .briefing-card p{max-width:245px;margin:0;color:#68737d;font-size:11px;line-height:1.75}
 @media(max-width:850px){.briefing-section{padding:58px 25px 62px}.briefing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.briefing-card:nth-child(2){border-right:0}.briefing-card:nth-child(-n+2){border-bottom:1px solid rgba(220,155,65,.22)}}
 @media(max-width:600px){.briefing-section{padding:48px 18px 52px}.briefing-heading{display:block;margin-bottom:20px}.briefing-heading h2{font-size:32px}.briefing-heading>p{margin-top:12px;font-size:12px}.briefing-grid{grid-template-columns:1fr 1fr;border-radius:10px}.briefing-card{min-height:185px;padding:16px 13px}.briefing-card-top{margin-bottom:18px}.briefing-index{font-size:22px}.briefing-icon{width:30px;height:30px}.briefing-card h3{font-size:11px}.briefing-card p{font-size:10px;line-height:1.65}}
+
+
+/* Feature strip inspired by the reference briefing panel */
+.briefing-section{padding-top:68px;padding-bottom:72px;background-color:#fff;background-image:linear-gradient(30deg,transparent 24%,rgba(229,145,35,.035) 25%,rgba(229,145,35,.035) 26%,transparent 27%,transparent 74%,rgba(229,145,35,.03) 75%,rgba(229,145,35,.03) 76%,transparent 77%),linear-gradient(150deg,transparent 24%,rgba(229,145,35,.03) 25%,rgba(229,145,35,.03) 26%,transparent 27%,transparent 74%,rgba(229,145,35,.025) 75%,rgba(229,145,35,.025) 76%,transparent 77%);background-size:48px 82px;background-position:0 0,24px 41px}
+.briefing-section:before{background:rgba(255,255,255,.91)}
+.briefing-heading{max-width:1140px;margin-bottom:30px}
+.briefing-heading h2{font-size:clamp(34px,4vw,49px);line-height:1.02}
+.briefing-heading h2 em{color:#68737d}
+.briefing-heading>p{max-width:360px;font-size:13px}
+.briefing-grid{position:relative;max-width:1140px;border:1px solid #e8e2d9;border-radius:0;background:rgba(255,255,255,.78);box-shadow:none;overflow:visible}
+.briefing-grid:before,.briefing-grid:after{content:"";position:absolute;width:18px;height:18px;pointer-events:none;border-color:#303943}
+.briefing-grid:before{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid}
+.briefing-grid:after{right:-1px;bottom:-1px;border-right:1px solid;border-bottom:1px solid}
+.briefing-card{min-height:222px;padding:22px 22px 24px;border-right:1px solid #e8e2d9;border-radius:0;background:transparent}
+.briefing-card:hover{background:rgba(255,248,238,.72);transform:translateY(-2px)}
+.briefing-card-top{margin-bottom:18px}
+.briefing-index{font-size:27px;color:#e87522}
+.briefing-meta{font:800 8px 'Manrope',sans-serif;letter-spacing:.13em;color:#92908b}
+.briefing-icon{width:36px;height:36px;margin-bottom:15px;border:1px solid #e8dfd3;border-radius:2px;background:#fff;color:#333b43;font-size:19px}
+.briefing-card h3{font-size:14px;letter-spacing:.045em;margin-bottom:9px}
+.briefing-card p{font-size:12px;line-height:1.7;color:#59636d}
+@media(max-width:850px){.briefing-card{min-height:205px}}
+@media(max-width:600px){.briefing-section{padding-top:48px;padding-bottom:52px}.briefing-grid{border-radius:0}.briefing-card{min-height:195px;padding:16px 13px}.briefing-meta{font-size:7px}.briefing-card h3{font-size:10px}.briefing-card p{font-size:10px}}
