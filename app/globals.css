@@ -725,3 +725,54 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
  .primary-button,.product-book-cta,.add-cart-button{width:auto;min-height:43px;padding:12px 17px}
  .product-category-card{border-radius:15px}
 }
+
+
+/* Site-wide button geometry: rounded outlined pill structure */
+button:not(.experience-option):not(.modal-close):not(.reel-tile-shade button):not(.reel-gallery-play),
+a.btn,
+a[class*="button"],
+a[class*="cta"],
+.chooser-action,
+.modal-primary,
+.modal-secondary,
+.header-book,
+.reel-gallery-social a,
+.feature-bottom a {
+  min-height:44px;
+  border-radius:999px!important;
+  padding:12px 22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+  line-height:1.2;
+  text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:none;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+  border-width:1px;
+  border-style:solid;
+}
+button:not(.experience-option):not(.modal-close):not(.reel-tile-shade button):not(.reel-gallery-play):hover,
+a.btn:hover,
+a[class*="button"]:hover,
+a[class*="cta"]:hover {
+  transform:translateY(-1px);
+}
+@media(max-width:640px){
+  button:not(.experience-option):not(.modal-close):not(.reel-tile-shade button):not(.reel-gallery-play),
+  a.btn,
+  a[class*="button"],
+  a[class*="cta"],
+  .chooser-action,
+  .modal-primary,
+  .modal-secondary,
+  .header-book,
+  .reel-gallery-social a,
+  .feature-bottom a {
+    min-height:42px;
+    padding:11px 17px;
+  }
+}
