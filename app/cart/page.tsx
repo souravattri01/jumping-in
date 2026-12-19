@@ -1,5 +1,6 @@
-import CartIndicator from '../components/CartIndicator';
 'use client';
+
+import CartIndicator from '../components/CartIndicator';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export default function CartPage(){
   window.open('https://wa.me/917889587969?text='+encodeURIComponent(msg.join('\n')),'_blank','noopener,noreferrer');
  }
  return <main className="cart-page">
-  <header className="site-header"><Link href="/" className="wordmark"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link><nav><Link href="/#experiences">Experiences</Link><Link href="/experiences/rafting">Rafting</Link><Link href="/safety">Safety</Link></nav><CartIndicator/><CartIndicator/><Link className="header-book" href="/">Continue exploring ↗</Link></header>
+  <header className="site-header"><Link href="/" className="wordmark"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link><nav><Link href="/#experiences">Experiences</Link><Link href="/experiences/rafting">Rafting</Link><Link href="/safety">Safety</Link></nav><CartIndicator/><Link className="header-book" href="/">Continue exploring ↗</Link></header>
   <section className="inner-hero cart-hero"><p className="kicker">YOUR ADVENTURE PLAN</p><h1>YOUR CART.<br/><em>YOUR DAY.</em></h1><p>Add multiple experiences, choose the date and select a time that matches each activity's operating schedule.</p></section>
   <section className="cart-content">
    {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<div className="cart-layout">
