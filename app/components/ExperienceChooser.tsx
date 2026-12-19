@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 const options = [
   { slug:'230-metre-bungee-jump', name:'230-Metre Bungee', price:'₹5,499', inclusion:'Video included', number:'01' },
-  { slug:'55-metre-bungee-jump', name:'55-Metre Bungee', price:'₹1,999', inclusion:'Free DSLR video', number:'02' },
+  { slug:'55-metre-bungee-jump', name:'Bungee Jumping in Rishikesh', price:'₹2,200 solo · ₹3,999 couple', inclusion:'165 ft · Free DSLR video', number:'02' },
 ];
 
 export default function ExperienceChooser() {
