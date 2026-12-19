@@ -43,7 +43,7 @@ export default function ReelGallery() {
               <video ref={el => { refs.current[index] = el; }} src={clip.src} playsInline preload="metadata" onEnded={() => setPlaying(null)} />
               <div className="reel-tile-shade">
                 <span className="reel-tile-tag">{clip.tag}</span>
-                <button type="button" onClick={() => toggle(index)} aria-label={playing === index ? 'Pause video' : 'Play video'}>{playing === index ? 'Ⅱ' : '▶'}</button>
+                <button type="button" onClick={() => toggle(index)} aria-label={playing === index ? 'Pause video' : 'Play video'}><span className={playing === index ? 'reel-control-pause' : 'reel-control-play'} aria-hidden="true" /></button>
                 <strong>{clip.title}</strong>
               </div>
             </article>
