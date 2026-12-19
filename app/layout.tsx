@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     'highest bungee jumping in India',
   ],
   alternates: { canonical: '/' },
+  icons: { icon: '/images/jumping-logo.webp', apple: '/images/jumping-logo.webp' },
   openGraph: {
     type: 'website',
     url: siteUrl,
