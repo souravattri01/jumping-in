@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import AddToCart from '../../components/AddToCart';
 
 export const metadata = {
   title: 'Bungee Jumping + 16 KM River Rafting Combo in Rishikesh | Jumping.in',
@@ -42,7 +43,7 @@ export default function ComboPage() {
           <div><small>RIVER RAFTING</small><strong>16 km</strong></div>
         </div>
         <p className="booking-disclaimer">The booking team will confirm the preferred date, activity availability, participant eligibility and final booking terms. Activities are subject to operator approval, safety procedures and site conditions.</p>
-        <Link className="product-book-cta" href="/book?experience=bungee-rafting-combo">Request this combo <span>↗</span></Link>
+        <AddToCart product={{id:'bungee-rafting-combo',name:'Bungee + 16 KM River Rafting Combo',price:3999,detail:'55-metre bungee + 16 km rafting'}}/>
         <p className="booking-secure-note">Booking enquiry · Confirmation by our team</p>
       </aside>
     </section>
