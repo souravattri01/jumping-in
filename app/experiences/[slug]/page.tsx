@@ -1,3 +1,4 @@
+import CartIndicator from '../../components/CartIndicator';
 import Image from 'next/image';
 import Link from 'next/link';
 import AddToCart from '../../components/AddToCart';
@@ -16,7 +17,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
     <header className="site-header">
       <Link href="/" className="wordmark" aria-label="Jumping.co.in home"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link>
       <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link><Link href="/cart">Cart </Link></nav>
-      <Link className="header-book" href="/book">Request a jump <span></span></Link>
+      <CartIndicator/><CartIndicator/><Link className="header-book" href="/book">Request a jump <span></span></Link>
     </header>
 
     <section className="product-intro">
