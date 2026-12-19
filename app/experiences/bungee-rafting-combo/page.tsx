@@ -19,8 +19,8 @@ export default function ComboPage() {
   return <main className="product-page combo-page">
     <header className="site-header">
       <Link href="/" className="wordmark" aria-label="Jumping.co.in home"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link>
-      <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link><Link href="/cart">Cart ↗</Link></nav>
-      <Link className="header-book" href="/book?experience=bungee-rafting-combo">Book the combo <span>↗</span></Link>
+      <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link><Link href="/cart">Cart </Link></nav>
+      <Link className="header-book" href="/book?experience=bungee-rafting-combo">Book the combo <span></span></Link>
     </header>
     <section className="product-intro">
       <div className="product-breadcrumb"><Link href="/">HOME</Link><span>/</span><strong>ADVENTURE COMBO</strong></div>
@@ -63,10 +63,10 @@ export default function ComboPage() {
           <article><b>04 · RAFT 16 KM</b><p>Enjoy the Ganga with kayak safety support and drone and DSLR cinematic coverage.</p></article>
           <article><b>05 · REFRESH & RELAX</b><p>Return for a hot shower and changing facilities before your drop-off.</p></article>
         </div>
-        <div className="safety-callout"><strong>Premium rafting. Safety-led support.</strong><p>Rafting participants must follow the guide's briefing and on-river instructions. Activity operation is subject to river conditions, weather, participant suitability and the operating team's decisions.</p><Link href="/book?experience=bungee-rafting-combo">Enquire about the combo ↗</Link></div>
+        <div className="safety-callout"><strong>Premium rafting. Safety-led support.</strong><p>Rafting participants must follow the guide's briefing and on-river instructions. Activity operation is subject to river conditions, weather, participant suitability and the operating team's decisions.</p><Link href="/book?experience=bungee-rafting-combo">Enquire about the combo </Link></div>
       </div>
-      <aside className="description-aside"><span className="kicker">COMBO PRICE</span><h3>₹3,999</h3><p>55-metre bungee jump + 16 km river rafting.</p><Link className="product-book-cta" href="/book?experience=bungee-rafting-combo">Request this combo ↗</Link></aside>
+      <aside className="description-aside"><span className="kicker">COMBO PRICE</span><h3>₹3,999</h3><p>55-metre bungee jump + 16 km river rafting.</p><Link className="product-book-cta" href="/book?experience=bungee-rafting-combo">Request this combo </Link></aside>
     </section>
-    <section className="closing-band"><span className="eyebrow">MAKE A DAY OF IT</span><h2>Ready for<br/><em>both?</em></h2><Link className="primary-button" href="/book?experience=bungee-rafting-combo">Request the combo <span>↗</span></Link></section>
+    <section className="closing-band"><span className="eyebrow">MAKE A DAY OF IT</span><h2>Ready for<br/><em>both?</em></h2><Link className="primary-button" href="/book?experience=bungee-rafting-combo">Request the combo <span></span></Link></section>
   </main>;
 }
