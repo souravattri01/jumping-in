@@ -553,3 +553,50 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
  .reel-gallery-secondary .reel-gallery-frame{flex-basis:94px;width:94px;height:112px}
  .reel-gallery-secondary-copy strong{font-size:14px}
 }
+
+/* Jumping.in social adventure collage — inspired by editorial travel social feeds */
+.reel-gallery-section{position:relative;left:50%;transform:translateX(-50%);width:100%;max-width:none;margin:30px 0 58px;background:#c95548;color:#fff;overflow:hidden}
+.reel-gallery-shell{max-width:1320px;margin:0 auto;padding:48px clamp(22px,5vw,60px) 52px}
+.reel-gallery-intro{display:flex;align-items:end;justify-content:space-between;gap:32px;margin:0 0 28px}
+.reel-gallery-intro>div>span{font-size:9px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.76)}
+.reel-gallery-intro h2{margin:10px 0 0;color:#fff;font:800 clamp(34px,4vw,50px)/1.02 'Manrope',sans-serif;letter-spacing:-.05em}
+.reel-gallery-intro h2 em{font-style:normal;color:#ffe1d7}
+.reel-gallery-intro>p{max-width:345px;margin:0 0 4px;color:rgba(255,255,255,.84);font-size:13px;line-height:1.7}
+.reel-gallery-collage{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:230px 230px 84px;gap:12px;max-width:1080px;margin:0 auto}
+.reel-tile{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:13px;background:#8f3d35;box-shadow:0 8px 22px rgba(73,25,20,.13)}
+.reel-tile video{display:block;width:100%;height:100%;object-fit:cover}
+.reel-tile-shade{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:15px;background:linear-gradient(180deg,rgba(0,0,0,.34),transparent 35%,transparent 55%,rgba(0,0,0,.58));pointer-events:none}
+.reel-tile-tag{font-size:8px;font-weight:800;letter-spacing:.13em;color:#fff;text-shadow:0 1px 4px #000}
+.reel-tile-shade button{pointer-events:auto;align-self:flex-end;display:grid;place-items:center;width:39px;height:39px;margin-top:12px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(20,20,20,.25);backdrop-filter:blur(7px);color:#fff;font-size:12px;cursor:pointer}
+.reel-tile-shade strong{margin-top:auto;max-width:90%;font:700 15px/1.25 'Manrope',sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.reel-tile-1{grid-column:1;grid-row:1 / span 2}
+.reel-tile-2{grid-column:2;grid-row:1 / span 2}
+.reel-tile-3{grid-column:3;grid-row:1}
+.reel-tile-4{grid-column:3;grid-row:2}
+.reel-gallery-social{grid-column:1 / span 3;grid-row:3;display:flex;align-items:center;gap:13px;padding:13px 18px;border:1px solid rgba(255,255,255,.26);border-radius:12px;background:rgba(112,42,35,.22)}
+.reel-gallery-social-mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(255,255,255,.55);border-radius:50%;font-size:24px}
+.reel-gallery-social>div{display:flex;flex-direction:column;gap:3px}
+.reel-gallery-social strong{font-size:12px;color:#fff}
+.reel-gallery-social small{font-size:10px;color:rgba(255,255,255,.75)}
+.reel-gallery-social a{margin-left:auto;padding:11px 15px;border:1px solid rgba(255,255,255,.5);border-radius:30px;color:#fff;text-decoration:none;font-size:8px;font-weight:800;letter-spacing:.1em;transition:background .2s,color .2s}
+.reel-gallery-social a:hover{background:#fff;color:#a94339}
+@media(max-width:760px){
+ .reel-gallery-section{margin:18px 0 40px}
+ .reel-gallery-shell{padding:34px 17px 36px}
+ .reel-gallery-intro{display:block;margin-bottom:20px}
+ .reel-gallery-intro h2{font-size:36px}
+ .reel-gallery-intro>p{margin-top:12px;font-size:12px}
+ .reel-gallery-collage{grid-template-columns:1fr 1fr;grid-template-rows:260px 160px 160px 76px;gap:9px}
+ .reel-tile-1{grid-column:1;grid-row:1 / span 2}
+ .reel-tile-2{grid-column:2;grid-row:1 / span 2}
+ .reel-tile-3{grid-column:1;grid-row:3}
+ .reel-tile-4{grid-column:2;grid-row:3}
+ .reel-tile-shade{padding:10px}
+ .reel-tile-shade strong{font-size:12px}
+ .reel-tile-shade button{width:34px;height:34px}
+ .reel-gallery-social{grid-column:1 / span 2;grid-row:4;padding:10px;gap:9px}
+ .reel-gallery-social-mark{width:32px;height:32px;font-size:20px}
+ .reel-gallery-social strong{font-size:10px}
+ .reel-gallery-social small{font-size:8px}
+ .reel-gallery-social a{padding:9px 10px;font-size:7px}
+}
