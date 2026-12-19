@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const siteUrl = 'https://jumping.in';
+const siteUrl = 'https://jumping.co.in';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: 'Bungee Jumping in Rishikesh | Prices & Experiences | Jumping.in',
     description:
       'Compare bungee jumping experiences in Shivpuri, Rishikesh. Find your jump and plan your next adventure.',
-    images: ['/images/bungee-230m.webp'],
+    images: ['/images/jumping-home-hero.webp'],
   },
   robots: { index: true, follow: true },
 };
