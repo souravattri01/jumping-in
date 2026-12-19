@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import AddToCart from '../../components/AddToCart';
 
 export default async function ExperiencePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
@@ -41,7 +42,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
         {standard&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>165 feet</strong></div><div><small>MINIMUM AGE</small><strong>12+ years</strong></div><div><small>SOLO WEIGHT</small><strong>40–120 kg</strong></div><div><small>TANDEM WEIGHT</small><strong>Up to 180 kg with harness</strong></div></div>}
         {standard&&<div className="product-perks"><span>✓ Water-splash option available</span><span>✓ Airbag safety information supplied</span></div>}
         <p className="booking-disclaimer">Preferred dates are confirmed by the booking team. Participation is subject to operator approval, safety checks and site conditions.</p>
-        <Link className="product-book-cta" href={'/book?experience='+slug}>Request this jump <span>↗</span></Link>
+        {highest ? <AddToCart product={{id:'bungee-230',name:"230-Metre Bungee Jump",price:5499,detail:'Video included'}}/> : <div className="cart-variant-actions"><AddToCart product={{id:'bungee-55-solo',name:'55-Metre Bungee Jump — Solo',price:2200,detail:'Free DSLR video'}}/><AddToCart product={{id:'bungee-55-couple',name:'55-Metre Bungee Jump — Couple',price:3999,detail:'Free DSLR video · Couple package'}}/></div>}
         <p className="booking-secure-note">No live slot inventory · Booking confirmation by our team</p>
       </aside>
     </section>
