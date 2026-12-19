@@ -415,7 +415,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
 .cart-item-top strong{font:800 17px 'Manrope',sans-serif}
 .cart-item-top strong small{font:500 10px 'DM Sans',sans-serif;color:#7b858e}
 .cart-remove{border:0;background:transparent;color:#a34d3d;font-size:11px;font-weight:700;cursor:pointer;align-self:start}
-.cart-item-controls{display:grid;grid-template-columns:.7fr 1fr 1fr;gap:12px;margin-top:18px}
+.cart-item-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-top:18px}
 .cart-item-controls label,.cart-checkout label{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#59636d}
 .cart-item-controls input,.cart-item-controls select,.cart-checkout input,.cart-checkout textarea{display:block;width:100%;margin-top:7px;min-width:0;padding:11px;border:1px solid #dce1e5;border-radius:6px;background:#fff;color:#20262d;font:12px 'DM Sans',sans-serif}
 .cart-line-total{display:flex;justify-content:space-between;border-top:1px solid #edf0f2;margin-top:16px;padding-top:13px;color:#727c85;font-size:11px}
