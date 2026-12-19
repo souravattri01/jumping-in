@@ -530,3 +530,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
  .reel-gallery-secondary .reel-gallery-play{width:32px;height:32px}
  .reel-gallery-bottom{font-size:7px}
 }
+
+/* Gallery correction: balanced feature and compact supporting reels */
+.reel-gallery-inner{max-width:1240px;padding-left:clamp(22px,5vw,58px);padding-right:clamp(22px,5vw,58px)}
+.reel-gallery-heading{margin:14px 0 25px}
+.reel-gallery-track{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:repeat(3, minmax(0,1fr));gap:12px 24px;align-items:stretch}
+.reel-gallery-featured .reel-gallery-frame{min-height:490px}
+.reel-gallery-secondary{display:flex;align-items:center;gap:17px;min-height:0;padding:8px 14px 8px 8px;border:1px solid rgba(255,255,255,.11);border-radius:8px;background:#19232c}
+.reel-gallery-secondary .reel-gallery-frame{flex:0 0 112px;width:112px;height:132px;aspect-ratio:auto}
+.reel-gallery-secondary .reel-gallery-overlay{background:rgba(0,0,0,.08);padding:8px}
+.reel-gallery-secondary .reel-gallery-play{width:36px;height:36px;font-size:11px}
+.reel-gallery-secondary-copy{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start;gap:9px;padding:8px 0}
+.reel-gallery-secondary-copy>span{color:#e5a03b;font-size:8px;font-weight:800;letter-spacing:.14em}
+.reel-gallery-secondary-copy strong{max-width:240px;color:#f7f8f9;font:700 clamp(14px,1.4vw,18px)/1.3 'Manrope',sans-serif}
+.reel-gallery-secondary-copy small{margin-top:auto;color:#aeb9c2;font-size:8px;font-weight:800;letter-spacing:.12em}
+.reel-gallery-secondary-copy small b{margin-left:6px;color:#e5a03b;font-size:13px}
+.reel-gallery-secondary .reel-gallery-card-foot{display:none}
+@media(max-width:760px){
+ .reel-gallery-track{display:flex;flex-direction:column;gap:12px}
+ .reel-gallery-featured .reel-gallery-frame{min-height:0;aspect-ratio:4/5}
+ .reel-gallery-secondary{display:flex;min-height:0}
+ .reel-gallery-secondary .reel-gallery-frame{flex-basis:94px;width:94px;height:112px}
+ .reel-gallery-secondary-copy strong{font-size:14px}
+}
