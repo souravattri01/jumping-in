@@ -446,3 +446,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
 .reel-gallery-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .reel-gallery-label{display:block;padding:12px 3px 2px;color:#52616e;font-size:9px;font-weight:800;letter-spacing:.1em}
 @media(max-width:640px){.reel-gallery-section{padding:44px 17px}.reel-gallery-heading{display:block;margin-bottom:18px}.reel-gallery-heading>p{margin-top:10px;font-size:12px}.reel-gallery-grid{grid-template-columns:1fr}.reel-gallery-card{max-width:320px;margin:0 auto}}
+
+/* Cinematic horizontal adventure reel gallery */
+.reel-gallery-section{max-width:1260px;margin:0 auto;padding:66px clamp(22px,5vw,60px);overflow:hidden}
+.reel-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:25px}
+.reel-gallery-heading h2{font:800 clamp(31px,3.6vw,46px)/1.08 'Manrope',sans-serif;letter-spacing:-.045em;margin:10px 0 0;color:#20262d}
+.reel-gallery-heading>p{max-width:350px;margin:0 0 4px;color:#596875;font-size:13px;line-height:1.7}
+.reel-gallery-track-wrap{position:relative;margin:0 -60px;padding:4px 60px 18px;overflow:hidden}
+.reel-gallery-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b9c1c8 #edf0f2;padding-bottom:10px}
+.reel-gallery-track-inner{display:flex;align-items:stretch;gap:17px;width:max-content;animation:reel-gallery-drift 42s linear infinite}
+.reel-gallery-track:hover .reel-gallery-track-inner,.reel-gallery-track:focus-within .reel-gallery-track-inner{animation-play-state:paused}
+.reel-gallery-card{flex:0 0 clamp(210px,19vw,252px);padding:9px;border:1px solid #e3e8ec;border-radius:13px;background:#fff;box-shadow:0 7px 24px rgba(20,35,48,.07);scroll-snap-align:start}
+.reel-gallery-frame{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:8px;background:#101820}
+.reel-gallery-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#101820}
+.reel-gallery-card-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px 4px;color:#344452}
+.reel-gallery-card-caption span{font-size:9px;font-weight:800;letter-spacing:.11em}
+.reel-gallery-card-caption b{font:700 10px 'Manrope',sans-serif;color:#a95d08}
+.reel-gallery-hint{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin:4px 0 0;color:#65727e;font-size:10px}
+.reel-gallery-hint span{font-size:16px;color:#a95d08;letter-spacing:5px}
+@keyframes reel-gallery-drift{from{transform:translateX(0)}to{transform:translateX(-8%)}}
+@media(max-width:640px){.reel-gallery-section{padding:46px 17px}.reel-gallery-heading{display:block;margin-bottom:17px}.reel-gallery-heading>p{margin-top:10px;font-size:12px}.reel-gallery-track-wrap{margin:0 -17px;padding:4px 17px 14px}.reel-gallery-track-inner{gap:12px;animation-duration:32s}.reel-gallery-card{flex-basis: min(68vw,250px)}.reel-gallery-hint{padding-right:4px}}
+@media(prefers-reduced-motion:reduce){.reel-gallery-track-inner{animation:none}}
