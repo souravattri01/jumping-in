@@ -3,7 +3,7 @@ import Link from 'next/link';
 import ExperienceChooser from './components/ExperienceChooser';
 
 const experiences = [
-  { number:'01', name:'230-Metre Bungee', price:'₹5,499', note:'Video included', image:'/images/bungee-230m.webp', tag:'THE BIG LEAP', href:'/experiences/230-metre-bungee-jump', copy:'For the ones who want to go all in.' },
+  { number:'01', name:'India’s Highest Bungee Jump', price:'₹5,499', note:'Video included', image:'/images/IMG_6448%20(1).PNG', tag:'THE BIG LEAP · 230 METRES', href:'/experiences/230-metre-bungee-jump', copy:'Take on a 230-metre leap in Shivpuri, Rishikesh.' },
   { number:'02', name:'55-Metre Bungee', price:'₹1,999', note:'Free DSLR video', image:'/images/bungee-55m.webp', tag:'YOUR FIRST LEAP', href:'/experiences/55-metre-bungee-jump', copy:'Your first leap. Your next great story.' },
 ];
 const faqs = [
