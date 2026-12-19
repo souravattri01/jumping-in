@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export type CartProduct = { id:string; name:string; price:number; detail?:string };
+export type CartProduct = { id:string; name:string; price:number; detail?:string; quantity?:number };
 
 export default function AddToCart({product}:{product:CartProduct}) {
   const [added,setAdded]=useState(false);
@@ -13,8 +13,8 @@ export default function AddToCart({product}:{product:CartProduct}) {
     let cart:CartProduct[]=[];
     try{cart=JSON.parse(localStorage.getItem(key)||'[]')}catch{cart=[]}
     const existing=cart.find(item=>item.id===product.id);
-    if(existing) existing.quantity=(existing as CartProduct & {quantity:number}).quantity+1;
-    else cart.push({...product,quantity:1} as CartProduct);
+    if(existing) existing.quantity=(existing.quantity ?? 1)+1;
+    else cart.push({...product,quantity:1});
     localStorage.setItem(key,JSON.stringify(cart));
     setAdded(true);
     router.push('/cart');
