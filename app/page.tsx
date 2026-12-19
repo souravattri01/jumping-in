@@ -4,7 +4,7 @@ import ExperienceChooser from './components/ExperienceChooser';
 
 const experiences = [
   { number:'01', name:'India’s Highest Bungee Jump', price:'₹5,499', note:'Video included', image:'/images/IMG_6448%20(1).PNG', tag:'THE BIG LEAP · 230 METRES', href:'/experiences/230-metre-bungee-jump', copy:'Take on a 230-metre leap in Shivpuri, Rishikesh.' },
-  { number:'02', name:'Bungee Jumping in Rishikesh', note:'Free DSLR video · Water splash option', image:'/images/IMG_6210.JPEG', tag:'THE RISHIKESH LEAP · 55 METRES', href:'/experiences/55-metre-bungee-jump', copy:'A 55-metre bungee jump in Rishikesh with a free DSLR video and water-splash option.' },
+  { number:'02', name:'Bungee Jumping in Rishikesh', price:'₹2,200', note:'Free DSLR video · Water splash option', image:'/images/IMG_6210.JPEG', tag:'THE RISHIKESH LEAP · 55 METRES', href:'/experiences/55-metre-bungee-jump', copy:'A 55-metre bungee jump in Rishikesh with a free DSLR video and water-splash option.' },
 ];
 const faqs = [
  ['How do I reserve my jump?','Choose an experience and send a booking request. Our team will contact you to confirm availability, participant details and the final booking terms. Your slot is not confirmed until you receive confirmation.'],
