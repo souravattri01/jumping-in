@@ -467,3 +467,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
 @keyframes reel-gallery-drift{from{transform:translateX(0)}to{transform:translateX(-8%)}}
 @media(max-width:640px){.reel-gallery-section{padding:46px 17px}.reel-gallery-heading{display:block;margin-bottom:17px}.reel-gallery-heading>p{margin-top:10px;font-size:12px}.reel-gallery-track-wrap{margin:0 -17px;padding:4px 17px 14px}.reel-gallery-track-inner{gap:12px;animation-duration:32s}.reel-gallery-card{flex-basis: min(68vw,250px)}.reel-gallery-hint{padding-right:4px}}
 @media(prefers-reduced-motion:reduce){.reel-gallery-track-inner{animation:none}}
+
+/* Editorial dark cinematic reel gallery */
+.reel-gallery-section{margin:24px 0 62px;background:#111a22;color:#f6f7f8;overflow:hidden}
+.reel-gallery-inner{max-width:1260px;margin:0 auto;padding:48px clamp(22px,5vw,60px) 25px}
+.reel-gallery-topline,.reel-gallery-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#aab4bd;font-size:9px;font-weight:800;letter-spacing:.14em}
+.reel-gallery-count{color:#e5a03b}
+.reel-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:25px 0 26px}
+.reel-gallery-kicker{display:block;color:#e5a03b;font-size:9px;font-weight:800;letter-spacing:.16em}
+.reel-gallery-heading h2{margin:10px 0 0;color:#fff;font:800 clamp(35px,4vw,52px)/1.02 'Manrope',sans-serif;letter-spacing:-.055em}
+.reel-gallery-heading h2 em{font-style:normal;color:#aebbc5}
+.reel-gallery-heading>p{max-width:330px;margin:0 0 5px;color:#bdc6ce;font-size:13px;line-height:1.75}
+.reel-gallery-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6c7882 #26323c;padding:3px 0 13px}
+.reel-gallery-track{display:flex;align-items:flex-start;gap:17px;width:max-content;padding-right:20px}
+.reel-gallery-card{flex:0 0 clamp(205px,19vw,242px);scroll-snap-align:start}
+.reel-gallery-frame{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:8px;background:#26323c;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.reel-gallery-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.reel-gallery-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:17px;background:linear-gradient(180deg,rgba(5,10,14,.42),transparent 35%,transparent 55%,rgba(5,10,14,.62));pointer-events:none}
+.reel-gallery-category{align-self:flex-start;color:#fff;font-size:8px;font-weight:800;letter-spacing:.14em;text-shadow:0 1px 5px #000}
+.reel-gallery-play{pointer-events:auto;display:grid;place-items:center;width:54px;height:54px;padding:0 0 0 3px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(10,18,25,.28);backdrop-filter:blur(8px);color:#fff;font-size:16px;cursor:pointer;transition:transform .2s,background .2s}
+.reel-gallery-play:hover{transform:scale(1.08);background:#a95d08}
+.reel-gallery-video-title{align-self:flex-start;margin-top:auto;color:#fff;font:700 16px/1.25 'Manrope',sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.reel-gallery-card-foot{display:flex;justify-content:space-between;gap:8px;padding:11px 2px 0;color:#c1cbd3;font-size:8px;font-weight:800;letter-spacing:.11em}
+.reel-gallery-card-foot span:first-child{color:#e5a03b}
+.reel-gallery-bottom{margin-top:16px;padding-top:15px;border-top:1px solid rgba(255,255,255,.13)}
+.reel-gallery-bottom b{margin-left:8px;color:#e5a03b;font-size:15px}
+@media(max-width:640px){.reel-gallery-section{margin:12px 0 42px}.reel-gallery-inner{padding:35px 17px 20px}.reel-gallery-heading{display:block;margin:20px 0}.reel-gallery-heading h2{font-size:37px}.reel-gallery-heading>p{margin-top:12px;font-size:12px}.reel-gallery-viewport{margin-right:-17px;padding-right:17px}.reel-gallery-card{flex-basis: min(67vw,245px)}.reel-gallery-bottom{font-size:7px;letter-spacing:.09em}}
