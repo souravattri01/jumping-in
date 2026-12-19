@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: '%s | Jumping.in',
   },
   description:
-    'Explore the best bungee jumping in Rishikesh at Shivpuri. Compare 55m and listed 230m jumps, check prices from ₹1,999, and enquire with Jumping.in.',
+    'Explore the best bungee jumping in Rishikesh at Shivpuri. Compare 55m and listed 230m jumps, check prices from ₹2,200, and enquire with Jumping.in.',
   keywords: [
     'bungee jumping in Rishikesh',
     'best bungee jumping in Rishikesh',
