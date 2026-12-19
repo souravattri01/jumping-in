@@ -957,3 +957,37 @@ body{background:#fff;color:#17191c}
   .site-header .header-cart-icon{grid-column:2;grid-row:1;width:42px;height:42px}
   .site-header .header-book{grid-column:3;grid-row:1;justify-self:end;min-height:40px;padding:10px 12px!important;font-size:8px;white-space:nowrap}
 }
+
+
+/* Correct header grid for the persistent cart control */
+.site-header{
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+}
+.site-header>.wordmark{grid-column:1;grid-row:1}
+.site-header>nav{grid-column:2;grid-row:1}
+.site-header>.header-cart-icon{
+  grid-column:3;grid-row:1;justify-self:center;
+  width:42px;height:42px;min-width:42px;min-height:42px;
+  padding:0!important;margin:0 2px;
+  display:inline-flex;overflow:visible;
+  background:#fff!important;color:#17191c!important;
+  border:1px solid #e5e5e5!important;
+}
+.site-header>.header-cart-icon svg{
+  display:block!important;width:20px!important;height:20px!important;
+  min-width:20px;min-height:20px;overflow:visible;
+  fill:none!important;stroke:#17191c!important;stroke-width:1.7;
+}
+.site-header>.header-cart-icon .header-cart-count{
+  display:grid!important;width:auto;height:19px;min-width:19px;
+  padding:0 5px!important;border:2px solid #fff;border-radius:999px;
+  background:#c95548!important;color:#fff!important;
+}
+.site-header>.header-book{grid-column:4;grid-row:1;justify-self:end}
+@media(max-width:760px){
+ .site-header{grid-template-columns:minmax(0,1fr) 44px auto!important;gap:10px;padding:0 14px;height:68px}
+ .site-header>nav{display:none!important}
+ .site-header>.wordmark{grid-column:1;grid-row:1}
+ .site-header>.header-cart-icon{grid-column:2;grid-row:1;justify-self:center}
+ .site-header>.header-book{grid-column:3;grid-row:1;justify-self:end}
+}
