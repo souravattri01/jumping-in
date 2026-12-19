@@ -67,3 +67,61 @@
 .experience-option{display:flex;text-decoration:none}
 .experience-option:focus-visible{outline:2px solid #d99522;outline-offset:2px}
 @media(max-width:640px){.experience-options{bottom:calc(100% + 8px);max-height:38vh}}
+
+/* Premium, readable experience detail pages */
+.product-page{background:#fff;color:#202831}
+.product-intro{max-width:1240px;margin:0 auto;padding:38px clamp(24px,7vw,96px) 28px;background:#fff}
+.product-breadcrumb{display:flex;gap:9px;align-items:center;margin-bottom:30px;color:#a0a8af;font-size:9px;font-weight:800;letter-spacing:.1em}
+.product-breadcrumb a{color:#7b858e;text-decoration:none}.product-breadcrumb strong{color:#29323b}
+.product-intro>.kicker{color:#a16c19}
+.product-intro h1{margin:12px 0 12px;font:800 clamp(43px,6vw,72px)/.98 'Manrope',sans-serif;letter-spacing:-.065em;color:#171e25}
+.product-intro h1 em{font-style:normal;color:#77828d}
+.product-lead{max-width:690px;margin:0;color:#596570;font-size:16px;line-height:1.7}
+.product-main{max-width:1240px;margin:0 auto;padding:18px clamp(24px,7vw,96px) 55px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,.75fr);gap:28px;align-items:start}
+.product-visual{min-width:0}
+.product-photo{position:relative;min-height:440px;height:clamp(380px,43vw,560px);overflow:hidden;border-radius:14px;background:#e9edf0;box-shadow:0 14px 35px rgba(18,28,38,.10)}
+.product-photo img{object-position:center}
+.photo-caption{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;color:#8a949d;font-size:9px;font-weight:800;letter-spacing:.13em}
+.product-booking-card{position:sticky;top:105px;padding:30px;background:#202831;color:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(22,32,43,.15)}
+.booking-eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:#b7c0c8}
+.product-booking-card h2{margin:13px 0 18px;font:800 clamp(23px,2.5vw,30px)/1.15 'Manrope',sans-serif;letter-spacing:-.04em;color:#fff}
+.product-price{font:800 42px/1 'Manrope',sans-serif;letter-spacing:-.055em;color:#fff;margin:0 0 19px}
+.product-price small{font:500 12px 'DM Sans',sans-serif;letter-spacing:0;color:#bdc6ce}
+.inclusion-line{display:flex;align-items:center;gap:10px;padding:15px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;color:#f3f5f6}
+.inclusion-line span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#dcefe4;color:#26734c;font-weight:900}
+.product-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.product-facts div{padding:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:8px}
+.product-facts div:first-child{grid-column:1/-1}
+.product-facts small{display:block;margin-bottom:5px;color:#aeb8c1;font-size:9px;font-weight:800;letter-spacing:.12em}
+.product-facts strong{font-size:14px;color:#fff}
+.booking-disclaimer{margin:18px 0;color:#c0c8cf;font-size:11px;line-height:1.7}
+.product-book-cta{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:7px;background:#e5a13b;color:#202831!important;text-decoration:none;font-size:12px;font-weight:900;transition:background .2s,transform .2s}
+.product-book-cta:hover{background:#f0b552;transform:translateY(-1px)}
+.product-book-cta span{font-size:17px}
+.booking-secure-note{margin:12px 0 0;text-align:center;color:#aeb8c1;font-size:9px}
+.product-description{max-width:1240px;margin:0 auto;padding:28px clamp(24px,7vw,96px) 90px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:48px;align-items:start}
+.description-main{min-width:0}
+.description-main>.kicker,.eligibility-heading>.kicker{color:#a16c19}
+.description-main>h2{margin:12px 0;font:800 clamp(29px,3.6vw,42px)/1.1 'Manrope',sans-serif;letter-spacing:-.05em;color:#202831}
+.description-main>p{max-width:800px;font-size:16px;line-height:1.85;color:#53606b}
+.eligibility-heading{margin:48px 0 20px}
+.eligibility-heading h2{margin:10px 0;font:800 clamp(25px,3vw,34px)/1.15 'Manrope',sans-serif;letter-spacing:-.04em;color:#202831}
+.eligibility-heading p{max-width:750px;color:#596570;font-size:14px;line-height:1.8}
+.eligibility-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eligibility-card{padding:22px 22px 20px;border:1px solid #e4e8eb;border-radius:11px;background:#fbfcfd}
+.eligibility-number{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#f3eadb;color:#9a671c;font:800 10px 'Manrope',sans-serif}
+.eligibility-card h3{margin:13px 0 9px;color:#202831;font:800 17px 'Manrope',sans-serif}
+.eligibility-card ul{margin:0;padding-left:17px}
+.eligibility-card li{padding:3px 0;color:#53606b;font-size:13px;line-height:1.7}
+.eligibility-card li b{color:#26313b}
+.safety-callout{margin-top:20px;padding:22px 24px;border-left:3px solid #d99a32;background:#f5f7f8;border-radius:0 9px 9px 0}
+.safety-callout strong{font:800 16px 'Manrope',sans-serif;color:#202831}
+.safety-callout p{margin:7px 0 10px;color:#596570;font-size:13px;line-height:1.7}
+.safety-callout a,.description-aside a{color:#815713;font-size:12px;font-weight:800;text-decoration:none}
+.description-aside{position:sticky;top:110px;padding:23px;border:1px solid #e5e9ec;border-radius:11px;background:#f8f9fa}
+.description-aside .kicker{color:#8b949d;font-size:9px;font-weight:800;letter-spacing:.13em}
+.description-aside h3{margin:12px 0 8px;color:#202831;font:800 20px/1.2 'Manrope',sans-serif}
+.description-aside p{color:#5e6973;font-size:13px;line-height:1.75}
+.aside-divider{height:1px;background:#e2e6e9;margin:22px 0}
+@media(max-width:850px){.product-main{grid-template-columns:1fr;gap:18px}.product-booking-card{position:static}.product-description{grid-template-columns:1fr;gap:25px}.description-aside{position:static}.product-photo{height:clamp(300px,65vw,480px);min-height:300px}}
+@media(max-width:600px){.product-intro{padding:25px 19px 18px}.product-breadcrumb{margin-bottom:22px;font-size:8px}.product-intro h1{font-size:43px}.product-lead{font-size:14px}.product-main{padding:10px 18px 35px}.product-photo{height:280px;min-height:280px;border-radius:10px}.product-booking-card{padding:23px;border-radius:11px}.product-price{font-size:36px}.product-description{padding:18px 19px 60px}.description-main>p{font-size:14px}.eligibility-grid{grid-template-columns:1fr}.eligibility-card{padding:19px}.eligibility-card li{font-size:13px}}
