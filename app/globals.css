@@ -776,3 +776,47 @@ a[class*="cta"]:hover {
     padding:11px 17px;
   }
 }
+
+
+/* Jumping.in brand palette: white, graphite, soft grey and coral */
+:root{
+  --ink:#17191c;
+  --muted:#666b70;
+  --line:#e5e5e5;
+  --soft:#f4f4f3;
+  --orange:#c95548;
+  --dark:#151719;
+  --cta-ink:#17191c;
+  --cta-accent:#c95548;
+  --brand-coral:#c95548;
+  --brand-coral-dark:#a94339;
+  --brand-coral-soft:#f8eeec;
+}
+body{background:#fff;color:#17191c}
+.site-header{background:rgba(255,255,255,.97);border-bottom-color:#e8e8e8}
+.site-header nav{background:#f3f3f2;border-color:#e8e8e8}
+.site-header nav a:hover{color:var(--brand-coral)}
+.header-book,.primary-button,.product-book-cta,.add-cart-button,.modal-primary,.booking-form button,.cart-checkout button{
+  background:#17191c;border-color:#17191c;color:#fff!important;
+}
+.header-book:hover,.primary-button:hover,.product-book-cta:hover,.add-cart-button:hover,.modal-primary:hover,.booking-form button:hover,.cart-checkout button:hover{
+  background:var(--brand-coral-dark);border-color:var(--brand-coral-dark);
+}
+.hero-search .chooser-action{background:var(--brand-coral);border-color:var(--brand-coral);color:#fff}
+.hero-search .chooser-action:hover{background:var(--brand-coral-dark);border-color:var(--brand-coral-dark)}
+.feature-bottom a,.text-link,.product-category-card:hover,.option-arrow{color:var(--brand-coral)}
+.feature-bottom a:hover,.modal-secondary:hover{background:var(--brand-coral-soft);border-color:var(--brand-coral)}
+.save-tag,.feature-tag,.journey-step>span,.modal-number,.reel-gallery-count,.reel-gallery-kicker,
+.reel-gallery-bottom b,.reel-gallery-secondary-copy>span,.reel-gallery-secondary-copy small b{
+  color:var(--brand-coral);
+}
+.save-tag{background:var(--brand-coral);color:#fff}
+.product-category-card:hover{border-color:#d9a29c;background:var(--brand-coral-soft)}
+.experience-option:hover,.experience-option:focus-visible{background:#faf4f3;border-color:#e9c9c5}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{outline:1px solid var(--brand-coral);border-color:var(--brand-coral)}
+.content-page .notice{border-left-color:var(--brand-coral)}
+.reel-gallery-social a:hover{background:#fff;color:var(--brand-coral-dark)}
+.reel-gallery-section{background:var(--brand-coral)}
+.closing-band{background:#f3f3f2}
+.inner-hero{background:#f3f3f2}
+.site-footer{background:#fff;border-top-color:#e8e8e8}
