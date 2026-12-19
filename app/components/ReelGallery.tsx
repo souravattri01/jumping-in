@@ -41,7 +41,7 @@ export default function ReelGallery() {
         <div className="reel-gallery-viewport">
           <div className="reel-gallery-track">
             {clips.map((clip, index) => (
-              <article className={playing === index ? 'reel-gallery-card is-playing' : 'reel-gallery-card'} key={clip.number}>
+              <article className={`${index === 0 ? 'reel-gallery-card reel-gallery-featured' : 'reel-gallery-card reel-gallery-secondary'} ${playing === index ? 'is-playing' : ''}`} key={clip.number}>
                 <div className="reel-gallery-frame">
                   <video ref={el => { refs.current[index] = el; }} src={clip.src} playsInline preload="metadata" onEnded={() => setPlaying(null)} />
                   <div className="reel-gallery-overlay">
