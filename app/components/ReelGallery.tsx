@@ -51,7 +51,7 @@ export default function ReelGallery() {
           <div className="reel-gallery-social">
             <span className="reel-gallery-social-mark">◎</span>
             <div><strong>Follow @jumping.in</strong><small>More adventure moments on Instagram</small></div>
-            <a href="https://www.instagram.com/jumping.in/" target="_blank" rel="noopener noreferrer" aria-label="Follow Jumping.in on Instagram">FOLLOW US ↗</a>
+            <a href="https://www.instagram.com/jumping.in/" target="_blank" rel="noopener noreferrer" aria-label="Follow Jumping.in on Instagram">FOLLOW US</a>
           </div>
         </div>
       </div>
