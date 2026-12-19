@@ -13,7 +13,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
 
   return <main className="product-page">
     <header className="site-header">
-      <Link href="/" className="wordmark">JUMPING<span>.</span><i>IN</i></Link>
+      <Link href="/" className="wordmark" aria-label="Jumping.co.in home"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link>
       <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link></nav>
       <Link className="header-book" href="/book">Request a jump <span>↗</span></Link>
     </header>
