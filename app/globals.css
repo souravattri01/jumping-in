@@ -653,3 +653,75 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
 .primary-button span{display:none!important}
 .product-category-card{justify-content:flex-start}
 .product-category-card>span:nth-child(2){flex:1}
+
+
+/* Unified premium pill-button system inspired by the Instagram follow CTA */
+:root{--cta-ink:#17334a;--cta-accent:#f0a13a}
+.site-header .header-book,
+.hero-search .chooser-action,
+.primary-button,
+.product-book-cta,
+.add-cart-button,
+.modal-primary,
+.modal-secondary,
+.booking-form button,
+.cart-checkout button,
+.reel-gallery-social a,
+.feature-bottom a{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 21px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:none;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.site-header .header-book,
+.primary-button,
+.product-book-cta,
+.add-cart-button,
+.modal-primary,
+.booking-form button,
+.cart-checkout button{
+  background:var(--cta-ink);
+  border:1px solid var(--cta-ink);
+  color:#fff!important;
+}
+.site-header .header-book:hover,
+.primary-button:hover,
+.product-book-cta:hover,
+.add-cart-button:hover,
+.modal-primary:hover,
+.booking-form button:hover,
+.cart-checkout button:hover{background:#244b68;border-color:#244b68;transform:translateY(-1px)}
+.hero-search .chooser-action,
+.modal-secondary,
+.feature-bottom a{
+  background:transparent;
+  border:1px solid currentColor;
+  color:inherit;
+}
+.hero-search .chooser-action{color:#a95d08}
+.modal-secondary:hover,.feature-bottom a:hover{background:rgba(23,51,74,.06);transform:translateY(-1px)}
+.product-category-card{
+  border-radius:18px;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.product-category-card:hover{background:#f8fafb;border-color:#bdc8d1;transform:translateY(-1px)}
+.reel-gallery-social a{border-radius:999px}
+.reel-gallery-social a:hover{background:#fff;color:#17334a}
+.reel-tile-shade button{border-radius:50%;min-height:0;padding:0}
+@media(max-width:640px){
+ .site-header .header-book{min-height:40px;padding:10px 15px;border-radius:999px}
+ .hero-search .chooser-action{min-height:40px;padding:10px 15px;border-radius:999px}
+ .feature-bottom a{min-height:36px;padding:8px 13px;font-size:9px}
+ .primary-button,.product-book-cta,.add-cart-button{width:auto;min-height:43px;padding:12px 17px}
+ .product-category-card{border-radius:15px}
+}
