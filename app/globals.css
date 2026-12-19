@@ -820,3 +820,8 @@ body{background:#fff;color:#17191c}
 .closing-band{background:#f3f3f2}
 .inner-hero{background:#f3f3f2}
 .site-footer{background:#fff;border-top-color:#e8e8e8}
+
+
+/* Use a relevant bungee-jumping photograph in the safety guidance section */
+.safety-image{position:relative;overflow:hidden;background:#17232d}
+.safety-image img{object-fit:cover;object-position:center}
