@@ -125,3 +125,24 @@
 .aside-divider{height:1px;background:#e2e6e9;margin:22px 0}
 @media(max-width:850px){.product-main{grid-template-columns:1fr;gap:18px}.product-booking-card{position:static}.product-description{grid-template-columns:1fr;gap:25px}.description-aside{position:static}.product-photo{height:clamp(300px,65vw,480px);min-height:300px}}
 @media(max-width:600px){.product-intro{padding:25px 19px 18px}.product-breadcrumb{margin-bottom:22px;font-size:8px}.product-intro h1{font-size:43px}.product-lead{font-size:14px}.product-main{padding:10px 18px 35px}.product-photo{height:280px;min-height:280px;border-radius:10px}.product-booking-card{padding:23px;border-radius:11px}.product-price{font-size:36px}.product-description{padding:18px 19px 60px}.description-main>p{font-size:14px}.eligibility-grid{grid-template-columns:1fr}.eligibility-card{padding:19px}.eligibility-card li{font-size:13px}}
+
+/* Refined briefing strip: white canvas with a restrained orange cube motif */
+.briefing-section{position:relative;isolation:isolate;max-width:none;padding:72px max(5vw,calc((100vw - 1140px)/2)) 78px;background-color:#fff;background-image:linear-gradient(30deg,transparent 24%,rgba(226,151,47,.055) 25%,rgba(226,151,47,.055) 26%,transparent 27%,transparent 74%,rgba(226,151,47,.045) 75%,rgba(226,151,47,.045) 76%,transparent 77%),linear-gradient(150deg,transparent 24%,rgba(226,151,47,.045) 25%,rgba(226,151,47,.045) 26%,transparent 27%,transparent 74%,rgba(226,151,47,.035) 75%,rgba(226,151,47,.035) 76%,transparent 77%);background-size:42px 72px;background-position:0 0,21px 36px}
+.briefing-section:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.94),rgba(255,255,255,.82) 48%,rgba(255,255,255,.94));pointer-events:none}
+.briefing-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:0 auto 27px;max-width:1140px}
+.briefing-heading .eyebrow{display:flex;align-items:center;gap:10px;color:#313a43}
+.briefing-diamond{width:8px;height:8px;display:inline-block;background:#e99a2b;transform:rotate(45deg)}
+.briefing-heading h2{margin:15px 0 0;font:800 clamp(30px,3.5vw,43px)/1.08 'Manrope',sans-serif;letter-spacing:-.045em;color:#202831}
+.briefing-heading h2 em{font-style:normal;color:#7c8791}
+.briefing-heading>p{max-width:330px;margin:0 0 4px;color:#68737d;font-size:13px;line-height:1.7}
+.briefing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1140px;margin:0 auto;border:1px solid rgba(220,155,65,.24);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.86);box-shadow:0 10px 30px rgba(30,38,45,.035)}
+.briefing-card{min-height:205px;padding:21px 22px 20px;border-right:1px solid rgba(220,155,65,.22);transition:background .2s,transform .2s}
+.briefing-card:last-child{border-right:0}
+.briefing-card:hover{background:rgba(255,248,237,.9)}
+.briefing-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}
+.briefing-index{font:800 25px/1 'Manrope',sans-serif;color:#e28e1d;letter-spacing:-.04em}
+.briefing-icon{width:35px;height:35px;display:grid;place-items:center;border:1px solid #f0dfc5;border-radius:8px;background:#fffaf2;color:#9a681e;font-size:20px}
+.briefing-card h3{margin:0 0 9px;font:800 13px/1.35 'Manrope',sans-serif;letter-spacing:.025em;color:#252e37}
+.briefing-card p{max-width:245px;margin:0;color:#68737d;font-size:11px;line-height:1.75}
+@media(max-width:850px){.briefing-section{padding:58px 25px 62px}.briefing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.briefing-card:nth-child(2){border-right:0}.briefing-card:nth-child(-n+2){border-bottom:1px solid rgba(220,155,65,.22)}}
+@media(max-width:600px){.briefing-section{padding:48px 18px 52px}.briefing-heading{display:block;margin-bottom:20px}.briefing-heading h2{font-size:32px}.briefing-heading>p{margin-top:12px;font-size:12px}.briefing-grid{grid-template-columns:1fr 1fr;border-radius:10px}.briefing-card{min-height:185px;padding:16px 13px}.briefing-card-top{margin-bottom:18px}.briefing-index{font-size:22px}.briefing-icon{width:30px;height:30px}.briefing-card h3{font-size:11px}.briefing-card p{font-size:10px;line-height:1.65}}
