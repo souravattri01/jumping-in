@@ -16,7 +16,7 @@ export default function ExperienceChooser() {
       <button className="hero-search" type="button" aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen(value => !value)}>
         <span className="search-symbol">⌕</span>
         <span>Choose your bungee experience</span>
-        <span className="chooser-action">{open ? 'Close' : 'Explore'} <b>{open ? '×' : '↗'}</b></span>
+        <span className="chooser-action">{open ? 'Close' : 'Explore'} <b>{open ? '×' : ''}</b></span>
       </button>
 
       {open && (
@@ -27,7 +27,7 @@ export default function ExperienceChooser() {
               <span className="option-number">{item.number}</span>
               <span className="option-copy"><strong>{item.name}</strong><small>{item.inclusion}</small></span>
               <strong className="option-price">{item.price}</strong>
-              <span className="option-arrow">↗</span>
+              <span className="option-arrow"></span>
             </Link>
           ))}
         </div>
