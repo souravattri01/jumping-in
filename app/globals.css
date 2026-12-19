@@ -600,3 +600,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c7
  .reel-gallery-social small{font-size:8px}
  .reel-gallery-social a{padding:9px 10px;font-size:7px}
 }
+
+/* Mobile-only alignment fix for the adventure collage */
+@media(max-width:760px){
+  .reel-gallery-section{left:auto;transform:none;width:100%;max-width:100%;margin:18px 0 36px;box-sizing:border-box}
+  .reel-gallery-shell{width:100%;max-width:100%;box-sizing:border-box;padding:30px 16px 30px}
+  .reel-gallery-intro{width:100%;box-sizing:border-box;margin:0 0 20px}
+  .reel-gallery-intro h2{font-size:clamp(30px,8vw,37px);line-height:1.06}
+  .reel-gallery-intro>p{max-width:100%;line-height:1.55}
+  .reel-gallery-collage{width:100%;max-width:100%;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:10px;margin:0}
+  .reel-tile{width:100%;min-width:0;aspect-ratio:3/4;border-radius:11px;grid-column:auto;grid-row:auto}
+  .reel-tile-1,.reel-tile-2,.reel-tile-3,.reel-tile-4{grid-column:auto;grid-row:auto}
+  .reel-tile video{width:100%;height:100%;object-fit:cover}
+  .reel-tile-shade{padding:10px}
+  .reel-tile-tag{font-size:7px;letter-spacing:.1em}
+  .reel-tile-shade button{width:32px;height:32px;margin-top:8px;font-size:10px}
+  .reel-tile-shade strong{font-size:clamp(11px,3.2vw,14px);line-height:1.2}
+  .reel-gallery-social{grid-column:1/-1;grid-row:auto;width:100%;min-width:0;min-height:68px;box-sizing:border-box;padding:10px 12px;gap:9px;border-radius:10px}
+  .reel-gallery-social-mark{flex:0 0 32px;width:32px;height:32px}
+  .reel-gallery-social>div{min-width:0}
+  .reel-gallery-social strong{font-size:10px}
+  .reel-gallery-social small{font-size:8px;white-space:normal}
+  .reel-gallery-social a{flex:0 0 auto;margin-left:auto;padding:9px 10px;font-size:7px;white-space:nowrap}
+}
+@media(max-width:380px){
+  .reel-gallery-shell{padding-left:12px;padding-right:12px}
+  .reel-gallery-collage{gap:8px}
+  .reel-gallery-social{gap:7px;padding:9px}
+  .reel-gallery-social a{padding:8px;font-size:6px}
+}
