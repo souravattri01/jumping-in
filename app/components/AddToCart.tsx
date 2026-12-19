@@ -16,7 +16,6 @@ export default function AddToCart({product}:{product:CartProduct}) {
     if(existing) existing.quantity=(existing.quantity ?? 1)+1;
     else cart.push({...product,quantity:1});
     localStorage.setItem(key,JSON.stringify(cart));
-    window.dispatchEvent(new Event('jumping-cart-updated'));
     setAdded(true);
     router.push('/cart');
   }
