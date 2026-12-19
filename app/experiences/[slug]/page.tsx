@@ -6,7 +6,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
   const {slug}=await params;
   const highest=slug==='230-metre-bungee-jump';
   const standard=slug==='55-metre-bungee-jump';
-  if(!highest&&!standard) return <main><section className="inner-hero"><h1>EXPERIENCE<br/><em>NOT FOUND</em></h1><Link href="/">Return home ↗</Link></section></main>;
+  if(!highest&&!standard) return <main><section className="inner-hero"><h1>EXPERIENCE<br/><em>NOT FOUND</em></h1><Link href="/">Return home </Link></section></main>;
 
   const title=highest?"India's Highest Bungee Jump":'Bungee Jumping in Rishikesh';
   const image=highest?'/images/IMG_6448%20(1).PNG':'/images/IMG_6210.JPEG';
@@ -15,8 +15,8 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
   return <main className="product-page">
     <header className="site-header">
       <Link href="/" className="wordmark" aria-label="Jumping.co.in home"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link>
-      <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link><Link href="/cart">Cart ↗</Link></nav>
-      <Link className="header-book" href="/book">Request a jump <span>↗</span></Link>
+      <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link><Link href="/cart">Cart </Link></nav>
+      <Link className="header-book" href="/book">Request a jump <span></span></Link>
     </header>
 
     <section className="product-intro">
@@ -60,7 +60,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
             <article className="eligibility-card"><span className="eligibility-number">03</span><h3>Medical &amp; health</h3><ul><li>BP, pulse rate and oxygen (SpO₂) levels will be checked before the jump.</li><li>Participants must be physically fit and medically suitable.</li><li>Disclose existing medical conditions before participating.</li><li>Inform the safety team about any major surgery in the past.</li><li>Hiding medical history or health information is strictly prohibited.</li></ul></article>
             <article className="eligibility-card"><span className="eligibility-number">04</span><h3>Safety guidelines</h3><ul><li>Follow instructions from trained jump masters and safety personnel.</li><li>The safety team’s eligibility decision is final.</li><li>Cooperate during the safety briefing and equipment checks.</li><li>Jumping is permitted only after all required safety procedures are complete.</li></ul></article>
           </div>
-          <div className="safety-callout"><strong>Your safety comes first.</strong><p>Be open about your health, follow every instruction and wait for the team’s clearance before jumping.</p><Link href="/safety">Read full safety information ↗</Link></div>
+          <div className="safety-callout"><strong>Your safety comes first.</strong><p>Be open about your health, follow every instruction and wait for the team’s clearance before jumping.</p><Link href="/safety">Read full safety information </Link></div>
         </> : <>
           <div className="eligibility-heading"><span className="kicker">BEFORE YOU JUMP</span><h2>Rules, eligibility &amp; safety</h2><p>These are the activity details supplied for this experience. The on-site operator and safety team make the final decision on participant eligibility.</p></div>
           <div className="eligibility-grid">
@@ -69,7 +69,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
             <article className="eligibility-card"><span className="eligibility-number">03</span><h3>Safety checks</h3><ul><li>Attend the full safety briefing and follow the jump master’s instructions.</li><li>Staff will fit and check the required harness and safety equipment.</li><li>The jump rope is adjusted according to participant weight.</li><li>Inform the team about medical conditions or previous major surgery before participating.</li></ul></article>
             <article className="eligibility-card"><span className="eligibility-number">04</span><h3>Jump options &amp; timing</h3><ul><li>Water-splash bungee option is available.</li><li>Airbag safety is listed in the supplied activity details.</li><li>Stated operating hours: <b>9:00 AM–8:00 PM</b>.</li><li>Activity location: <b>Shivpuri, Rishikesh</b>.</li></ul></article>
           </div>
-          <div className="safety-callout"><strong>Safety comes before the jump.</strong><p>Trained jump personnel provide guidance, equipment fitting and checks. Disclose all relevant health information and participate only after the safety team gives clearance. Safety procedures and operation remain subject to the actual operator’s current protocols and site conditions.</p><Link href="/safety">Read full safety information ↗</Link></div>
+          <div className="safety-callout"><strong>Safety comes before the jump.</strong><p>Trained jump personnel provide guidance, equipment fitting and checks. Disclose all relevant health information and participate only after the safety team gives clearance. Safety procedures and operation remain subject to the actual operator’s current protocols and site conditions.</p><Link href="/safety">Read full safety information </Link></div>
           <div className="eligibility-heading"><span className="kicker">GOOD TO KNOW</span><h2>About the jump</h2><p>The activity information provided describes a platform developed with specialist input from the United Kingdom and operated by trained jump masters. Confirm current operator credentials, equipment standards and package inclusions with the booking team before making your reservation.</p></div>
           <div className="product-faqs">
             <details><summary>What is the height of the bungee jump?<span>+</span></summary><p>The supplied activity details state a genuine 165 ft jump platform.</p></details>
@@ -81,7 +81,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
           </div>
         </>}
       </div>
-      <aside className="description-aside"><span className="kicker">PLAN WITH CONFIDENCE</span><h3>Questions before you book?</h3><p>Our booking team can help with eligibility, preferred dates and the details of your jump.</p><Link href="/book">Talk to the booking team ↗</Link><div className="aside-divider"/><span className="kicker">LOCATION</span><p>Shivpuri, Rishikesh<br/>Uttarakhand, India</p>{standard&&<><div className="aside-divider"/><span className="kicker">PACKAGE PRICES</span><p>Solo: ₹2,200<br/>Couple: ₹3,999</p></>}</aside>
+      <aside className="description-aside"><span className="kicker">PLAN WITH CONFIDENCE</span><h3>Questions before you book?</h3><p>Our booking team can help with eligibility, preferred dates and the details of your jump.</p><Link href="/book">Talk to the booking team </Link><div className="aside-divider"/><span className="kicker">LOCATION</span><p>Shivpuri, Rishikesh<br/>Uttarakhand, India</p>{standard&&<><div className="aside-divider"/><span className="kicker">PACKAGE PRICES</span><p>Solo: ₹2,200<br/>Couple: ₹3,999</p></>}</aside>
     </section>
   </main>;
 }
