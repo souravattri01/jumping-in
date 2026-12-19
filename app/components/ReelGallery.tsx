@@ -45,12 +45,12 @@ export default function ReelGallery() {
                 <div className="reel-gallery-frame">
                   <video ref={el => { refs.current[index] = el; }} src={clip.src} playsInline preload="metadata" onEnded={() => setPlaying(null)} />
                   <div className="reel-gallery-overlay">
-                    <span className="reel-gallery-category">{clip.category}</span>
                     <button type="button" className="reel-gallery-play" onClick={() => toggle(index)} aria-label={playing === index ? 'Pause video' : 'Play video'}>{playing === index ? 'Ⅱ' : '▶'}</button>
-                    <span className="reel-gallery-video-title">{clip.title}</span>
+                    {index === 0 && <><span className="reel-gallery-category">{clip.category}</span><span className="reel-gallery-video-title">{clip.title}</span></>}
                   </div>
                 </div>
-                <div className="reel-gallery-card-foot"><span>{clip.number}</span><span>{clip.category}</span></div>
+                {index !== 0 && <div className="reel-gallery-secondary-copy"><span>{clip.category}</span><strong>{clip.title}</strong><small>WATCH VIDEO <b>↗</b></small></div>}
+                {index === 0 && <div className="reel-gallery-card-foot"><span>FEATURED MOMENT</span><span>01 / 04</span></div>}
               </article>
             ))}
           </div>
