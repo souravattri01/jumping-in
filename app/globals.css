@@ -896,3 +896,20 @@ body{background:#fff;color:#17191c}
   .product-category-card .product-category-icon{flex-basis:40px;width:40px;height:40px;border-radius:11px}
   .product-category-card .product-category-icon::before{width:24px;height:24px}
 }
+
+
+/* Use the supplied transparent PNG artwork in the adventure category tiles */
+.product-category-card .product-category-icon{
+  background:transparent;
+  overflow:visible;
+}
+.product-category-card .product-category-icon::before{display:none!important;content:none!important}
+.product-category-card .product-category-icon img{
+  display:block;
+  width:46px;
+  height:46px;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .product-category-card .product-category-icon img{width:40px;height:40px}
+}
