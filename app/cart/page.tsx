@@ -18,7 +18,7 @@ export default function CartPage(){
  const [items,setItems]=useState<Item[]>([]);
  const [name,setName]=useState('');const [phone,setPhone]=useState('');const [email,setEmail]=useState('');const [notes,setNotes]=useState('');
  useEffect(()=>{try{setItems(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{setItems([])}},[]);
- function save(next:Item[]){setItems(next);localStorage.setItem(KEY,JSON.stringify(next));window.dispatchEvent(new Event('jumping-cart-updated'))}
+ function save(next:Item[]){setItems(next);localStorage.setItem(KEY,JSON.stringify(next))}
  function update(index:number,patch:Partial<Item>){save(items.map((x,i)=>i===index?{...x,...patch}:x))}
  const total=useMemo(()=>items.reduce((sum,x)=>sum+x.price*x.quantity,0),[items]);
  function submit(e:React.FormEvent<HTMLFormElement>){
