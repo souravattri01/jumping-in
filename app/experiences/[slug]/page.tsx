@@ -4,42 +4,43 @@ import Link from 'next/link';
 export default async function ExperiencePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
   const highest=slug==='230-metre-bungee-jump';
-  const valid=highest||slug==='55-metre-bungee-jump';
-  if(!valid) return <main><section className="inner-hero"><h1>EXPERIENCE<br/><em>NOT FOUND</em></h1><Link href="/">Return home ↗</Link></section></main>;
+  const standard=slug==='55-metre-bungee-jump';
+  if(!highest&&!standard) return <main><section className="inner-hero"><h1>EXPERIENCE<br/><em>NOT FOUND</em></h1><Link href="/">Return home ↗</Link></section></main>;
 
-  const title=highest?"India's Highest Bungee Jump":'55-Metre Bungee Jump';
-  const price=highest?'₹5,499':'₹1,999';
-  const image=highest?'/images/IMG_6448%20(1).PNG':'/images/bungee-55m.webp';
-  const inclusion=highest?'Video included':'Free DSLR video';
+  const title=highest?"India's Highest Bungee Jump":'Bungee Jumping in Rishikesh';
+  const image=highest?'/images/IMG_6448%20(1).PNG':'/images/IMG_6210.JPEG';
+  const inclusion=highest?'Jump video included':'Free DSLR video included';
 
   return <main className="product-page">
     <header className="site-header">
       <Link href="/" className="wordmark">JUMPING<span>.</span><i>IN</i></Link>
-      <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faqs">FAQs</Link></nav>
+      <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link></nav>
       <Link className="header-book" href="/book">Request a jump <span>↗</span></Link>
     </header>
 
     <section className="product-intro">
-      <div className="product-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/#experiences">EXPERIENCES</Link><span>/</span><strong>{highest?'230M BUNGEE':'55M BUNGEE'}</strong></div>
+      <div className="product-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/#experiences">EXPERIENCES</Link><span>/</span><strong>{highest?'INDIA’S HIGHEST':'BUNGEE JUMPING'}</strong></div>
       <p className="kicker">SHIVPURI · RISHIKESH · UTTARAKHAND</p>
-      <h1>{highest?<>India’s Highest<br/><em>Bungee Jump.</em></>:<>55-Metre<br/><em>Bungee Jump.</em></>}</h1>
-      <p className="product-lead">{highest?'Experience India’s Highest bungee jump in Rishikesh. The ultimate adventure destination to conquer fear!':'A first leap. A lasting memory. Discover the 55-metre bungee experience in Rishikesh.'}</p>
+      <h1>{highest?<>India’s Highest<br/><em>Bungee Jump.</em></>:<>Bungee Jumping<br/><em>in Rishikesh.</em></>}</h1>
+      <p className="product-lead">{highest?'Experience India’s Highest bungee jump in Rishikesh. The ultimate adventure destination to conquer fear!':'Take the leap in Shivpuri, Rishikesh. Experience a genuine 165 ft bungee jump with a free DSLR video, an optional water splash and an unforgettable view of the valley.'}</p>
     </section>
 
     <section className="product-main">
       <div className="product-visual">
         <div className="product-photo">
-          <Image src={image} alt={highest?'Bungee jumping experience at Thrill Factory in Shivpuri, Rishikesh':'55-metre bungee jumping experience in Rishikesh'} fill priority sizes="(max-width:850px) 100vw, 62vw" style={{objectFit:'cover',objectPosition:'center'}}/>
+          <Image src={image} alt={highest?'Bungee jumping experience at the platform in Shivpuri, Rishikesh':'Bungee jumping in Rishikesh with the jump platform and jumper over the valley'} fill priority sizes="(max-width:850px) 100vw, 62vw" style={{objectFit:'cover',objectPosition:'center'}}/>
         </div>
-        <div className="photo-caption"><span>THE LEAP OF A LIFETIME</span><span>RISHIKESH, INDIA</span></div>
+        <div className="photo-caption"><span>{highest?'THE LEAP OF A LIFETIME':'165 FT · FREE DSLR VIDEO'}</span><span>RISHIKESH, INDIA</span></div>
       </div>
       <aside className="product-booking-card">
         <span className="booking-eyebrow">YOUR EXPERIENCE</span>
         <h2>{title}</h2>
-        <div className="product-price">{price}<small> / person</small></div>
+        {highest ? <div className="product-price">₹5,499<small> / person</small></div> : <div className="product-price-pair"><div><small>SOLO</small><strong>₹2,200</strong></div><div><small>COUPLE</small><strong>₹3,999</strong></div></div>}
         <div className="inclusion-line"><span>✓</span>{inclusion}</div>
         {highest&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>230 metres</strong></div><div><small>AGE RANGE</small><strong>15–55 years</strong></div><div><small>MIN. WEIGHT</small><strong>40 kg</strong></div></div>}
-        <p className="booking-disclaimer">Your preferred date is confirmed by the booking team. Participation is subject to operator approval and site conditions.</p>
+        {standard&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>165 feet</strong></div><div><small>MINIMUM AGE</small><strong>12+ years</strong></div><div><small>SOLO WEIGHT</small><strong>40–120 kg</strong></div><div><small>TANDEM WEIGHT</small><strong>Up to 180 kg with harness</strong></div></div>}
+        {standard&&<div className="product-perks"><span>✓ Water-splash option available</span><span>✓ Airbag safety information supplied</span></div>}
+        <p className="booking-disclaimer">Preferred dates are confirmed by the booking team. Participation is subject to operator approval, safety checks and site conditions.</p>
         <Link className="product-book-cta" href={'/book?experience='+slug}>Request this jump <span>↗</span></Link>
         <p className="booking-secure-note">No live slot inventory · Booking confirmation by our team</p>
       </aside>
@@ -48,8 +49,8 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
     <section className="product-description">
       <div className="description-main">
         <p className="kicker">THE EXPERIENCE</p>
-        <h2>{highest?'Take the leap. Make it unforgettable.':'Your first leap starts here.'}</h2>
-        <p>{highest?'Experience India’s Highest bungee jump in Rishikesh. The ultimate adventure destination to conquer fear! Take on this 230-metre leap in Shivpuri and take home a video of your jump.':'Take on a 55-metre bungee experience in Shivpuri, Rishikesh. Your package includes a free DSLR video to relive the moment.'}</p>
+        <h2>{highest?'Take the leap. Make it unforgettable.':'A 165 ft leap. A memory for life.'}</h2>
+        <p>{highest?'Experience India’s Highest bungee jump in Rishikesh. Take on the leap in Shivpuri and take home a video of your jump.':'Admire the panoramic views of the surroundings as you take on a genuine 165 ft bungee jump in Shivpuri, Rishikesh. The package includes a free DSLR video, and a water-splash bungee option is available. Choose a solo jump or share the experience with a partner, subject to the operator’s approval and applicable safety requirements.'}</p>
         {highest ? <>
           <div className="eligibility-heading"><span className="kicker">BEFORE YOU JUMP</span><h2>Bungee Jumping – Rules &amp; Eligibility Criteria</h2><p>Please read the eligibility criteria and safety guidelines carefully before participating. Final participation approval rests with the on-site safety team.</p></div>
           <div className="eligibility-grid">
@@ -60,11 +61,26 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
           </div>
           <div className="safety-callout"><strong>Your safety comes first.</strong><p>Be open about your health, follow every instruction and wait for the team’s clearance before jumping.</p><Link href="/safety">Read full safety information ↗</Link></div>
         </> : <>
-          <div className="eligibility-heading"><span className="kicker">BEFORE YOU JUMP</span><h2>Eligibility &amp; safety</h2><p>Contact the booking team to confirm the current age, weight and medical eligibility requirements for this experience before booking.</p></div>
-          <div className="safety-callout"><strong>Your safety comes first.</strong><p>Participants must complete registration, the safety briefing and all equipment checks. Follow the instructions of trained jump masters and on-site safety personnel at every stage.</p><Link href="/safety">Read full safety information ↗</Link></div>
+          <div className="eligibility-heading"><span className="kicker">BEFORE YOU JUMP</span><h2>Rules, eligibility &amp; safety</h2><p>These are the activity details supplied for this experience. The on-site operator and safety team make the final decision on participant eligibility.</p></div>
+          <div className="eligibility-grid">
+            <article className="eligibility-card"><span className="eligibility-number">01</span><h3>Age requirement</h3><ul><li>Minimum age: <b>12 years</b>.</li><li>All participants require approval from the on-site safety team.</li></ul></article>
+            <article className="eligibility-card"><span className="eligibility-number">02</span><h3>Weight categories</h3><ul><li>Solo: <b>minimum 40 kg and maximum 120 kg</b>.</li><li>Tandem: <b>maximum combined weight 180 kg with harness</b>.</li><li>Final suitability is confirmed by the operating team.</li></ul></article>
+            <article className="eligibility-card"><span className="eligibility-number">03</span><h3>Safety checks</h3><ul><li>Attend the full safety briefing and follow the jump master’s instructions.</li><li>Staff will fit and check the required harness and safety equipment.</li><li>The jump rope is adjusted according to participant weight.</li><li>Inform the team about medical conditions or previous major surgery before participating.</li></ul></article>
+            <article className="eligibility-card"><span className="eligibility-number">04</span><h3>Jump options &amp; timing</h3><ul><li>Water-splash bungee option is available.</li><li>Airbag safety is listed in the supplied activity details.</li><li>Stated operating hours: <b>10:00 AM–9:00 PM</b>.</li><li>Activity location: <b>Shivpuri, Rishikesh</b>.</li></ul></article>
+          </div>
+          <div className="safety-callout"><strong>Safety comes before the jump.</strong><p>Trained jump personnel provide guidance, equipment fitting and checks. Disclose all relevant health information and participate only after the safety team gives clearance. Safety procedures and operation remain subject to the actual operator’s current protocols and site conditions.</p><Link href="/safety">Read full safety information ↗</Link></div>
+          <div className="eligibility-heading"><span className="kicker">GOOD TO KNOW</span><h2>About the jump</h2><p>The activity information provided describes a platform developed with specialist input from the United Kingdom and operated by trained jump masters. Confirm current operator credentials, equipment standards and package inclusions with the booking team before making your reservation.</p></div>
+          <div className="product-faqs">
+            <details><summary>What is the height of the bungee jump?<span>+</span></summary><p>The supplied activity details state a genuine 165 ft jump platform.</p></details>
+            <details><summary>Is a video included in the package?<span>+</span></summary><p>Yes. A free DSLR video is included as stated in the package details.</p></details>
+            <details><summary>Is water-splash bungee available?<span>+</span></summary><p>Yes. A water-splash bungee option is listed as available. Confirm the option and any applicable conditions with the booking team.</p></details>
+            <details><summary>What are the operating hours?<span>+</span></summary><p>The stated activity timing is between 10:00 AM and 9:00 PM, subject to operator confirmation and site conditions.</p></details>
+            <details><summary>Where is the activity located?<span>+</span></summary><p>The activity location provided is Shivpuri, Rishikesh, Uttarakhand.</p></details>
+            <details><summary>How do I book a solo or couple jump?<span>+</span></summary><p>Send a booking request and specify whether you are enquiring about the solo or couple package. The team will confirm the details, preferred date and booking terms.</p></details>
+          </div>
         </>}
       </div>
-      <aside className="description-aside"><span className="kicker">PLAN WITH CONFIDENCE</span><h3>Questions before you book?</h3><p>Our booking team can help with eligibility, preferred dates and the details of your jump.</p><Link href="/book">Talk to the booking team ↗</Link><div className="aside-divider"/><span className="kicker">LOCATION</span><p>Shivpuri, Rishikesh<br/>Uttarakhand, India</p></aside>
+      <aside className="description-aside"><span className="kicker">PLAN WITH CONFIDENCE</span><h3>Questions before you book?</h3><p>Our booking team can help with eligibility, preferred dates and the details of your jump.</p><Link href="/book">Talk to the booking team ↗</Link><div className="aside-divider"/><span className="kicker">LOCATION</span><p>Shivpuri, Rishikesh<br/>Uttarakhand, India</p>{standard&&<><div className="aside-divider"/><span className="kicker">PACKAGE PRICES</span><p>Solo: ₹2,200<br/>Couple: ₹3,999</p></>}</aside>
     </section>
   </main>;
 }
