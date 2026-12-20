@@ -36,7 +36,7 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
       <aside className="product-booking-card">
         <span className="booking-eyebrow">YOUR EXPERIENCE</span>
         <h2>{title}</h2>
-        {highest ? <div className="product-price">₹5,499<small> / person</small></div> : <div className="product-price-pair"><div><small>SOLO</small><strong>₹2,200</strong></div><div><small>COUPLE</small><strong>₹3,999</strong></div></div>}
+        {highest ? <div className="product-price offer-price-detail"><span className="offer-discount">15% OFF</span><div><del>₹6,500</del><strong>₹5,499</strong><small> / person</small></div></div> : <div className="product-price-pair"><div><small>SOLO · 27% OFF</small><del>₹3,000</del><strong>₹2,200</strong></div><div><small>COUPLE</small><strong>₹3,999</strong></div></div>}
         <div className="inclusion-line"><span>✓</span>{inclusion}</div>
         {highest&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>230 metres</strong></div><div><small>AGE RANGE</small><strong>15–55 years</strong></div><div><small>MIN. WEIGHT</small><strong>40 kg</strong></div></div>}
         {standard&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>165 feet</strong></div><div><small>MINIMUM AGE</small><strong>12+ years</strong></div><div><small>SOLO WEIGHT</small><strong>40–120 kg</strong></div><div><small>TANDEM WEIGHT</small><strong>Up to 180 kg with harness</strong></div></div>}
