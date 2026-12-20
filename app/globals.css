@@ -913,3 +913,20 @@ body{background:#fff;color:#17191c}
 @media(max-width:760px){
   .product-category-card .product-category-icon img{width:40px;height:40px}
 }
+
+
+/* Offer pricing: original price, current price and discount label */
+.offer-price{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.offer-price>div{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.offer-price del,.offer-price-detail del,.product-price-pair del{font-size:12px;font-weight:600;color:#85898d;text-decoration-thickness:1px}
+.offer-price strong{font:800 22px 'Manrope',sans-serif;color:#17191c;white-space:nowrap}
+.offer-discount{display:inline-flex;align-items:center;padding:5px 8px;border-radius:5px;background:#f8eeec;color:#a94339;font-size:9px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.offer-price-detail{align-items:flex-start;gap:8px}
+.offer-price-detail>div{justify-content:flex-start;align-items:baseline;gap:9px}
+.offer-price-detail>div>strong{font:800 29px 'Manrope',sans-serif;color:#17191c}
+.offer-price-detail>div>small{font-size:11px;color:#73787d}
+.product-price-pair>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.product-price-pair>div>strong{font:800 23px 'Manrope',sans-serif}
+.offer-price-aside{align-items:flex-start;margin:12px 0 18px}
+.offer-price-aside>div{justify-content:flex-start}
+@media(max-width:760px){.offer-price strong{font-size:19px}.offer-price-detail>div>strong{font-size:26px}}
