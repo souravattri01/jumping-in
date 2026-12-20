@@ -930,3 +930,27 @@ body{background:#fff;color:#17191c}
 .offer-price-aside{align-items:flex-start;margin:12px 0 18px}
 .offer-price-aside>div{justify-content:flex-start}
 @media(max-width:760px){.offer-price strong{font-size:19px}.offer-price-detail>div>strong{font-size:26px}}
+
+
+/* Improve visibility of image labels on all bungee and rafting experience cards */
+.feature-photo .feature-tag{
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  max-width:calc(100% - 28px);
+  padding:10px 13px;
+  background:rgba(23,25,28,.94);
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.34);
+  border-left:3px solid #c95548;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.09em;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:0 3px 12px rgba(0,0,0,.24);
+}
+@media(max-width:760px){
+  .feature-photo .feature-tag{font-size:9px;padding:9px 10px;letter-spacing:.06em}
+}
