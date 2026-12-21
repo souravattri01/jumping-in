@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 
 export type CartProduct = { id:string; name:string; price:number; detail?:string; quantity?:number };
 
-export default function AddToCart({product}:{product:CartProduct}) {
+export default function AddToCart({product,label}:{product:CartProduct;label?:string}) {
   const [added,setAdded]=useState(false);
   const router=useRouter();
   function add(){
@@ -19,5 +19,5 @@ export default function AddToCart({product}:{product:CartProduct}) {
     setAdded(true);
     router.push('/cart');
   }
-  return <button type="button" className="product-book-cta add-cart-button" onClick={add}>{added?'Added to cart':'Add to cart'} <span>＋</span></button>;
+  return <button type="button" className="product-book-cta add-cart-button" onClick={add}>{added?'Added to cart':(label ?? 'Add to cart')} <span>＋</span></button>;
 }
