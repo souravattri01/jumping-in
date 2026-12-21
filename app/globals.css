@@ -1053,3 +1053,41 @@ body{background:#fff;color:#17191c}
  .reel-tile-shade .reel-tile-controls button{width:35px;height:35px}
  .reel-tile-shade .reel-tile-controls .reel-sound-button{width:32px;height:32px}
 }
+
+
+/* Refined pricing contrast inside dark product booking panels */
+.product-booking-card .product-price{
+  color:#f7f8fa;
+}
+.product-booking-card .offer-price-detail>div>strong{
+  color:#f4bd62;
+  font-size:32px;
+  font-weight:800;
+  letter-spacing:-.045em;
+  text-shadow:0 1px 0 rgba(0,0,0,.12);
+}
+.product-booking-card .offer-price-detail>div>del,
+.product-booking-card .product-price-pair del{
+  color:#b9c2cb;
+  text-decoration-color:#8d98a3;
+}
+.product-booking-card .offer-price-detail>div>small{
+  color:#c2cbd3;
+}
+.product-booking-card .product-price-pair>div>strong{
+  color:#f4bd62;
+  font:800 26px/1.15 'Manrope',sans-serif;
+  letter-spacing:-.035em;
+}
+.product-booking-card .product-price-pair>div>small{
+  color:#d0d7de;
+}
+.product-booking-card .offer-discount{
+  background:#f8e8e4;
+  color:#a34337;
+  border:1px solid rgba(255,255,255,.2);
+}
+@media(max-width:760px){
+  .product-booking-card .offer-price-detail>div>strong{font-size:29px}
+  .product-booking-card .product-price-pair>div>strong{font-size:23px}
+}
