@@ -1040,3 +1040,16 @@ body{background:#fff;color:#17191c}
   color:#fffdf8;
   text-shadow:0 2px 12px rgba(0,0,0,.5);
 }
+
+
+/* Reel playback and per-video sound controls */
+.reel-tile-controls{pointer-events:none;align-self:flex-end;display:flex;align-items:center;gap:8px;margin-top:12px}
+.reel-tile-shade .reel-tile-controls button{pointer-events:auto;align-self:auto;margin:0;width:39px;height:39px}
+.reel-tile-shade .reel-tile-controls .reel-sound-button{width:35px;height:35px;background:rgba(20,20,20,.48)}
+.reel-sound-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reel-tile-shade .reel-tile-controls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){
+ .reel-tile-controls{gap:7px;margin-top:10px}
+ .reel-tile-shade .reel-tile-controls button{width:35px;height:35px}
+ .reel-tile-shade .reel-tile-controls .reel-sound-button{width:32px;height:32px}
+}
