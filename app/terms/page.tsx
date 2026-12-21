@@ -18,6 +18,7 @@ const sections = [
   { title: '15. Changes to these Terms', body: ['Jumping.in may update these Terms from time to time. The revised version will be published on this page with an updated date. Changes will apply as permitted by applicable law.'] },
   { title: '16. Governing law and jurisdiction', body: ['These Terms are governed by the laws of India. Disputes will be subject to the jurisdiction of competent courts in Uttarakhand, India, subject to mandatory consumer protection laws and any other mandatory legal provisions.'] },
   { title: '17. Contact', body: ['For booking enquiries, cancellations, refunds or questions about these Terms, contact the Jumping.in booking team:', 'Email: indiajumping.in@gmail.com', 'Phone / WhatsApp: +91 78895 87969', 'Location: Shivpuri, Rishikesh, Uttarakhand, India'] }
+  { title: '18. Website ownership and management', body: ['Jumping.in is founded and managed by Sourav Attri. Jumping.in operates as an online booking facilitation platform and is not the on-site operator of the adventure activities listed on this website.'] },
 ];
 
 export default function TermsPage() {
