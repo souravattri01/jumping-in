@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
         merchantOrderId, amount: amountPaise, expireAfter: 900,
         paymentFlow: { type: 'PG_CHECKOUT', merchantUrls: { redirectUrl } },
         metaInfo: { udf1: customer.id, udf2: 'Jumping.in website booking' },
-        prefillUserLoginDetails: { phoneNumber: normalizedPhone },
+        prefillUserLoginDetails: { phoneNumber: normalizedPhone.slice(-10) },
       }),
       cache: 'no-store',
     });
