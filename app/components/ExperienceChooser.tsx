@@ -6,6 +6,7 @@ import Link from 'next/link';
 const options = [
   { slug:'/indiashighestbungeejumping', name:'India’s Highest Bungee Jump', price:'₹5,499', inclusion:'230 metres · Video included', category:'Bungee' },
   { slug:'/experiences/55-metre-bungee-jump', name:'Bungee Jumping in Rishikesh', price:'₹2,200 solo · ₹3,999 couple', inclusion:'55 metres · Free DSLR video', category:'Bungee' },
+  { slug:'/experiences/freestyle-bungee-jump', name:'Freestyle Bungee Jumping', price:'₹1,999', inclusion:'160 feet · Free drone video', category:'Bungee' },
   { slug:'/experiences/rafting/12-km', name:'12 KM River Rafting', price:'₹1,190', inclusion:'Brahmpuri to Neem Beach', category:'Rafting' },
   { slug:'/experiences/rafting/16-km', name:'16 KM River Rafting', price:'₹1,490', inclusion:'Shivpuri to Neem Beach', category:'Rafting' },
   { slug:'/experiences/rafting/26-km', name:'26 KM River Rafting', price:'₹2,390', inclusion:'Marine Drive to Neem Beach', category:'Rafting' },
