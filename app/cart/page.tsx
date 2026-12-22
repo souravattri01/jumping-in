@@ -25,6 +25,16 @@ export default function CartPage(){
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(submitting||items.length===0)return;
+  const invalidIndex=items.findIndex(item=>{
+   if(!item.date||item.date<new Date().toISOString().slice(0,10))return true;
+   if(isCombo(item.id))return !item.bungeeTime||!item.raftingTime;
+   return !item.time;
+  });
+  if(invalidIndex!==-1){
+   setCheckoutError('Please select a valid date and time for every experience before proceeding to payment.');
+   document.querySelectorAll('.cart-item')[invalidIndex]?.scrollIntoView({behavior:'smooth',block:'center'});
+   return;
+  }
   setSubmitting(true);setCheckoutError('');
   try{
    const response=await fetch('/api/payments/phonepe/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,name,phone,email,notes})});
