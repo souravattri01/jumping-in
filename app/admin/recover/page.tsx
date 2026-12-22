@@ -45,11 +45,11 @@ export default function RecoverAccountPage() {
         <label>Email address
           <input type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@company.com" />
         </label>
-        <label>6-digit recovery code
-          <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="123456" />
+        <label>8-digit recovery code
+          <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{8}" maxLength={8} required value={token} onChange={e => setToken(e.target.value.replace(/\D/g, '').slice(0, 8))} placeholder="123456" />
         </label>
         {error && <div className="tf-admin-error">{error}</div>}
-        <button type="submit" disabled={busy || token.length !== 6}>{busy ? 'Verifying…' : 'Verify code'}</button>
+        <button type="submit" disabled={busy || token.length !== 8}>{busy ? 'Verifying…' : 'Verify code'}</button>
         <small><Link href="/admin/login">Return to staff sign in</Link></small>
       </form>
     </main>
