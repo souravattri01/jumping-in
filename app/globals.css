@@ -1329,3 +1329,48 @@ body{background:#fff;color:#17191c}
 @media(prefers-reduced-motion:reduce){
  .site-route-loading-spinner{animation-duration:2s}
 }
+
+
+/* Persistent, easy-to-find cart action in the site header */
+.site-header .header-cart-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:48px;
+  height:48px;
+  margin-left:auto;
+  border:1px solid #e6e3df;
+  border-radius:50%;
+  background:#fff;
+  color:#24292d;
+  text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.site-header .header-cart-icon:hover{
+  background:#f8f4ef;
+  border-color:#c95548;
+  transform:translateY(-1px);
+}
+.site-header .header-cart-icon svg{
+  display:block;
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.site-header .header-cart-icon:focus-visible{
+  outline:3px solid rgba(201,85,72,.45);
+  outline-offset:3px;
+}
+@media(max-width:760px){
+ .site-header .header-cart-icon{
+  width:46px;
+  height:46px;
+  margin-left:auto;
+ }
+ .site-header .header-cart-icon svg{width:23px;height:23px}
+}
