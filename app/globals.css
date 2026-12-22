@@ -1441,3 +1441,11 @@ body{background:#fff;color:#17191c}
 .payment-home-link{display:inline-block;margin-top:24px;color:#626970;text-decoration:underline;text-underline-offset:4px}
 .cart-checkout button:disabled{opacity:.65;cursor:wait}
 @media(max-width:640px){.payment-result-page{padding:18px 14px}.payment-result-card{border-radius:18px;padding:26px 22px}}
+
+
+/* Persistent WhatsApp contact shortcut */
+.floating-whatsapp{position:fixed;right:24px;bottom:24px;z-index:1200;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#20c66b;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.22);border:3px solid rgba(255,255,255,.96);transition:transform .2s ease,box-shadow .2s ease}
+.floating-whatsapp:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 30px rgba(0,0,0,.27)}
+.floating-whatsapp:focus-visible{outline:3px solid #17191c;outline-offset:4px}
+.floating-whatsapp svg{display:block;width:34px;height:34px;fill:currentColor}
+@media(max-width:640px){.floating-whatsapp{right:16px;bottom:18px;width:56px;height:56px}.floating-whatsapp svg{width:30px;height:30px}}
