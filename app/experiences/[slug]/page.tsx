@@ -6,11 +6,12 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
   const {slug}=await params;
   const highest=slug==='230-metre-bungee-jump';
   const standard=slug==='55-metre-bungee-jump';
-  if(!highest&&!standard) return <main><section className="inner-hero"><h1>EXPERIENCE<br/><em>NOT FOUND</em></h1><Link href="/">Return home </Link></section></main>;
+  const freestyle=slug==='freestyle-bungee-jump';
+  if(!highest&&!standard&&!freestyle) return <main><section className="inner-hero"><h1>EXPERIENCE<br/><em>NOT FOUND</em></h1><Link href="/">Return home </Link></section></main>;
 
-  const title=highest?"India's Highest Bungee Jump":'Bungee Jumping in Rishikesh';
-  const image=highest?'/images/IMG_6448%20(1).PNG':'/images/IMG_6210.JPEG';
-  const inclusion=highest?'Jump video included':'Free DSLR video included';
+  const title=highest?"India's Highest Bungee Jump":freestyle?'Freestyle Bungee Jumping':'Bungee Jumping in Rishikesh';
+  const image=highest?'/images/IMG_6448%20(1).PNG':freestyle?'/images/IMG_6209%20(1).JPEG':'/images/IMG_6210.JPEG';
+  const inclusion=highest?'Jump video included':freestyle?'Free drone video included':'Free DSLR video included';
 
   return <main className="product-page">
     <header className="site-header">
@@ -22,27 +23,28 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
     <section className="product-intro">
       <div className="product-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/#experiences">EXPERIENCES</Link><span>/</span><strong>{highest?'INDIA’S HIGHEST':'BUNGEE JUMPING'}</strong></div>
       <p className="kicker">SHIVPURI · RISHIKESH · UTTARAKHAND</p>
-      <h1>{highest?<>India’s Highest<br/><em>Bungee Jump.</em></>:<>Bungee Jumping<br/><em>in Rishikesh.</em></>}</h1>
-      <p className="product-lead">{highest?'Experience India’s Highest bungee jump in Rishikesh. The ultimate adventure destination to conquer fear!':'Take the leap in Shivpuri, Rishikesh. Experience a genuine 165 ft bungee jump with a free DSLR video, an optional water splash and an unforgettable view of the valley.'}</p>
+      <h1>{highest?<>India’s Highest<br/><em>Bungee Jump.</em></>:freestyle?<>Freestyle<br/><em>Bungee Jumping.</em></>:<>Bungee Jumping<br/><em>in Rishikesh.</em></>}</h1>
+      <p className="product-lead">{highest?'Experience India’s Highest bungee jump in Rishikesh. The ultimate adventure destination to conquer fear!':freestyle?'Take a 160-foot leap with the freedom to move, pose and make the moment your own. Freestyle bungee in Shivpuri, Rishikesh, includes a free drone video.':'Take the leap in Shivpuri, Rishikesh. Experience a genuine 165 ft bungee jump with a free DSLR video, an optional water splash and an unforgettable view of the valley.'}</p>
     </section>
 
     <section className="product-main">
       <div className="product-visual">
         <div className="product-photo">
-          <Image src={image} alt={highest?'Bungee jumping experience at the platform in Shivpuri, Rishikesh':'Bungee jumping in Rishikesh with the jump platform and jumper over the valley'} fill priority sizes="(max-width:850px) 100vw, 62vw" style={{objectFit:'cover',objectPosition:'center'}}/>
+          <Image src={image} alt={highest?'Bungee jumping experience at the platform in Shivpuri, Rishikesh':freestyle?'Freestyle bungee jumping experience in Rishikesh':'Bungee jumping in Rishikesh with the jump platform and jumper over the valley'} fill priority sizes="(max-width:850px) 100vw, 62vw" style={{objectFit:'cover',objectPosition:'center'}}/>
         </div>
-        <div className="photo-caption"><span>{highest?'THE LEAP OF A LIFETIME':'165 FT · FREE DSLR VIDEO'}</span><span>RISHIKESH, INDIA</span></div>
+        <div className="photo-caption"><span>{highest?'THE LEAP OF A LIFETIME':freestyle?'160 FT · FREE DRONE VIDEO':'165 FT · FREE DSLR VIDEO'}</span><span>RISHIKESH, INDIA</span></div>
       </div>
       <aside className="product-booking-card">
         <span className="booking-eyebrow">YOUR EXPERIENCE</span>
         <h2>{title}</h2>
-        {highest ? <div className="product-price offer-price-detail"><span className="offer-discount">15% OFF</span><div><del>₹6,500</del><strong>₹5,499</strong><small> / person</small></div></div> : <div className="product-price-pair"><div><small>SOLO · 27% OFF</small><del>₹3,000</del><strong>₹2,200</strong></div><div><small>COUPLE</small><strong>₹3,999</strong></div></div>}
+        {highest ? <div className="product-price offer-price-detail"><span className="offer-discount">15% OFF</span><div><del>₹6,500</del><strong>₹5,499</strong><small> / person</small></div></div> : freestyle ? <div className="product-price offer-price-detail"><span className="offer-discount">20% OFF</span><div><del>₹2,500</del><strong>₹1,999</strong><small> / person</small></div></div> : <div className="product-price-pair"><div><small>SOLO · 27% OFF</small><del>₹3,000</del><strong>₹2,200</strong></div><div><small>COUPLE</small><strong>₹3,999</strong></div></div>}
         <div className="inclusion-line"><span>✓</span>{inclusion}</div>
         {highest&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>230 metres</strong></div><div><small>AGE RANGE</small><strong>15–55 years</strong></div><div><small>MIN. WEIGHT</small><strong>40 kg</strong></div></div>}
         {standard&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>165 feet</strong></div><div><small>MINIMUM AGE</small><strong>12+ years</strong></div><div><small>SOLO WEIGHT</small><strong>40–120 kg</strong></div><div><small>TANDEM WEIGHT</small><strong>Up to 180 kg with harness</strong></div></div>}
+        {freestyle&&<div className="product-facts"><div><small>JUMP HEIGHT</small><strong>160 feet</strong></div><div><small>MINIMUM AGE</small><strong>12+ years</strong></div><div><small>WEIGHT RANGE</small><strong>40–100 kg with harness</strong></div><div><small>MINIMUM HEIGHT</small><strong>4.5 feet · harness fit required</strong></div></div>}
         {standard&&<div className="product-perks"><span>✓ Water-splash option available</span><span>✓ Airbag safety information supplied</span></div>}
         <p className="booking-disclaimer">Preferred dates are confirmed by the booking team. Participation is subject to operator approval, safety checks and site conditions.</p>
-        {highest ? <AddToCart product={{id:'bungee-230',name:"230-Metre Bungee Jump",price:5499,detail:'Video included'}}/> : <div className="cart-variant-actions"><AddToCart label="Bungee" product={{id:'bungee-55-solo',name:'55-Metre Bungee Jump — Solo',price:2200,detail:'Free DSLR video'}}/><AddToCart label="Couple Bungee" product={{id:'bungee-55-couple',name:'55-Metre Bungee Jump — Couple',price:3999,detail:'Free DSLR video · Couple package'}}/></div>}
+        {highest ? <AddToCart product={{id:'bungee-230',name:"230-Metre Bungee Jump",price:5499,detail:'Video included'}}/> : freestyle ? <AddToCart product={{id:'freestyle-bungee-160',name:'160-Foot Freestyle Bungee Jump',price:1999,detail:'Free drone video included'}}/> : <div className="cart-variant-actions"><AddToCart label="Bungee" product={{id:'bungee-55-solo',name:'55-Metre Bungee Jump — Solo',price:2200,detail:'Free DSLR video'}}/><AddToCart label="Couple Bungee" product={{id:'bungee-55-couple',name:'55-Metre Bungee Jump — Couple',price:3999,detail:'Free DSLR video · Couple package'}}/></div>}
         <p className="booking-secure-note">No live slot inventory · Booking confirmation by our team</p>
       </aside>
     </section>
@@ -50,9 +52,24 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
     <section className="product-description">
       <div className="description-main">
         <p className="kicker">THE EXPERIENCE</p>
-        <h2>{highest?'Take the leap. Make it unforgettable.':'A 165 ft leap. A memory for life.'}</h2>
-        <p>{highest?'Experience India’s Highest bungee jump in Rishikesh. Take on the leap in Shivpuri and take home a video of your jump.':'Admire the panoramic views of the surroundings as you take on a genuine 165 ft bungee jump in Shivpuri, Rishikesh. The package includes a free DSLR video, and a water-splash bungee option is available. Choose a solo jump or share the experience with a partner, subject to the operator’s approval and applicable safety requirements.'}</p>
-        {highest ? <>
+        <h2>{highest?'Take the leap. Make it unforgettable.':freestyle?'Make the air your playground.':'A 165 ft leap. A memory for life.'}</h2>
+        <p>{highest?'Experience India’s Highest bungee jump in Rishikesh. Take on the leap in Shivpuri and take home a video of your jump.':freestyle?'Freestyle Bungee is a 160-foot jump designed to give you a more expressive mid-air experience. With a full-body harness, you can spread your arms, shape your pose and enjoy the feeling of flight in your own style. Take in the valley views and receive a free drone video to remember your jump.':'Admire the panoramic views of the surroundings as you take on a genuine 165 ft bungee jump in Shivpuri, Rishikesh. The package includes a free DSLR video, and a water-splash bungee option is available. Choose a solo jump or share the experience with a partner, subject to the operator’s approval and applicable safety requirements.'}</p>
+        {freestyle ? <>
+          <div className="eligibility-heading"><span className="kicker">THE FREESTYLE EXPERIENCE</span><h2>Your jump. Your style.</h2><p>Unlike a conventional straight-body bungee jump, this freestyle experience is designed to let participants express themselves in the air. Once fitted and cleared by the jump team, you can enjoy the drop with your own movement and pose, within the limits of the harness and the operator’s instructions.</p></div>
+          <div className="eligibility-grid">
+            <article className="eligibility-card"><span className="eligibility-number">01</span><h3>Jump details</h3><ul><li>Jump height: <b>160 feet</b>.</li><li>Full-body harness used for the activity.</li><li>Free drone video included in the package.</li></ul></article>
+            <article className="eligibility-card"><span className="eligibility-number">02</span><h3>Age &amp; height</h3><ul><li>Minimum age: <b>12 years</b>.</li><li>Minimum participant height: <b>4.5 feet</b>.</li><li>Harness fit must be suitable and is checked by the operator.</li></ul></article>
+            <article className="eligibility-card"><span className="eligibility-number">03</span><h3>Weight requirement</h3><ul><li>Minimum weight: <b>40 kg</b>.</li><li>Maximum weight: <b>100 kg with harness</b>.</li><li>Final eligibility is confirmed by the on-site team.</li></ul></article>
+            <article className="eligibility-card"><span className="eligibility-number">04</span><h3>Before you jump</h3><ul><li>Attend the safety briefing and follow the jump master’s instructions.</li><li>Allow the team to fit and check your full-body harness.</li><li>Disclose relevant medical conditions before participating.</li><li>All jumps are subject to operator approval and site conditions.</li></ul></article>
+          </div>
+          <div className="safety-callout"><strong>Move freely, within the safety rules.</strong><p>Freestyle movements must always follow the jump master’s instructions and the operating team’s safety procedures. The operator makes the final decision on participant suitability.</p><Link href="/safety">Read full safety information </Link></div>
+          <div className="product-faqs">
+            <details><summary>How high is the freestyle bungee jump?<span>+</span></summary><p>The stated jump height is 160 feet.</p></details>
+            <details><summary>Is a video included?<span>+</span></summary><p>Yes. A free drone video is included in the package.</p></details>
+            <details><summary>What are the age and weight requirements?<span>+</span></summary><p>Minimum age is 12 years. Participant weight must be between 40 kg and 100 kg with harness, and minimum height is 4.5 feet. Harness fit and final eligibility are checked by the operator.</p></details>
+            <details><summary>Where is the activity located?<span>+</span></summary><p>The activity is listed at Shivpuri, Rishikesh, Uttarakhand.</p></details>
+          </div>
+        </> : highest ? <>
           <div className="eligibility-heading"><span className="kicker">BEFORE YOU JUMP</span><h2>Bungee Jumping – Rules &amp; Eligibility Criteria</h2><p>Please read the eligibility criteria and safety guidelines carefully before participating. Final participation approval rests with the on-site safety team.</p></div>
           <div className="eligibility-grid">
             <article className="eligibility-card"><span className="eligibility-number">01</span><h3>Age criteria</h3><ul><li>Minimum age: <b>15 years</b>.</li><li>Maximum age: <b>55 years</b>.</li><li>Participation is subject to final approval by the safety team.</li></ul></article>
