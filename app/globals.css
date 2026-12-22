@@ -1218,3 +1218,68 @@ body{background:#fff;color:#17191c}
  .freestyle-promo-headline{font-size:13px}
  .freestyle-promo-subline{font-size:9px}
 }
+
+
+/* Clear two-line hierarchy for the freestyle savings banner */
+.freestyle-promo-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  gap:0;
+}
+.freestyle-promo-headline{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  max-width:100%;
+  color:#252a2e;
+  font-size:clamp(20px,2.25vw,28px);
+  font-weight:800;
+  letter-spacing:-.035em;
+  line-height:1.12;
+  white-space:normal;
+}
+.freestyle-promo-headline>strong{
+  display:block;
+  color:#252a2e;
+  font-size:1em;
+  font-weight:900;
+}
+.freestyle-promo-headline>span{
+  display:block;
+  color:#535b60;
+  font-size:.82em;
+  font-weight:750;
+}
+.freestyle-promo-headline em{
+  color:#a94f40;
+  font-style:normal;
+  font-weight:900;
+  white-space:nowrap;
+}
+.freestyle-promo-subline{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:7px;
+  color:#626b70;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.35;
+}
+.freestyle-promo-subline>strong{
+  color:#a94f40;
+  font-weight:900;
+  letter-spacing:.035em;
+}
+@media(max-width:760px){
+ .freestyle-promo-headline{font-size:clamp(16px,3.6vw,21px)}
+ .freestyle-promo-subline{font-size:10px;margin-top:5px}
+}
+@media(max-width:390px){
+ .freestyle-promo-headline{font-size:14px}
+ .freestyle-promo-subline{font-size:9px}
+}
