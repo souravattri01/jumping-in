@@ -1283,3 +1283,49 @@ body{background:#fff;color:#17191c}
  .freestyle-promo-headline{font-size:14px}
  .freestyle-promo-subline{font-size:9px}
 }
+
+
+/* Branded Next.js route loading screen */
+.site-route-loading{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  min-height:100svh;
+  padding:24px;
+  background:#fff;
+}
+.site-route-loading-inner{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:17px;
+}
+.site-route-loading-logo{
+  display:block;
+  width:clamp(190px,24vw,270px);
+  height:auto;
+  object-fit:contain;
+}
+.site-route-loading-spinner{
+  width:25px;
+  height:25px;
+  border:2.5px solid rgba(201,85,72,.18);
+  border-top-color:#c95548;
+  border-right-color:#c95548;
+  border-radius:50%;
+  animation:jumping-route-spin .75s linear infinite;
+}
+.site-route-loading-label{
+  color:#8b9092;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.17em;
+  text-align:center;
+}
+@keyframes jumping-route-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .site-route-loading-spinner{animation-duration:2s}
+}
