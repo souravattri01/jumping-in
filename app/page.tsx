@@ -35,9 +35,9 @@ export default function Home(){return <main className="home-page"><Header/>
     <Image src="/images/IMG_6209%20(1).JPEG" alt="Freestyle bungee jumper at the Rishikesh jump platform" fill sizes="(max-width:760px) 34vw, 260px" />
   </Link>
   <div className="freestyle-promo-copy">
-    <span className="eyebrow">NEW · 160-FOOT FREESTYLE EXPERIENCE</span>
-    <h2>Freestyle Bungee Jumping</h2>
-    <p>Make the leap your own. Free drone video included.</p>
+    <span className="eyebrow">160-FOOT FREESTYLE BUNGEE · LIMITED-TIME OFFER</span>
+    <h2>Bungee Jumping at just <em>₹1,999</em></h2>
+    <p><strong>Save ₹501</strong> · Free drone video included</p>
   </div>
   <div className="freestyle-promo-offer">
     <span>INTRODUCTORY OFFER</span>
