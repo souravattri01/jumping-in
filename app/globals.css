@@ -1138,3 +1138,41 @@ body{background:#fff;color:#17191c}
  .freestyle-promo-copy p{font-size:9px}
  .freestyle-promo-offer>strong{font-size:17px}
 }
+
+
+/* Stronger savings-led message in the freestyle promo strip */
+.freestyle-promo-copy h2{
+  font-size:clamp(20px,2.35vw,29px);
+  font-weight:850;
+  letter-spacing:-.045em;
+  line-height:1.12;
+  color:#20272b;
+}
+.freestyle-promo-copy h2 em{
+  color:#a94f40;
+  font-style:normal;
+  white-space:nowrap;
+  font-size:1.13em;
+}
+.freestyle-promo-copy p{
+  margin-top:7px;
+  color:#626b70;
+  font-size:13px;
+  font-weight:550;
+}
+.freestyle-promo-copy p strong{
+  color:#a94f40;
+  font-weight:850;
+}
+.freestyle-promo-offer>span{
+  color:#a45142;
+}
+@media(max-width:760px){
+ .freestyle-promo-copy h2{font-size:clamp(15px,3.4vw,20px)}
+ .freestyle-promo-copy h2 em{font-size:1.1em}
+ .freestyle-promo-copy p{font-size:10px;margin-top:5px}
+}
+@media(max-width:390px){
+ .freestyle-promo-copy h2{font-size:13px}
+ .freestyle-promo-copy p{font-size:9px}
+}
