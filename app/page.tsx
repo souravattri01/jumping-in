@@ -36,8 +36,8 @@ export default function Home(){return <main className="home-page"><Header/>
   </span>
   <span className="freestyle-promo-copy">
     <span className="eyebrow">160-FOOT FREESTYLE BUNGEE · LIMITED-TIME OFFER</span>
-    <span className="freestyle-promo-headline">Bungee Jumping at just <em>₹1,999</em></span>
-    <span className="freestyle-promo-subline"><strong>Save ₹501</strong> · Free drone video included</span>
+    <span className="freestyle-promo-headline"><strong>BUNGEE JUMPING</strong><span>at just <em>₹1,999</em></span></span>
+    <span className="freestyle-promo-subline"><strong>SAVE ₹501</strong><span> · Free drone video included</span></span>
   </span>
   <span className="freestyle-promo-offer">
     <span>INTRODUCTORY OFFER</span>
