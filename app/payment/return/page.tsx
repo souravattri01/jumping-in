@@ -20,7 +20,7 @@ function PaymentReturnContent() {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Unable to verify your payment.');
         if (!active) return;
-        if (data.state === 'COMPLETED') { setState('COMPLETED'); return; }
+        if (data.state === 'COMPLETED') { try { window.localStorage.removeItem('jumping-in-cart'); } catch {} setState('COMPLETED'); return; }
         if (data.state === 'FAILED') { setState('FAILED'); return; }
         setState('PENDING');
         if (attempts < 4) window.setTimeout(verify, 2500);
