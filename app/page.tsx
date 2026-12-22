@@ -30,22 +30,22 @@ export default function Home(){return <main className="home-page"><Header/>
     <Link className="product-category-card" href="/experiences/bungee-rafting-combo"><span className="product-category-icon"><Image src="/images/Bungee%20Jumping%20and%20Rafting%20Icon.png" alt="" width={46} height={46} /></span><span><strong>Bungee + Rafting</strong><small>Get both in one combo</small></span></Link>
   </div>
 </section>
-<section className="freestyle-promo" aria-label="Freestyle bungee offer">
-  <Link href="/experiences/freestyle-bungee-jump" className="freestyle-promo-image" aria-label="Explore Freestyle Bungee Jumping">
+<Link href="/experiences/freestyle-bungee-jump" className="freestyle-promo" aria-label="Explore Freestyle Bungee Jumping at ₹1,999">
+  <span className="freestyle-promo-image">
     <Image src="/images/IMG_6209%20(1).JPEG" alt="Freestyle bungee jumper at the Rishikesh jump platform" fill sizes="(max-width:760px) 34vw, 260px" />
-  </Link>
-  <div className="freestyle-promo-copy">
+  </span>
+  <span className="freestyle-promo-copy">
     <span className="eyebrow">160-FOOT FREESTYLE BUNGEE · LIMITED-TIME OFFER</span>
-    <h2>Bungee Jumping at just <em>₹1,999</em></h2>
-    <p><strong>Save ₹501</strong> · Free drone video included</p>
-  </div>
-  <div className="freestyle-promo-offer">
+    <span className="freestyle-promo-headline">Bungee Jumping at just <em>₹1,999</em></span>
+    <span className="freestyle-promo-subline"><strong>Save ₹501</strong> · Free drone video included</span>
+  </span>
+  <span className="freestyle-promo-offer">
     <span>INTRODUCTORY OFFER</span>
     <strong>₹1,999</strong>
     <del>₹2,500</del>
-    <Link href="/experiences/freestyle-bungee-jump">Explore jump <span>↗</span></Link>
-  </div>
-</section>
+    <span className="freestyle-promo-link">Explore jump <span>↗</span></span>
+  </span>
+</Link>
 <section className="experience-section" id="experiences"><div className="section-heading"><div><span className="eyebrow">PICK YOUR EXPERIENCE</span><h2>Make it a moment<br/>worth remembering.</h2></div><p>Choose the jump that feels right. Our team will help you with the details before your visit.</p></div><div className="experience-list">{experiences.map(item=><article className="experience-card" key={item.number}><Link href={item.href} className="feature-photo"><Image src={item.image} alt={item.name} fill sizes="(max-width: 760px) 100vw, 50vw"/><span className="feature-tag">{item.tag}</span><span className="save-tag">EXPERIENCE {item.number}</span></Link><div className="feature-detail"><div className="feature-title"><div><h3>{item.name}</h3><p>{item.copy}</p></div>{item.price && <div className="offer-price"><span className="offer-discount">{item.discount} OFF</span><div><del>{item.actualPrice}</del><strong>{item.price}</strong></div></div>}</div><div className="feature-bottom"><span>✓ {item.note}</span><Link href={item.href}>View experience </Link></div></div></article>)}</div><p className="price-disclaimer">Prices are indicative package prices. Final terms and activity availability are confirmed by the booking team.</p></section>
 <section className="experience-section rafting-section" id="rafting"><div className="section-heading"><div><span className="eyebrow">RIDE THE GANGA</span><h2>Choose your<br/>rafting route.</h2></div><p>Three stretches of the Ganga, each with its own starting point. Pick the distance that suits your day.</p></div><div className="experience-list">{[{number:'01',name:'12 KM River Rafting',price:'₹1,190',actualPrice:'₹1,290',discount:'8%',note:'Brahmpuri to Neem Beach',image:'/images/12km%20.png',tag:'THE CLASSIC ROUTE · 12 KM',href:'/experiences/rafting/12-km',copy:'A river adventure from Brahmpuri to Neem Beach.'},{number:'02',name:'16 KM River Rafting',price:'₹1,490',actualPrice:'₹1,590',discount:'6%',note:'Shivpuri to Neem Beach',image:'/images/16%20km.png',tag:'THE ADVENTURE ROUTE · 16 KM',href:'/experiences/rafting/16-km',copy:'A longer stretch from Shivpuri to Neem Beach.'},{number:'03',name:'26 KM River Rafting',price:'₹2,390',actualPrice:'₹2,490',discount:'4%',note:'Marine Drive to Neem Beach',image:'/images/26km.png',tag:'THE LONG RIVER RUN · 26 KM',href:'/experiences/rafting/26-km',copy:'A full river journey from Marine Drive to Neem Beach.'}].map(item=><article className="experience-card" key={item.number}><Link href={item.href} className="feature-photo"><Image src={item.image} alt={item.name} fill sizes="(max-width: 760px) 100vw, 33vw"/><span className="feature-tag">{item.tag}</span><span className="save-tag">RAFTING {item.number}</span></Link><div className="feature-detail"><div className="feature-title"><div><h3>{item.name}</h3><p>{item.copy}</p></div><div className="offer-price"><span className="offer-discount">{item.discount} OFF</span><div><del>{item.actualPrice}</del><strong>{item.price}</strong></div></div></div><div className="feature-bottom"><span>✓ {item.note}</span><Link href={item.href}>View rafting </Link></div></div></article>)}</div></section>
 <section className="combo-feature-section" id="combo-experience" aria-labelledby="combo-feature-title">
