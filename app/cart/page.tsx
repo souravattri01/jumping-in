@@ -16,19 +16,25 @@ const isBungee=(id:string)=>id.startsWith('bungee-')&&!isCombo(id);
 
 export default function CartPage(){
  const [items,setItems]=useState<Item[]>([]);
+ const [submitting,setSubmitting]=useState(false); const [checkoutError,setCheckoutError]=useState('');
  const [name,setName]=useState('');const [phone,setPhone]=useState('');const [email,setEmail]=useState('');const [notes,setNotes]=useState('');
  useEffect(()=>{try{setItems(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{setItems([])}},[]);
  function save(next:Item[]){setItems(next);localStorage.setItem(KEY,JSON.stringify(next))}
  function update(index:number,patch:Partial<Item>){save(items.map((x,i)=>i===index?{...x,...patch}:x))}
  const total=useMemo(()=>items.reduce((sum,x)=>sum+x.price*x.quantity,0),[items]);
- function submit(e:React.FormEvent<HTMLFormElement>){
+ async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
-  const lines=items.map(x=>{
-   const times=isCombo(x.id)?`Bungee preferred time: ${x.bungeeTime}\n  Rafting preferred slot: ${x.raftingTime}`: `Preferred time: ${x.time}`;
-   return `• ${x.name} × ${x.quantity} — ${money(x.price*x.quantity)}\n  Preferred date: ${x.date}\n  ${times}`;
-  });
-  const msg=['Hello Jumping.in, I would like to request this booking:','',...lines,'',`Estimated total: ${money(total)}`,`Name: ${name}`,`Phone: ${phone}`,`Email: ${email||'Not provided'}`,`Notes: ${notes||'None'}`,'Please confirm slot availability, participant eligibility, final price and payment instructions.'];
-  window.open('https://wa.me/917889587969?text='+encodeURIComponent(msg.join('\n')),'_blank','noopener,noreferrer');
+  if(submitting||items.length===0)return;
+  setSubmitting(true);setCheckoutError('');
+  try{
+   const response=await fetch('/api/payments/phonepe/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,name,phone,email,notes})});
+   const data=await response.json();
+   if(!response.ok||!data.redirectUrl)throw new Error(data.error||'Unable to start secure checkout. Please try again.');
+   window.location.assign(data.redirectUrl);
+  }catch(error){
+   setCheckoutError(error instanceof Error?error.message:'Unable to start payment. Please try again.');
+   setSubmitting(false);
+  }
  }
  return <main className="cart-page">
   <header className="site-header"><Link href="/" className="wordmark"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link><nav><Link href="/#experiences">Experiences</Link><Link href="/experiences/rafting">Rafting</Link><Link href="/safety">Safety</Link></nav><Link href="/cart" className="header-cart-icon" aria-label="Open shopping cart" title="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></Link></header>
@@ -47,7 +53,7 @@ export default function CartPage(){
      </article>)}
      <Link className="cart-continue" href="/#experiences">＋ Add another experience</Link>
     </div>
-    <form className="cart-checkout" onSubmit={submit}><p className="kicker">BOOKING REQUEST</p><h2>Almost there.</h2><div className="cart-total"><span>Estimated total</span><strong>{money(total)}</strong></div><p className="cart-note">Bungee operating window: 9:00 AM–8:00 PM. Rafting departures: 8:30 AM, 11:00 AM and 2:30 PM. All selected slots are requests and require confirmation by the booking team. No payment is taken on this page.</p><label htmlFor="cart-name">Full name</label><input id="cart-name" required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/><label htmlFor="cart-phone">Mobile number</label><input id="cart-phone" required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91"/><label htmlFor="cart-email">Email (optional)</label><input id="cart-email" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label htmlFor="cart-notes">Additional details (optional)</label><textarea id="cart-notes" rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Participant details or questions"/><button className="product-book-cta" type="submit">Send combined booking request ↗</button><p className="booking-secure-note">Your request opens WhatsApp with all cart details.</p></form>
+    <form className="cart-checkout" onSubmit={submit}><p className="kicker">SECURE CHECKOUT</p><h2>Almost there.</h2><div className="cart-total"><span>Estimated total</span><strong>{money(total)}</strong></div><p className="cart-note">Pay securely through PhonePe using UPI, cards or other payment methods shown at checkout. Your selected activity slots remain subject to confirmation by the booking team.</p><label htmlFor="cart-name">Full name</label><input id="cart-name" required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/><label htmlFor="cart-phone">Mobile number</label><input id="cart-phone" required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91"/><label htmlFor="cart-email">Email (optional)</label><input id="cart-email" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label htmlFor="cart-notes">Additional details (optional)</label><textarea id="cart-notes" rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Participant details or questions"/>{checkoutError&&<p className="cart-note" role="alert">{checkoutError}</p>}<button className="product-book-cta" type="submit" disabled={submitting}>{submitting?'Redirecting to PhonePe…':'Proceed to Payment ↗'}</button><p className="booking-secure-note">Secure payment powered by PhonePe. Booking confirmation follows operator availability checks.</p></form>
    </div>}
   </section>
  </main>;
