@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '../../../lib/supabase/client';
@@ -12,6 +12,11 @@ export default function RecoverAccountPage() {
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get('email');
+    if (value) setEmail(value);
+  }, []);
 
   async function verify(e: FormEvent) {
     e.preventDefault();
