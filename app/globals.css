@@ -1176,3 +1176,45 @@ body{background:#fff;color:#17191c}
  .freestyle-promo-copy h2{font-size:13px}
  .freestyle-promo-copy p{font-size:9px}
 }
+
+
+/* Entire freestyle offer strip is one accessible link */
+.freestyle-promo{
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.freestyle-promo:hover{
+  transform:translateY(-2px);
+  border-color:rgba(169,79,64,.32);
+  box-shadow:0 12px 28px rgba(31,35,38,.09);
+}
+.freestyle-promo:focus-visible{
+  outline:3px solid #a94f40;
+  outline-offset:4px;
+}
+.freestyle-promo-copy{display:block}
+.freestyle-promo-copy .eyebrow{display:block}
+.freestyle-promo-headline{
+  display:block;
+  color:#20272b;
+  font-size:clamp(20px,2.35vw,29px);
+  font-weight:850;
+  letter-spacing:-.045em;
+  line-height:1.12;
+}
+.freestyle-promo-headline em{color:#a94f40;font-style:normal;white-space:nowrap;font-size:1.13em}
+.freestyle-promo-subline{display:block;margin-top:7px;color:#626b70;font-size:13px;font-weight:550}
+.freestyle-promo-subline strong{color:#a94f40;font-weight:850}
+.freestyle-promo-link{display:block;margin-top:5px;color:#252a2e;font-size:10px;font-weight:800;letter-spacing:.06em}
+.freestyle-promo-link>span{color:#b85d4c;margin-left:4px}
+@media(max-width:760px){
+ .freestyle-promo-headline{font-size:clamp(15px,3.4vw,20px)}
+ .freestyle-promo-headline em{font-size:1.1em}
+ .freestyle-promo-subline{font-size:10px;margin-top:5px}
+}
+@media(max-width:390px){
+ .freestyle-promo-headline{font-size:13px}
+ .freestyle-promo-subline{font-size:9px}
+}
