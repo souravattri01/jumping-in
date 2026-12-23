@@ -1632,3 +1632,26 @@ body{background:#fff;color:#17191c}
 @media(max-width:980px){.cart-layout{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:17px}.cart-checkout{padding:20px}.cart-item{padding:19px}.cart-item-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.cart-content{padding:22px 16px 56px}.cart-layout{grid-template-columns:1fr;gap:20px}.cart-checkout{position:static;top:auto;order:2}.cart-main-column{order:1}.checkout-progress{margin-bottom:20px}.checkout-progress-step b{font-size:9px}.checkout-progress>i{flex:1;width:auto}.cart-section-heading h2{font-size:22px}}
 @media(max-width:480px){.cart-item{padding:17px 15px}.cart-item-controls{grid-template-columns:1fr 1fr;gap:10px}.cart-item-controls label:last-child:nth-child(odd){grid-column:1/-1}.checkout-customer-section{padding:18px 15px}.checkout-fields-grid{grid-template-columns:1fr}.checkout-field-full{grid-column:auto}.cart-checkout{padding:20px 17px}.checkout-total-row strong{font-size:24px}}
+
+
+/* Guest details sit outside the payment aside: give their fields their own complete form styling */
+.checkout-customer-section{display:block;width:100%;min-width:0}
+.checkout-customer-section .checkout-fields-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:16px 18px;width:100%}
+.checkout-customer-section .checkout-fields-grid label{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;width:100%;min-width:0;margin:0!important;color:#56616b;font-size:10px;font-weight:800;line-height:1.35;letter-spacing:.055em;text-transform:uppercase}
+.checkout-customer-section .checkout-fields-grid label>span{display:inline;color:#929ba3;font-size:9px;font-weight:500}
+.checkout-customer-section .checkout-fields-grid input,
+.checkout-customer-section .checkout-fields-grid textarea{display:block!important;width:100%!important;min-width:0;height:47px;margin:0!important;padding:0 14px!important;border:1px solid #d9e0e5!important;border-radius:7px!important;background:#fff!important;color:#202831!important;font:500 13px 'DM Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none;transition:border-color .18s,box-shadow .18s}
+.checkout-customer-section .checkout-fields-grid textarea{height:auto;min-height:88px;padding:13px 14px!important;resize:vertical}
+.checkout-customer-section .checkout-fields-grid input::placeholder,
+.checkout-customer-section .checkout-fields-grid textarea::placeholder{color:#a0a8af}
+.checkout-customer-section .checkout-fields-grid input:focus,
+.checkout-customer-section .checkout-fields-grid textarea:focus{outline:0;border-color:#8f9da8!important;box-shadow:0 0 0 3px rgba(65,83,98,.09)!important}
+.checkout-customer-section .checkout-field-full{grid-column:1/-1}
+.checkout-customer-section .checkout-section-title{margin-bottom:20px}
+.checkout-customer-section .checkout-section-title h3{font-size:17px}
+.checkout-customer-section .checkout-section-title p{font-size:10px}
+@media(max-width:560px){
+ .checkout-customer-section .checkout-fields-grid{grid-template-columns:1fr;gap:14px}
+ .checkout-customer-section .checkout-field-full{grid-column:auto}
+ .checkout-customer-section .checkout-fields-grid input{height:48px}
+}
