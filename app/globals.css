@@ -1655,3 +1655,40 @@ body{background:#fff;color:#17191c}
  .checkout-customer-section .checkout-field-full{grid-column:auto}
  .checkout-customer-section .checkout-fields-grid input{height:48px}
 }
+
+
+/* Editorial rafting showcase — matched to the warm ivory and terracotta site palette */
+.premium-rafting-section{max-width:1360px;margin:0 auto;padding:72px clamp(22px,5vw,68px) 66px;background:#fff}
+.premium-rafting-heading{display:grid;grid-template-columns:1fr minmax(280px,.8fr);align-items:end;gap:42px;margin-bottom:25px}
+.premium-rafting-heading .eyebrow{color:#a56a5d}
+.premium-rafting-heading h2{margin:10px 0 0;color:#282724;font:800 clamp(32px,3.7vw,48px)/1.04 'Manrope',sans-serif;letter-spacing:-.055em}
+.premium-rafting-heading h2 em{font-style:normal;color:#c95648}
+.premium-rafting-intro>p{max-width:470px;margin:0 0 17px;color:#68635d;font-size:13px;line-height:1.75}
+.premium-rafting-proof{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#9a6257;font-size:8px;font-weight:800;letter-spacing:.085em}
+.premium-rafting-proof i{width:3px;height:3px;border-radius:50%;background:#c95648}
+.premium-rafting-grid{display:grid;grid-template-columns:minmax(280px,1.08fr) minmax(0,2fr);gap:16px;align-items:stretch}
+.premium-rafting-film{position:relative;min-height:360px;overflow:hidden;border-radius:11px;background:#302b27;color:#fff}
+.premium-rafting-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.premium-rafting-film-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,21,20,.78),rgba(23,21,20,.04) 75%)}
+.premium-rafting-film-copy{position:absolute;left:24px;right:20px;bottom:42px;display:grid;gap:10px}
+.premium-rafting-film-copy>span,.premium-rafting-film-index{font-size:8px;font-weight:800;letter-spacing:.12em}
+.premium-rafting-film-copy>strong{font:800 clamp(24px,2.5vw,34px)/1.05 'Manrope',sans-serif;letter-spacing:-.04em}
+.premium-rafting-film-copy>small{font-size:10px;color:rgba(255,255,255,.82)}
+.premium-rafting-film-index{position:absolute;right:18px;top:17px;color:#fff}
+.premium-rafting-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.premium-rafting-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e8e1d9;border-radius:10px;background:#faf8f3;transition:transform .2s,border-color .2s}
+.premium-rafting-card:hover{transform:translateY(-3px);border-color:#d8a197}
+.premium-rafting-card-image{position:relative;display:block;height:190px;overflow:hidden;background:#e9e0d5}
+.premium-rafting-card-image img{object-fit:cover;transition:transform .4s}
+.premium-rafting-card:hover .premium-rafting-card-image img{transform:scale(1.035)}
+.premium-rafting-card-image>span{position:absolute;top:11px;left:11px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff;color:#a94f43;font-size:9px;font-weight:800}
+.premium-rafting-card-body{display:flex;flex:1;flex-direction:column;padding:15px 13px 13px}
+.premium-rafting-card-body h3{margin:0;color:#282724;font:800 16px/1.25 'Manrope',sans-serif;letter-spacing:-.025em}
+.premium-rafting-card-body>p{margin:6px 0 15px;color:#79716a;font-size:10px;line-height:1.45}
+.premium-rafting-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #e8e1d9}
+.premium-rafting-card-bottom>strong{color:#282724;font:800 17px 'Manrope',sans-serif;white-space:nowrap}
+.premium-rafting-card-bottom>a{color:#b45145;font-size:9px;font-weight:800;white-space:nowrap}
+.premium-rafting-card-bottom>a span{margin-left:3px}
+.premium-rafting-note{margin:15px 0 0;color:#8a8178;font-size:9px;line-height:1.6}
+@media(max-width:980px){.premium-rafting-heading{gap:24px}.premium-rafting-grid{grid-template-columns:1fr}.premium-rafting-film{min-height:310px}.premium-rafting-card-image{height:175px}}
+@media(max-width:640px){.premium-rafting-section{padding:52px 17px 48px}.premium-rafting-heading{display:block;margin-bottom:20px}.premium-rafting-heading h2{font-size:35px}.premium-rafting-intro>p{margin-top:12px;font-size:12px}.premium-rafting-proof{gap:7px;font-size:7px}.premium-rafting-film{min-height:285px}.premium-rafting-film-copy{left:17px;bottom:30px}.premium-rafting-routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.premium-rafting-card:last-child{grid-column:1/-1}.premium-rafting-card:last-child .premium-rafting-card-image{height:165px}.premium-rafting-card-image{height:135px}.premium-rafting-card-body{padding:12px 10px}.premium-rafting-card-body h3{font-size:14px}.premium-rafting-card-body>p{font-size:9px;margin-bottom:11px}.premium-rafting-card-bottom{align-items:flex-start;flex-direction:column;gap:7px}.premium-rafting-card-bottom>strong{font-size:16px}}
