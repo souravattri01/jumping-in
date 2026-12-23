@@ -71,12 +71,44 @@ export async function POST(request: NextRequest) {
 
     const supabase = createSupabaseClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false, autoRefreshToken: false } });
     const normalizedPhone = digits.length === 10 ? '91' + digits : digits;
-    const { data: customer, error: customerError } = await supabase.from('customers').upsert({
+    const customerPayload = {
       full_name: fullName, phone, search_phone: normalizedPhone, email, country: 'India',
       notes: extraNotes || null,
-    }, { onConflict: 'search_phone' }).select('id').single();
-    if (customerError || !customer) throw new Error('Could not save customer details. Please try again.');
-    createdCustomerId = customer.id;
+    };
+    // Resolve an existing customer first; this avoids fragile PostgREST upsert
+    // conflict-target inference when the unique search_phone index is present
+    // without a separately named table constraint.
+    const { data: existingCustomer, error: lookupError } = await supabase
+      .from('customers').select('id').eq('search_phone', normalizedPhone).maybeSingle();
+    if (lookupError) {
+      console.error('Jumping.in customer lookup failed', { code: lookupError.code, message: lookupError.message, details: lookupError.details, hint: lookupError.hint });
+      throw new Error('We could not access the customer record. Please try again shortly.');
+    }
+    let customerId = existingCustomer?.id as string | undefined;
+    if (customerId) {
+      const { error: updateCustomerError } = await supabase.from('customers').update(customerPayload).eq('id', customerId);
+      if (updateCustomerError) {
+        console.error('Jumping.in customer update failed', { code: updateCustomerError.code, message: updateCustomerError.message, details: updateCustomerError.details, hint: updateCustomerError.hint });
+        throw new Error('We could not update your customer details. Please try again.');
+      }
+    } else {
+      const { data: insertedCustomer, error: insertCustomerError } = await supabase.from('customers').insert(customerPayload).select('id').single();
+      if (insertCustomerError || !insertedCustomer) {
+        console.error('Jumping.in customer insert failed', { code: insertCustomerError?.code, message: insertCustomerError?.message, details: insertCustomerError?.details, hint: insertCustomerError?.hint });
+        // A simultaneous checkout may have created the same phone record.
+        if (insertCustomerError?.code === '23505') {
+          const { data: racedCustomer, error: racedLookupError } = await supabase.from('customers').select('id').eq('search_phone', normalizedPhone).maybeSingle();
+          if (racedLookupError || !racedCustomer) throw new Error('Could not save customer details. Please try again.');
+          customerId = racedCustomer.id;
+          const { error: retryUpdateError } = await supabase.from('customers').update(customerPayload).eq('id', customerId);
+          if (retryUpdateError) throw new Error('We could not update your customer details. Please try again.');
+        } else {
+          throw new Error('Could not save customer details. Please check your details and try again.');
+        }
+      } else customerId = insertedCustomer.id;
+    }
+    if (!customerId) throw new Error('Could not save customer details. Please try again.');
+    createdCustomerId = customerId;
 
     const merchantOrderId = 'JUMP-' + Date.now().toString(36).toUpperCase() + '-' + randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase();
     const bookings = normalizedItems.map((item) => ({
@@ -104,7 +136,7 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         merchantOrderId, amount: amountPaise, expireAfter: 900,
         paymentFlow: { type: 'PG_CHECKOUT', message: '10% booking advance for Jumping.in', merchantUrls: { redirectUrl } },
-        metaInfo: { udf1: customer.id, udf2: 'Jumping.in website booking' },
+        metaInfo: { udf1: customerId, udf2: 'Jumping.in website booking' },
         prefillUserLoginDetails: { phoneNumber: normalizedPhone.slice(-10) },
       }),
       cache: 'no-store',
