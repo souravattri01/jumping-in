@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import AddToCart from '../../components/AddToCart';
+import JsonLd from '../../components/JsonLd';
 
 export default async function ExperiencePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
@@ -13,7 +14,9 @@ export default async function ExperiencePage({params}:{params:Promise<{slug:stri
   const image=highest?'/images/IMG_6448%20(1).PNG':freestyle?'/images/IMG_6209%20(1).JPEG':'/images/IMG_6210.JPEG';
   const inclusion=highest?'Jump video included':freestyle?'Free drone video included':'Free DSLR video included';
 
+  const offers=highest?[{ '@type':'Offer',price:'5499',priceCurrency:'INR',url:'https://jumping.co.in/experiences/230-metre-bungee-jump',seller:{'@id':'https://jumping.co.in/#organization'} }]:freestyle?[{ '@type':'Offer',price:'1999',priceCurrency:'INR',url:'https://jumping.co.in/experiences/freestyle-bungee-jump',seller:{'@id':'https://jumping.co.in/#organization'} }]:[{ '@type':'Offer',name:'Solo',price:'2200',priceCurrency:'INR',url:'https://jumping.co.in/experiences/55-metre-bungee-jump',seller:{'@id':'https://jumping.co.in/#organization'} },{ '@type':'Offer',name:'Couple',price:'3999',priceCurrency:'INR',url:'https://jumping.co.in/experiences/55-metre-bungee-jump',seller:{'@id':'https://jumping.co.in/#organization'} }];
   return <main className="product-page">
+    <JsonLd data={{'@context':'https://schema.org','@type':'Product','name':title,'description':highest?'230-metre bungee jumping experience in Shivpuri, Rishikesh. Video included.':freestyle?'160-foot freestyle bungee jumping experience in Shivpuri, Rishikesh, with drone video included.':'165-foot bungee jumping experience in Shivpuri, Rishikesh, with free DSLR video. Solo and couple packages.','image':'https://jumping.co.in'+image,'brand':{'@type':'Brand','name':'Jumping.in'},'category':'Adventure activity','offers':offers}} />
     <header className="site-header">
       <Link href="/" className="wordmark" aria-label="Jumping.co.in home"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link>
       <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link></nav>
