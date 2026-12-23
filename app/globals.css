@@ -1503,3 +1503,59 @@ body{background:#fff;color:#17191c}
 .payment-success-breakdown span{font-size:12px;color:#69727a;line-height:1.45}
 .payment-success-breakdown strong{font-size:13px;text-align:right}
 .payment-success-breakdown>div:nth-child(2) strong{color:#167a52}
+
+
+/* Checkout refinement: clear hierarchy, grouped payment summary and responsive form */
+.checkout-progress{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:0 2px}
+.checkout-progress>i{height:1px;flex:1;background:#dfe4e8}
+.checkout-progress-step{display:flex;align-items:center;gap:8px;color:#929ba3;white-space:nowrap}
+.checkout-progress-step span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #dce2e7;border-radius:50%;font:800 10px 'Manrope',sans-serif}
+.checkout-progress-step b{font-size:10px;font-weight:700}
+.checkout-progress-step.is-active{color:#a95d08}
+.checkout-progress-step.is-active span{background:#fff4e5;border-color:#e6b66c;color:#9a5708}
+.cart-layout{grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr);gap:26px}
+.cart-checkout{padding:26px;position:sticky;top:102px;border-radius:15px;border-color:#e1e5e9;box-shadow:0 12px 34px rgba(25,35,45,.07)}
+.checkout-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.checkout-card-heading>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.checkout-card-heading .kicker{margin:0;color:#a45d0a;font-size:9px;letter-spacing:.12em}
+.checkout-lock{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid #e5e9ec;border-radius:5px;color:#64717b;font-size:8px;font-weight:800;letter-spacing:.08em}
+.checkout-step-number{color:#9aa3aa;font-size:9px;font-weight:800;letter-spacing:.08em}
+.cart-checkout h2{font-size:26px;line-height:1.15;letter-spacing:-.045em}
+.checkout-intro{margin:9px 0 19px;color:#69747e;font-size:12px;line-height:1.65}
+.checkout-summary-card{padding:0 16px 14px;border:1px solid #e6e9ec;border-radius:11px;background:#fafbfc}
+.checkout-summary-card .cart-total{margin:0 0 2px;padding:15px 0;border-top:0}
+.checkout-summary-card .cart-total span{font-size:11px;font-weight:600}
+.checkout-summary-card .cart-total strong{font-size:25px}
+.payment-breakdown{padding:4px 0 0}
+.payment-breakdown-row,.payment-breakdown-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0}
+.payment-breakdown-row+ .payment-breakdown-row{border-top:1px solid #edf0f2}
+.payment-breakdown-row>span{display:flex;flex-direction:column;gap:4px;color:#343e47;font-size:11px}
+.payment-breakdown-row>span b{font-size:11px;font-weight:700}
+.payment-breakdown-row small{color:#87919a;font-size:9px;font-weight:400}
+.payment-breakdown-row>strong{font:800 15px 'Manrope',sans-serif;white-space:nowrap;color:#202831}
+.payment-breakdown-total{margin-top:3px;padding:13px 0 0;border-top:1px solid #dfe4e8;color:#68737d;font-size:10px;font-weight:700}
+.payment-breakdown-total strong{color:#202831;font:800 15px 'Manrope',sans-serif}
+.checkout-methods{padding-top:13px;margin-top:12px;border-top:1px solid #e9edf0}
+.checkout-methods>span{display:block;margin-bottom:8px;color:#89929a;font-size:8px;font-weight:800;letter-spacing:.11em}
+.checkout-methods>div{display:flex;flex-wrap:wrap;gap:6px}
+.checkout-methods b,.checkout-methods i{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #e1e5e9;border-radius:5px;background:#fff;color:#47535e;font-size:9px;font-style:normal;font-weight:700}
+.checkout-methods b{color:#5b3aa4;border-color:#ded5f1;background:#faf8ff}
+.checkout-customer-section{margin-top:22px;padding-top:18px;border-top:1px solid #e9edf0}
+.checkout-section-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.checkout-section-title>span{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:7px;background:#f3f5f6;color:#596570;font:800 10px 'Manrope',sans-serif}
+.checkout-section-title h3{margin:0;color:#252d35;font:800 13px 'Manrope',sans-serif}
+.checkout-section-title p{margin:3px 0 0;color:#89929a;font-size:9px}
+.checkout-fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cart-checkout .checkout-fields-grid label{margin:0;font-size:9px;letter-spacing:.045em}
+.checkout-fields-grid label>span{color:#929aa1;font-weight:500}
+.cart-checkout .checkout-fields-grid input,.cart-checkout .checkout-fields-grid textarea{margin-top:6px;padding:12px 13px;border-color:#dfe4e8;border-radius:7px;font-size:12px;transition:border-color .15s,box-shadow .15s}
+.cart-checkout .checkout-fields-grid input:focus,.cart-checkout .checkout-fields-grid textarea:focus{outline:none;border-color:#bd8750;box-shadow:0 0 0 3px rgba(189,135,80,.12)}
+.checkout-field-full{grid-column:1/-1}
+.cart-checkout .checkout-pay-button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:11px;letter-spacing:.045em;box-shadow:0 7px 18px rgba(25,32,39,.14)}
+.cart-checkout .checkout-pay-button:disabled{opacity:.65;cursor:wait}
+.cart-checkout .booking-secure-note{margin:10px 0 0;color:#89929a;font-size:9px;line-height:1.55}
+.checkout-whatsapp{display:block;margin-top:5px;padding:11px 0 0;border-top:1px solid #edf0f2;font-size:10px}
+.cart-checkout-error{padding:12px 13px;border:1px solid #e6b2a9;border-left:3px solid #b94e3e;border-radius:7px;background:#fff6f4;color:#963e32;font-size:11px;line-height:1.5}
+@media(max-width:980px){.cart-layout{grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:16px}.cart-checkout{padding:20px}}
+@media(max-width:760px){.cart-layout{grid-template-columns:1fr}.cart-checkout{position:static;top:auto;padding:22px}.checkout-progress{gap:7px}.checkout-progress-step{gap:5px}.checkout-progress-step b{font-size:9px}.cart-content{padding-top:24px}}
+@media(max-width:480px){.checkout-fields-grid{grid-template-columns:1fr}.checkout-field-full{grid-column:auto}.cart-checkout{padding:18px}.checkout-card-heading>div{gap:7px}.checkout-lock{font-size:7px}.cart-checkout h2{font-size:23px}.payment-breakdown-row>span b{font-size:10px}}
