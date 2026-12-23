@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import JsonLd from './components/JsonLd';
 
 const siteUrl = 'https://jumping.co.in';
 
@@ -18,7 +19,6 @@ export const metadata: Metadata = {
     'bungee jumping Shivpuri',
     'highest bungee jumping in India',
   ],
-  alternates: { canonical: '/' },
   icons: { icon: '/images/jumping-logo.webp', apple: '/images/jumping-logo.webp' },
   openGraph: {
     type: 'website',
@@ -37,7 +37,30 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN">
-      <body>{children}</body>
+      <body>
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          '@id': 'https://jumping.co.in/#organization',
+          name: 'Jumping.in',
+          url: siteUrl,
+          logo: 'https://jumping.co.in/images/jumping-logo.webp',
+          email: 'indiajumping.in@gmail.com',
+          telephone: '+917889587969',
+          description: 'Adventure activity booking and enquiry platform for bungee jumping and river rafting experiences in Shivpuri, Rishikesh, Uttarakhand, India.',
+          areaServed: { '@type': 'Place', name: 'Rishikesh, Uttarakhand, India' },
+        }} />
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': 'https://jumping.co.in/#website',
+          name: 'Jumping.in',
+          url: siteUrl,
+          publisher: { '@id': 'https://jumping.co.in/#organization' },
+          inLanguage: 'en-IN',
+        }} />
+        {children}
+      </body>
     </html>
   );
 }
