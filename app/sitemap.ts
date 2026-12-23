@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/experiences/230-metre-bungee-jump',
     '/experiences/55-metre-bungee-jump',
+    '/experiences/freestyle-bungee-jump',
     '/experiences/rafting',
     '/experiences/rafting/12-km',
     '/experiences/rafting/16-km',
@@ -17,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return routes.map((route, index) => ({
     url: base + route,
-    lastModified: new Date(),
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority: index === 0 ? 1 : route === '/book' ? 0.8 : 0.7,
   }));
