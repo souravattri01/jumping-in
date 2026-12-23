@@ -6,6 +6,7 @@ import JsonLd from '../../components/JsonLd';
 export const metadata = {
   title: 'Bungee Jumping + 16 KM River Rafting Combo in Rishikesh | Jumping.in',
   description: 'Book a 55-metre bungee jump and 16 km river rafting combo in Rishikesh. Includes cinematic drone and DSLR coverage, certified rafting gear, transfers and guest facilities.',
+  alternates: { canonical: '/experiences/bungee-rafting-combo' },
 };
 
 const groups = [
