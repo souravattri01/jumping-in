@@ -136,7 +136,10 @@ export async function POST(request: NextRequest) {
       gateway: 'phonepe', gateway_order_id: merchantOrderId, notes: '10% booking advance · PhonePe Standard Checkout v2',
     }));
     const { error: transactionError } = await supabase.from('payment_transactions').insert(transactions);
-    if (transactionError) throw new Error('Could not initialise the payment record. Please try again.');
+    if (transactionError) {
+      console.error('Jumping.in payment transaction insert failed', { code: transactionError.code, message: transactionError.message, details: transactionError.details, hint: transactionError.hint });
+      throw new Error('Could not initialise the payment record. Please try again.');
+    }
 
     const { token, base } = await getPhonePeToken();
     const redirectUrl = 'https://jumping.co.in/payment/return?orderId=' + encodeURIComponent(merchantOrderId);
