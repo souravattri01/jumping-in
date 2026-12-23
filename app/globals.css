@@ -1765,3 +1765,9 @@ body{background:#fff;color:#17191c}
  .premium-rafting-card-bottom{align-items:flex-start;flex-direction:column;gap:6px}
  .premium-rafting-note{font-size:8px}
 }
+
+/* Compact icon-only audio toggle on the rafting film, anchored bottom-right. */
+.rafting-video-sound{right:14px;bottom:14px;width:46px;height:46px;padding:0;display:grid;place-items:center;gap:0;border:1px solid rgba(255,255,255,.58);border-radius:50%;background:rgba(20,24,27,.78);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,transform .2s}
+.rafting-video-sound:hover{background:rgba(20,24,27,.95);transform:scale(1.05)}
+.rafting-video-sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rafting-video-sound:focus-visible{outline:2px solid #fff;outline-offset:4px}
