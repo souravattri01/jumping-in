@@ -118,7 +118,17 @@ export async function POST(request: NextRequest) {
       payment_status: 'pending', source: 'website_phonepe', notes: [item.detail, 'Preferred time: ' + item.time, extraNotes].filter(Boolean).join('\n').slice(0, 1500),
     }));
     const { data: bookingRows, error: bookingError } = await supabase.from('bookings').insert(bookings).select('id,total_amount');
-    if (bookingError || !bookingRows || bookingRows.length !== bookings.length) throw new Error('Could not create your booking. Please try again.');
+    if (bookingError || !bookingRows || bookingRows.length !== bookings.length) {
+      console.error('Jumping.in booking insert failed', {
+        code: bookingError?.code || null,
+        message: bookingError?.message || null,
+        details: bookingError?.details || null,
+        hint: bookingError?.hint || null,
+        expectedRows: bookings.length,
+        returnedRows: bookingRows?.length || 0,
+      });
+      throw new Error('We could not create your booking record. Please try again shortly. If this continues, contact our booking team.');
+    }
     createdBookingIds = bookingRows.map((row) => row.id);
 
     const transactions = bookingRows.map((row) => ({
