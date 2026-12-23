@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     const supabase = createSupabaseClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false, autoRefreshToken: false } });
     const normalizedPhone = digits.length === 10 ? '91' + digits : digits;
     const customerPayload = {
-      full_name: fullName, phone, search_phone: normalizedPhone, email, country: 'India',
+      full_name: fullName, phone, email, country: 'India',
       notes: extraNotes || null,
     };
     // Resolve an existing customer first; this avoids fragile PostgREST upsert
