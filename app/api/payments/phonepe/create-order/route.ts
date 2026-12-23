@@ -103,15 +103,22 @@ export async function POST(request: NextRequest) {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'O-Bearer ' + token },
       body: JSON.stringify({
         merchantOrderId, amount: amountPaise, expireAfter: 900,
-        paymentFlow: { type: 'PG_CHECKOUT', merchantUrls: { redirectUrl } },
+        paymentFlow: { type: 'PG_CHECKOUT', message: '10% booking advance for Jumping.in', merchantUrls: { redirectUrl } },
         metaInfo: { udf1: customer.id, udf2: 'Jumping.in website booking' },
         prefillUserLoginDetails: { phoneNumber: normalizedPhone.slice(-10) },
       }),
       cache: 'no-store',
     });
     const payData = await payResponse.json().catch(() => ({}));
-    if (!payResponse.ok || !payData.redirectUrl) throw new Error('PhonePe could not start checkout. Please try again or contact our booking team.');
-    return NextResponse.json({ redirectUrl: payData.redirectUrl, orderId: merchantOrderId, totalAmount: totalRupees, advanceAmount: amountPaise / 100, balanceAmount: (totalPaise - amountPaise) / 100 });
+    const checkoutUrl = typeof payData.redirectUrl === 'string' ? payData.redirectUrl : '';
+    let checkoutHost = '';
+    try { checkoutHost = new URL(checkoutUrl).hostname.toLowerCase(); } catch {}
+    const trustedPhonePeHost = checkoutHost === 'phonepe.com' || checkoutHost.endsWith('.phonepe.com') || checkoutHost === 'phonepe.in' || checkoutHost.endsWith('.phonepe.in');
+    if (!payResponse.ok || !checkoutUrl || !checkoutUrl.startsWith('https://') || !trustedPhonePeHost) {
+      console.error('PhonePe checkout creation failed', { status: payResponse.status, code: payData.code || null, message: payData.message || null });
+      throw new Error('PhonePe could not create a secure checkout session. Please try again in a moment.');
+    }
+    return NextResponse.json({ redirectUrl: checkoutUrl, orderId: merchantOrderId, totalAmount: totalRupees, advanceAmount: amountPaise / 100, balanceAmount: (totalPaise - amountPaise) / 100 });
   } catch (error) {
     if (createdBookingIds.length) {
       try {
