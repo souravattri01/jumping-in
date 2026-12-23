@@ -1496,3 +1496,10 @@ body{background:#fff;color:#17191c}
  .cart-checkout{padding:20px;border-radius:14px}
  .cart-checkout h2{font-size:24px}
 }
+
+
+.payment-success-breakdown{margin:22px 0;padding:15px 17px;border:1px solid #e3e6e8;border-radius:12px;background:#f8f9fa}
+.payment-success-breakdown>div{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:8px 0}
+.payment-success-breakdown span{font-size:12px;color:#69727a;line-height:1.45}
+.payment-success-breakdown strong{font-size:13px;text-align:right}
+.payment-success-breakdown>div:nth-child(2) strong{color:#167a52}
