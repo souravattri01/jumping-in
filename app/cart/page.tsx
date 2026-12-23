@@ -68,7 +68,33 @@ export default function CartPage(){
      </article>)}
      <Link className="cart-continue" href="/#experiences">＋ Add another experience</Link>
     </div>
-    <form id="cart-checkout-form" className="cart-checkout" onSubmit={submit}><div className="checkout-card-heading"><p className="kicker">STEP 02 · SECURE CHECKOUT</p><span className="checkout-lock">SECURE CHECKOUT</span></div><h2>Complete your booking.</h2><p className="checkout-intro">Your adventure is almost booked. Pay a small advance now and settle the rest when you arrive.</p><div className="cart-total"><span>Booking total</span><strong>{money(total)}</strong></div><div className="payment-breakdown"><div className="payment-breakdown-row"><span>Pay online today <small>10% advance</small></span><strong>{money(advance)}</strong></div><div className="payment-breakdown-row"><span>Pay at the activity location <small>Remaining 90%</small></span><strong>{money(dueAtVenue)}</strong></div><div className="payment-breakdown-total"><span>Total booking value</span><strong>{money(total)}</strong></div></div><div className="checkout-methods"><span>SECURE PAYMENT VIA</span><b>PhonePe</b><i>UPI</i><i>Cards</i><i>Net banking</i></div><label htmlFor="cart-name">Full name</label><input id="cart-name" required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/><label htmlFor="cart-phone">Mobile number</label><input id="cart-phone" required type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91"/><label htmlFor="cart-email">Email (optional)</label><input id="cart-email" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label htmlFor="cart-notes">Additional details (optional)</label><textarea id="cart-notes" rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Participant details or questions"/>{checkoutError&&<p className="cart-checkout-error" role="alert">{checkoutError}</p>}<button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(advance)+' advance ↗'}</button><p className="booking-secure-note">You will be redirected to PhonePe’s secure payment page. Your remaining balance is payable at the activity location.</p><a className="cart-continue" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Prefer to enquire first? Chat on WhatsApp ↗</a></form>
+    <form id="cart-checkout-form" className="cart-checkout" onSubmit={submit}>
+      <div className="checkout-card-heading"><div><p className="kicker">STEP 02 · SECURE CHECKOUT</p><span className="checkout-lock">ENCRYPTED PAYMENT</span></div><span className="checkout-step-number">02 / 03</span></div>
+      <h2>Complete your booking.</h2>
+      <p className="checkout-intro">Confirm your details and secure your adventure with a 10% advance.</p>
+      <section className="checkout-summary-card" aria-label="Booking payment summary">
+       <div className="cart-total"><span>Booking total</span><strong>{money(total)}</strong></div>
+       <div className="payment-breakdown">
+        <div className="payment-breakdown-row"><span><b>Pay online today</b><small>10% advance to confirm your request</small></span><strong>{money(advance)}</strong></div>
+        <div className="payment-breakdown-row"><span><b>Pay at the activity location</b><small>Remaining 90% on your visit</small></span><strong>{money(dueAtVenue)}</strong></div>
+        <div className="payment-breakdown-total"><span>Total booking value</span><strong>{money(total)}</strong></div>
+       </div>
+       <div className="checkout-methods"><span>PAY SECURELY WITH</span><div><b>PhonePe</b><i>UPI</i><i>Cards</i><i>Net banking</i></div></div>
+      </section>
+      <section className="checkout-customer-section">
+       <div className="checkout-section-title"><span>01</span><div><h3>Your contact details</h3><p>We’ll use these details for your booking confirmation.</p></div></div>
+       <div className="checkout-fields-grid">
+        <label htmlFor="cart-name">Full name<input id="cart-name" required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your full name"/></label>
+        <label htmlFor="cart-phone">Mobile number<input id="cart-phone" required type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91 98765 43210"/></label>
+        <label className="checkout-field-full" htmlFor="cart-email">Email address <span>(optional)</span><input id="cart-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+        <label className="checkout-field-full" htmlFor="cart-notes">Additional details <span>(optional)</span><textarea id="cart-notes" rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Participant details or questions"/></label>
+       </div>
+      </section>
+      {checkoutError&&<p className="cart-checkout-error" role="alert">{checkoutError}</p>}
+      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(advance)+' advance ↗'}</button>
+      <p className="booking-secure-note">Secure payment powered by PhonePe. Your remaining balance is payable at the activity location.</p>
+      <a className="cart-continue checkout-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Prefer to enquire first? Chat on WhatsApp ↗</a>
+     </form>
    </div>}
   </section>
  </main>;
