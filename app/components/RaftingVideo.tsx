@@ -6,15 +6,22 @@ export default function RaftingVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
-  function toggleSound() {
+  async function toggleSound() {
     const video = videoRef.current;
     if (!video) return;
     const nextMuted = !muted;
     video.muted = nextMuted;
     if (!nextMuted) {
-      void video.play().catch(() => setMuted(true));
+      try {
+        await video.play();
+        setMuted(false);
+      } catch {
+        video.muted = true;
+        setMuted(true);
+      }
+      return;
     }
-    setMuted(nextMuted);
+    setMuted(true);
   }
 
   return (
@@ -38,10 +45,20 @@ export default function RaftingVideo() {
         className="rafting-video-sound"
         onClick={toggleSound}
         aria-pressed={!muted}
-        aria-label={muted ? 'Turn video sound on' : 'Mute video sound'}
+        aria-label={muted ? 'Turn video sound on' : 'Turn video sound off'}
+        title={muted ? 'Sound off — click to turn on' : 'Sound on — click to mute'}
       >
-        <span aria-hidden="true">{muted ? '♪' : '♫'}</span>
-        {muted ? 'Sound on' : 'Mute'}
+        {muted ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="m16 9 5 6m0-6-5 6" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+          </svg>
+        )}
       </button>
     </>
   );
