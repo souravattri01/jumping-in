@@ -21,7 +21,11 @@ export async function GET(request: NextRequest) {
     const supabase = createSupabaseClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: transactions, error } = await supabase.from('payment_transactions').select('id,booking_id,amount,status').eq('gateway', 'phonepe').eq('gateway_order_id', orderId);
     if (error || !transactions?.length) return NextResponse.json({ error: 'Booking reference not found.' }, { status: 404 });
-    const expectedPaise = Math.round(transactions.reduce((sum, row) => sum + Number(row.amount), 0) * 100);
+    const depositAmount = transactions.reduce((sum, row) => sum + Number(row.amount), 0);
+    const { data: bookingRows, error: bookingError } = await supabase.from('bookings').select('id,total_amount').in('id', transactions.map((row) => row.booking_id));
+    if (bookingError || !bookingRows?.length) throw new Error('Could not load booking totals for payment verification.');
+    const totalAmount = bookingRows.reduce((sum, row) => sum + Number(row.total_amount), 0);
+    const expectedPaise = Math.round(depositAmount * 100);
     const { token, base } = await getToken();
     const response = await fetch(base + '/checkout/v2/order/' + encodeURIComponent(orderId) + '/status?details=true', {
       headers: { 'Authorization': 'O-Bearer ' + token, 'Content-Type': 'application/json' }, cache: 'no-store',
@@ -37,7 +41,7 @@ export async function GET(request: NextRequest) {
       const now = new Date().toISOString();
       const { error: updateError } = await supabase.from('payment_transactions').update({ status: 'paid', paid_at: now, notes: 'PhonePe payment verified via Order Status API' }).eq('gateway', 'phonepe').eq('gateway_order_id', orderId);
       if (updateError) throw new Error('Payment was received but booking records need reconciliation. Contact support with your order reference.');
-      return NextResponse.json({ state: 'COMPLETED', orderId });
+      return NextResponse.json({ state: 'COMPLETED', orderId, depositAmount, totalAmount, balanceAmount: Math.max(0, totalAmount - depositAmount) });
     }
     if (state === 'FAILED') {
       await supabase.from('payment_transactions').update({ status: 'failed', notes: 'PhonePe reported payment failure' }).eq('gateway', 'phonepe').eq('gateway_order_id', orderId).eq('status', 'pending');
