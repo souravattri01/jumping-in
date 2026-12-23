@@ -3,6 +3,17 @@ import Link from 'next/link';
 import AddToCart from '../../components/AddToCart';
 import JsonLd from '../../components/JsonLd';
 
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
+  const {slug}=await params;
+  const pages:Record<string,{title:string;description:string}>={
+    '230-metre-bungee-jump':{title:"India's Highest Bungee Jump in Rishikesh | Jumping.in",description:'Explore the listed 230-metre bungee jump experience in Shivpuri, Rishikesh. Check package details and request your preferred date.'},
+    '55-metre-bungee-jump':{title:'Bungee Jumping in Rishikesh | Price & Booking | Jumping.in',description:'Explore the 165-foot bungee jump in Shivpuri, Rishikesh, with free DSLR video. View solo and couple package prices.'},
+    'freestyle-bungee-jump':{title:'Freestyle Bungee Jumping in Rishikesh | Jumping.in',description:'Explore the 160-foot freestyle bungee jump in Shivpuri, Rishikesh, with drone video included.'},
+  };
+  const page=pages[slug];
+  return page?{...page,alternates:{canonical:'/experiences/'+slug}}:{title:'Bungee Jumping Experiences | Jumping.in'};
+}
+
 export default async function ExperiencePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
   const highest=slug==='230-metre-bungee-jump';
