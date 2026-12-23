@@ -65,8 +65,9 @@ export async function POST(request: NextRequest) {
       return { id: item.id, name: product.name, price: product.price, quantity, date: item.date, time: isCombo ? 'Bungee: ' + item.bungeeTime + ' | Rafting: ' + item.raftingTime : String(item.time), detail: String(item.detail || '').slice(0, 200) };
     });
     const totalRupees = normalizedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const amountPaise = totalRupees * 100;
-    if (!Number.isSafeInteger(amountPaise) || amountPaise < 100) return NextResponse.json({ error: 'Invalid payment amount.' }, { status: 400 });
+    const totalPaise = totalRupees * 100;
+    const amountPaise = Math.round(totalPaise * 0.10);
+    if (!Number.isSafeInteger(totalPaise) || !Number.isSafeInteger(amountPaise) || amountPaise < 100) return NextResponse.json({ error: 'Invalid advance payment amount.' }, { status: 400 });
 
     const supabase = createSupabaseClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false, autoRefreshToken: false } });
     const normalizedPhone = digits.length === 10 ? '91' + digits : digits;
@@ -89,8 +90,8 @@ export async function POST(request: NextRequest) {
     createdBookingIds = bookingRows.map((row) => row.id);
 
     const transactions = bookingRows.map((row) => ({
-      booking_id: row.id, amount: Number(row.total_amount), method: 'phonepe', status: 'pending',
-      gateway: 'phonepe', gateway_order_id: merchantOrderId, notes: 'PhonePe Standard Checkout v2',
+      booking_id: row.id, amount: Math.round(Number(row.total_amount) * 10) / 100, method: 'phonepe', status: 'pending',
+      gateway: 'phonepe', gateway_order_id: merchantOrderId, notes: '10% booking advance · PhonePe Standard Checkout v2',
     }));
     const { error: transactionError } = await supabase.from('payment_transactions').insert(transactions);
     if (transactionError) throw new Error('Could not initialise the payment record. Please try again.');
@@ -110,7 +111,7 @@ export async function POST(request: NextRequest) {
     });
     const payData = await payResponse.json().catch(() => ({}));
     if (!payResponse.ok || !payData.redirectUrl) throw new Error('PhonePe could not start checkout. Please try again or contact our booking team.');
-    return NextResponse.json({ redirectUrl: payData.redirectUrl, orderId: merchantOrderId });
+    return NextResponse.json({ redirectUrl: payData.redirectUrl, orderId: merchantOrderId, totalAmount: totalRupees, advanceAmount: amountPaise / 100, balanceAmount: (totalPaise - amountPaise) / 100 });
   } catch (error) {
     if (createdBookingIds.length) {
       try {
