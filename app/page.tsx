@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ExperienceChooser from './components/ExperienceChooser';
 import ReelGallery from './components/ReelGallery';
+import RaftingVideo from './components/RaftingVideo';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -50,25 +51,26 @@ export default function Home(){return <main className="home-page"><Header/>
 </Link>
 <section className="experience-section" id="experiences"><div className="section-heading"><div><span className="eyebrow">PICK YOUR EXPERIENCE</span><h2>Make it a moment<br/>worth remembering.</h2></div><p>Choose the jump that feels right. Our team will help you with the details before your visit.</p></div><div className="experience-list">{experiences.map(item=><article className="experience-card" key={item.number}><Link href={item.href} className="feature-photo"><Image src={item.image} alt={item.name} fill sizes="(max-width: 760px) 100vw, 50vw"/><span className="feature-tag">{item.tag}</span><span className="save-tag">EXPERIENCE {item.number}</span></Link><div className="feature-detail"><div className="feature-title"><div><h3>{item.name}</h3><p>{item.copy}</p></div>{item.price && <div className="offer-price"><span className="offer-discount">{item.discount} OFF</span><div><del>{item.actualPrice}</del><strong>{item.price}</strong></div></div>}</div><div className="feature-bottom"><span>✓ {item.note}</span><Link href={item.href}>View experience </Link></div></div></article>)}</div><p className="price-disclaimer">Prices are indicative package prices. Final terms and activity availability are confirmed by the booking team.</p></section>
 <section className="premium-rafting-section" id="rafting" aria-labelledby="premium-rafting-title">
-  <div className="premium-rafting-heading">
-    <div><span className="eyebrow">ON THE GANGA · RISHIKESH</span><h2 id="premium-rafting-title">Premium rafting.<br/><em>Every moment captured.</em></h2></div>
-    <div className="premium-rafting-intro"><p>Experience the Ganga with professional rafting support, plus cinematic coverage from the river and the air.</p><div className="premium-rafting-proof"><span>DRONE VIDEO</span><i></i><span>DSLR PHOTOGRAPHY &amp; VIDEO</span><i></i><span>SAFETY-LED SUPPORT</span></div></div>
-  </div>
   <div className="premium-rafting-grid">
     <div className="premium-rafting-film">
-      <video className="premium-rafting-video" autoPlay muted loop playsInline preload="metadata" poster="/images/16%20km.png" aria-label="Rafting on the Ganga in Rishikesh"><source src="/images/videos/Rafting%20Video.mp4" type="video/mp4"/>Your browser does not support the video tag.</video>
-      <div className="premium-rafting-film-shade"></div>
-      <div className="premium-rafting-film-copy"><span>THE RIVER. THE RAPIDS. YOUR STORY.</span><strong>Raft with Drone<br/>&amp; DSLR coverage.</strong><small>One experience. Memories from every angle.</small></div>
-      <span className="premium-rafting-film-index">JUMPING.IN · RISHIKESH</span>
+      <RaftingVideo />
     </div>
-    <div className="premium-rafting-routes">
-      {[{number:'01',name:'12 KM Rafting',route:'Brahmpuri → Neem Beach',price:'₹1,190',image:'/images/12km%20.png',href:'/experiences/rafting/12-km'},{number:'02',name:'16 KM Rafting',route:'Shivpuri → Neem Beach',price:'₹1,490',image:'/images/16%20km.png',href:'/experiences/rafting/16-km'},{number:'03',name:'26 KM Rafting',route:'Marine Drive → Neem Beach',price:'₹2,390',image:'/images/26km.png',href:'/experiences/rafting/26-km'}].map(item=><article className="premium-rafting-card" key={item.number}>
-        <Link href={item.href} className="premium-rafting-card-image"><Image src={item.image} alt={item.name+' in Rishikesh'} fill sizes="(max-width: 760px) 45vw, 18vw"/><span>{item.number}</span></Link>
-        <div className="premium-rafting-card-body"><h3>{item.name}</h3><p>{item.route}</p><div className="premium-rafting-card-bottom"><strong>{item.price}</strong><Link href={item.href}>View details <span>↗</span></Link></div></div>
-      </article>)}
+    <div className="premium-rafting-content">
+      <div className="premium-rafting-heading">
+        <span className="eyebrow">ON THE GANGA · RISHIKESH</span>
+        <h2 id="premium-rafting-title">Premium River Rafting<br/><em>with Drone &amp; DSLR Video.</em></h2>
+        <p>Experience the Ganga with professional rafting support and cinematic coverage from the river and the air. Take home a complete cinematic video and a reel of your adventure.</p>
+        <div className="premium-rafting-proof"><span>DRONE VIDEO</span><i></i><span>DSLR PHOTOGRAPHY &amp; VIDEO</span><i></i><span>SAFETY-LED SUPPORT</span></div>
+      </div>
+      <div className="premium-rafting-routes">
+        {[{number:'01',name:'12 KM Rafting',route:'Brahmpuri → Neem Beach',price:'₹1,190',image:'/images/12km%20.png',href:'/experiences/rafting/12-km'},{number:'02',name:'16 KM Rafting',route:'Shivpuri → Neem Beach',price:'₹1,490',image:'/images/16%20km.png',href:'/experiences/rafting/16-km'},{number:'03',name:'26 KM Rafting',route:'Marine Drive → Neem Beach',price:'₹2,390',image:'/images/26km.png',href:'/experiences/rafting/26-km'}].map(item=><article className="premium-rafting-card" key={item.number}>
+          <Link href={item.href} className="premium-rafting-card-image"><Image src={item.image} alt={item.name+' in Rishikesh'} fill sizes="(max-width: 760px) 45vw, 18vw"/><span>{item.number}</span></Link>
+          <div className="premium-rafting-card-body"><h3>{item.name}</h3><p>{item.route}</p><div className="premium-rafting-card-bottom"><strong>{item.price}</strong><Link href={item.href}>View details <span>↗</span></Link></div></div>
+        </article>)}
+      </div>
+      <p className="premium-rafting-note">Rafting packages include professional on-river guidance and certified rafting equipment. Drone and DSLR coverage is subject to weather and operating conditions.</p>
     </div>
   </div>
-  <p className="premium-rafting-note">Rafting packages include professional on-river guidance and certified rafting equipment. Drone and DSLR coverage is subject to weather and operating conditions.</p>
 </section>
 <section className="combo-feature-section" id="combo-experience" aria-labelledby="combo-feature-title">
   <div className="combo-feature-image"><Image src="/images/Bungee%20Jumping%20and%20River%20Rafting%20Adventure.png" alt="Bungee jumping and river rafting adventure combo in Rishikesh" fill sizes="(max-width: 760px) 100vw, 52vw"/></div>
