@@ -23,7 +23,7 @@ export default function RaftingVideo() {
         ref={videoRef}
         className="premium-rafting-video"
         autoPlay
-        muted
+        muted={muted}
         loop
         playsInline
         preload="metadata"
