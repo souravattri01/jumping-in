@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
 
     const merchantOrderId = 'JUMP-' + Date.now().toString(36).toUpperCase() + '-' + randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase();
     const bookings = normalizedItems.map((item) => ({
-      customer_id: customer.id, activity_name: item.name, activity_date: item.date, quantity: item.quantity,
+      customer_id: customerId, activity_name: item.name, activity_date: item.date, quantity: item.quantity,
       unit_price: item.price, total_amount: item.price * item.quantity, discount_amount: 0,
       amount_paid: 0, balance_amount: item.price * item.quantity, booking_status: 'inquiry',
       payment_status: 'pending', source: 'website_phonepe', notes: [item.detail, 'Preferred time: ' + item.time, extraNotes].filter(Boolean).join('\n').slice(0, 1500),
