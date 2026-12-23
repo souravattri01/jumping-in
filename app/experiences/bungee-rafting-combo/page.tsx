@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import AddToCart from '../../components/AddToCart';
+import JsonLd from '../../components/JsonLd';
 
 export const metadata = {
   title: 'Bungee Jumping + 16 KM River Rafting Combo in Rishikesh | Jumping.in',
@@ -17,6 +18,7 @@ const groups = [
 
 export default function ComboPage() {
   return <main className="product-page combo-page">
+    <JsonLd data={{'@context':'https://schema.org','@type':'Product','name':'Bungee Jumping + 16 KM River Rafting Combo','description':'55-metre bungee jump and 16 km river rafting combo in Rishikesh, with cinematic coverage and guest facilities.','image':'https://jumping.co.in/images/Bungee%20Jumping%20and%20River%20Rafting%20Adventure.png','brand':{'@type':'Brand','name':'Jumping.in'},'category':'Adventure activity package','offers':{'@type':'Offer','price':'3999','priceCurrency':'INR','url':'https://jumping.co.in/experiences/bungee-rafting-combo','seller':{'@id':'https://jumping.co.in/#organization'}}}} />
     <header className="site-header">
       <Link href="/" className="wordmark" aria-label="Jumping.co.in home"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link>
       <nav><Link href="/#experiences">Experiences</Link><Link href="/safety">Safety</Link><Link href="/#faq">FAQs</Link><Link href="/cart">Cart </Link></nav>
