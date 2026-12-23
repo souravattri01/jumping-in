@@ -55,47 +55,50 @@ export default function CartPage(){
   <section className="inner-hero cart-hero"><p className="kicker">YOUR ADVENTURE PLAN</p><h1>YOUR CART.<br/><em>YOUR DAY.</em></h1><p>Add multiple experiences, choose the date and select a time that matches each activity's operating schedule.</p></section>
   <section className="cart-content">
    {items.length>0&&<div className="checkout-progress" aria-label="Checkout progress"><div className="checkout-progress-step is-active"><span>01</span><b>Adventure details</b></div><i/><div className="checkout-progress-step is-active"><span>02</span><b>Secure payment</b></div><i/><div className="checkout-progress-step"><span>03</span><b>Confirmation</b></div></div>}
-   {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<div className="cart-layout">
-    <div className="cart-items"><div className="cart-section-heading"><h2>Selected experiences</h2><span>{items.length} {items.length===1?'item':'items'}</span></div>
-     {items.map((item,i)=><article className="cart-item" key={item.id}>
-      <div className="cart-item-top"><div><h3>{item.name}</h3>{item.detail&&<p>{item.detail}</p>}<strong>{money(item.price)} <small>per person / package</small></strong></div><button type="button" className="cart-remove" onClick={()=>save(items.filter((_,j)=>j!==i))}>Remove</button></div>
-      <div className="cart-item-controls">
-       <label>Quantity<select value={item.quantity} onChange={e=>update(i,{quantity:Number(e.target.value)})}>{Array.from({length:20},(_,j)=>j+1).map(n=><option key={n} value={n}>{n}</option>)}</select></label>
-       <label>Preferred date<input form="cart-checkout-form" type="date" required min={new Date().toISOString().slice(0,10)} value={item.date||''} onChange={e=>update(i,{date:e.target.value})}/></label>
-       {isCombo(item.id)?<><label>Bungee time · 9 AM–8 PM<select form="cart-checkout-form" required value={item.bungeeTime||''} onChange={e=>update(i,{bungeeTime:e.target.value})}><option value="">Choose bungee time</option>{BUNGEE_TIMES.map(t=><option key={t}>{t}</option>)}</select></label><label>Rafting slot<select form="cart-checkout-form" required value={item.raftingTime||''} onChange={e=>update(i,{raftingTime:e.target.value})}><option value="">Choose rafting slot</option>{RAFTING_TIMES.map(t=><option key={t}>{t}</option>)}</select></label></>:<label>{isRafting(item.id)?'Rafting slot · fixed departures':'Bungee time · 9 AM–8 PM'}<select form="cart-checkout-form" required value={item.time||''} onChange={e=>update(i,{time:e.target.value})}><option value="">Choose a time</option>{(isRafting(item.id)?RAFTING_TIMES:BUNGEE_TIMES).map(t=><option key={t}>{t}</option>)}</select></label>}
+   {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<form id="cart-checkout-form" className="checkout-form" onSubmit={submit}>
+    <div className="cart-layout">
+     <div className="cart-main-column">
+      <div className="cart-items">
+       <div className="cart-section-heading"><div><p className="checkout-eyebrow">STEP 01 · YOUR SELECTION</p><h2>Selected experiences</h2></div><span>{items.length} {items.length===1?'experience':'experiences'}</span></div>
+       {items.map((item,i)=><article className="cart-item" key={item.id}>
+        <div className="cart-item-top"><div><h3>{item.name}</h3>{item.detail&&<p>{item.detail}</p>}<strong>{money(item.price)} <small>per person / package</small></strong></div><button type="button" className="cart-remove" onClick={()=>save(items.filter((_,j)=>j!==i))}>Remove</button></div>
+        <div className="cart-item-controls">
+         <label>Participants<select value={item.quantity} onChange={e=>update(i,{quantity:Number(e.target.value)})}>{Array.from({length:20},(_,j)=>j+1).map(n=><option key={n} value={n}>{n}</option>)}</select></label>
+         <label>Preferred date<input form="cart-checkout-form" type="date" required min={new Date().toISOString().slice(0,10)} value={item.date||''} onChange={e=>update(i,{date:e.target.value})}/></label>
+         {isCombo(item.id)?<><label>Bungee time<select form="cart-checkout-form" required value={item.bungeeTime||''} onChange={e=>update(i,{bungeeTime:e.target.value})}><option value="">Choose time</option>{BUNGEE_TIMES.map(t=><option key={t}>{t}</option>)}</select></label><label>Rafting departure<select form="cart-checkout-form" required value={item.raftingTime||''} onChange={e=>update(i,{raftingTime:e.target.value})}><option value="">Choose slot</option>{RAFTING_TIMES.map(t=><option key={t}>{t}</option>)}</select></label></>:<label>{isRafting(item.id)?'Rafting departure':'Activity time'}<select form="cart-checkout-form" required value={item.time||''} onChange={e=>update(i,{time:e.target.value})}><option value="">Choose a time</option>{(isRafting(item.id)?RAFTING_TIMES:BUNGEE_TIMES).map(t=><option key={t}>{t}</option>)}</select></label>}
+        </div>
+        <div className="cart-line-total"><span>Experience subtotal</span><strong>{money(item.price*item.quantity)}</strong></div>
+       </article>)}
+       <Link className="cart-continue" href="/#experiences">＋ Add another experience</Link>
       </div>
-      <div className="cart-line-total">Item total <strong>{money(item.price*item.quantity)}</strong></div>
-     </article>)}
-     <Link className="cart-continue" href="/#experiences">＋ Add another experience</Link>
-    </div>
-    <form id="cart-checkout-form" className="cart-checkout" onSubmit={submit}>
-      <div className="checkout-card-heading"><div><p className="kicker">STEP 02 · SECURE CHECKOUT</p><span className="checkout-lock">ENCRYPTED PAYMENT</span></div><span className="checkout-step-number">02 / 03</span></div>
-      <h2>Complete your booking.</h2>
-      <p className="checkout-intro">Confirm your details and secure your adventure with a 10% advance.</p>
-      <section className="checkout-summary-card" aria-label="Booking payment summary">
-       <div className="cart-total"><span>Booking total</span><strong>{money(total)}</strong></div>
-       <div className="payment-breakdown">
-        <div className="payment-breakdown-row"><span><b>Pay online today</b><small>10% advance to confirm your request</small></span><strong>{money(advance)}</strong></div>
-        <div className="payment-breakdown-row"><span><b>Pay at the activity location</b><small>Remaining 90% on your visit</small></span><strong>{money(dueAtVenue)}</strong></div>
-        <div className="payment-breakdown-total"><span>Total booking value</span><strong>{money(total)}</strong></div>
-       </div>
-       <div className="checkout-methods"><span>PAY SECURELY WITH</span><div><b>PhonePe</b><i>UPI</i><i>Cards</i><i>Net banking</i></div></div>
-      </section>
       <section className="checkout-customer-section">
-       <div className="checkout-section-title"><span>01</span><div><h3>Your contact details</h3><p>We’ll use these details for your booking confirmation.</p></div></div>
+       <div className="checkout-section-title"><span>02</span><div><h3>Guest information</h3><p>Who should we contact about this booking?</p></div></div>
        <div className="checkout-fields-grid">
         <label htmlFor="cart-name">Full name<input id="cart-name" required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your full name"/></label>
         <label htmlFor="cart-phone">Mobile number<input id="cart-phone" required type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91 98765 43210"/></label>
-        <label className="checkout-field-full" htmlFor="cart-email">Email address <span>(optional)</span><input id="cart-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
-        <label className="checkout-field-full" htmlFor="cart-notes">Additional details <span>(optional)</span><textarea id="cart-notes" rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Participant details or questions"/></label>
+        <label className="checkout-field-full" htmlFor="cart-email">Email address <span>· optional</span><input id="cart-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+        <label className="checkout-field-full" htmlFor="cart-notes">Special requests <span>· optional</span><textarea id="cart-notes" rows={2} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Participant details or anything our team should know"/></label>
        </div>
       </section>
+     </div>
+     <aside className="cart-checkout">
+      <div className="checkout-card-heading"><p className="checkout-eyebrow">STEP 03 · PAYMENT</p><span className="checkout-lock">SECURE CHECKOUT</span></div>
+      <h2>Booking summary</h2>
+      <p className="checkout-intro">A 10% advance secures your booking request. Pay the balance when you arrive.</p>
+      <div className="checkout-total-row"><span>Total booking value</span><strong>{money(total)}</strong></div>
+      <div className="checkout-payment-card">
+       <div className="checkout-pay-now"><div><span>Pay online now</span><small>10% advance</small></div><strong>{money(advance)}</strong></div>
+       <div className="checkout-pay-later"><div><span>Pay at the activity location</span><small>Remaining 90%</small></div><strong>{money(dueAtVenue)}</strong></div>
+      </div>
+      <div className="checkout-methods"><span>PAYMENT SECURED BY</span><div><b>PhonePe</b><i>UPI</i><i>Credit / Debit cards</i><i>Net banking</i></div></div>
+      <div className="checkout-assurance"><span>✓</span><p>You'll be redirected to PhonePe's secure payment page. Your booking is confirmed after payment verification and availability checks.</p></div>
       {checkoutError&&<p className="cart-checkout-error" role="alert">{checkoutError}</p>}
-      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(advance)+' advance ↗'}</button>
-      <p className="booking-secure-note">Secure payment powered by PhonePe. Your remaining balance is payable at the activity location.</p>
-      <a className="cart-continue checkout-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Prefer to enquire first? Chat on WhatsApp ↗</a>
-     </form>
-   </div>}
+      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(advance)+' advance' } <span aria-hidden="true">↗</span></button>
+      <p className="booking-secure-note">By continuing, you agree to the booking and cancellation terms.</p>
+      <a className="checkout-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Need help? Chat with our team on WhatsApp ↗</a>
+     </aside>
+    </div>
+   </form>}
   </section>
  </main>;
 }
