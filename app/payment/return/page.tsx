@@ -9,6 +9,8 @@ function PaymentReturnContent() {
   const orderId = params.get('orderId') || '';
   const [state, setState] = useState<'checking'|'COMPLETED'|'PENDING'|'FAILED'|'ERROR'>('checking');
   const [message, setMessage] = useState('');
+  const [paymentInfo, setPaymentInfo] = useState<{depositAmount:number;totalAmount:number;balanceAmount:number}|null>(null);
+  const money = (value:number) => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(value);
 
   useEffect(() => {
     let active = true;
@@ -20,7 +22,7 @@ function PaymentReturnContent() {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Unable to verify your payment.');
         if (!active) return;
-        if (data.state === 'COMPLETED') { try { window.localStorage.removeItem('jumping-in-cart'); } catch {} setState('COMPLETED'); return; }
+        if (data.state === 'COMPLETED') { try { window.localStorage.removeItem('jumping-in-cart'); } catch {} setPaymentInfo({depositAmount:Number(data.depositAmount||0),totalAmount:Number(data.totalAmount||0),balanceAmount:Number(data.balanceAmount||0)}); setState('COMPLETED'); return; }
         if (data.state === 'FAILED') { setState('FAILED'); return; }
         setState('PENDING');
         if (attempts < 4) window.setTimeout(verify, 2500);
@@ -39,7 +41,7 @@ function PaymentReturnContent() {
     <p className="kicker">JUMPING.IN · SECURE CHECKOUT</p>
     <h1>{titles[state]}</h1>
     {state === 'checking' && <p>Please wait while we confirm your payment with PhonePe. Do not close this page.</p>}
-    {state === 'COMPLETED' && <><p>Your payment has been verified. Your booking request is recorded. Our team will contact you to confirm activity availability and final arrangements.</p><strong>Order reference: {orderId}</strong><p className="payment-result-small">Keep this reference for your records.</p></>}
+    {state === 'COMPLETED' && <><p>Your 10% advance payment has been verified. Your booking request is recorded. Our team will contact you to confirm activity availability and final arrangements.</p>{paymentInfo&&<div className="payment-success-breakdown"><div><span>Booking total</span><strong>{money(paymentInfo.totalAmount)}</strong></div><div><span>Advance paid online</span><strong>{money(paymentInfo.depositAmount)}</strong></div><div><span>Balance payable at the activity location</span><strong>{money(paymentInfo.balanceAmount)}</strong></div></div>}<strong>Order reference: {orderId}</strong><p className="payment-result-small">Keep this reference for your records.</p></>}
     {state === 'PENDING' && <><p>PhonePe has not confirmed the final status yet. Please wait briefly or refresh this page. Do not make another payment while this one is pending.</p><strong>Order reference: {orderId}</strong><button onClick={() => window.location.reload()}>Check payment again</button></>}
     {state === 'FAILED' && <><p>The payment was not completed. You can return to your cart and try again.</p><strong>Order reference: {orderId}</strong><Link className="payment-result-button" href="/cart">Return to cart</Link></>}
     {state === 'ERROR' && <><p>{message}</p><strong>Order reference: {orderId || 'Not available'}</strong><button onClick={() => window.location.reload()}>Try verification again</button></>}
