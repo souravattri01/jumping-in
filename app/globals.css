@@ -1784,3 +1784,40 @@ body{background:#fff;color:#17191c}
 .checkout-choice-copy small{font-size:9px;line-height:1.4;color:#7d8790}
 .checkout-payment-choice>button>strong{font:800 14px 'Manrope',sans-serif;white-space:nowrap;color:#202831}
 @media(max-width:480px){.checkout-payment-choice>button{grid-template-columns:17px minmax(0,1fr) auto;padding:11px 10px;gap:8px}.checkout-choice-copy b{font-size:10px}.checkout-choice-copy small{font-size:8px}.checkout-payment-choice>button>strong{font-size:12px}}
+
+/* Mobile navigation: keep the primary site links available on touch devices. */
+@media (max-width: 640px) {
+  .site-header {
+    height: auto;
+    min-height: 68px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 68px 38px;
+    align-content: start;
+    padding: 0 14px 7px;
+    gap: 0 10px;
+  }
+  .site-header .wordmark { grid-column: 1; grid-row: 1; min-width: 0; }
+  .site-header .header-cart-icon,
+  .site-header .header-book { grid-column: 2; grid-row: 1; justify-self: end; }
+  .site-header nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    border-radius: 8px;
+    padding: 3px 5px;
+    gap: 3px;
+  }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header nav a {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+}
