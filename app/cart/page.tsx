@@ -18,11 +18,12 @@ export default function CartPage(){
  const [items,setItems]=useState<Item[]>([]);
  const [submitting,setSubmitting]=useState(false); const [checkoutError,setCheckoutError]=useState('');
  const [name,setName]=useState('');const [phone,setPhone]=useState('');const [email,setEmail]=useState('');const [notes,setNotes]=useState('');
+ const [paymentMode,setPaymentMode]=useState<'advance'|'full'>('advance');
  useEffect(()=>{try{setItems(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{setItems([])}},[]);
  function save(next:Item[]){setItems(next);localStorage.setItem(KEY,JSON.stringify(next))}
  function update(index:number,patch:Partial<Item>){save(items.map((x,i)=>i===index?{...x,...patch}:x))}
  const total=useMemo(()=>items.reduce((sum,x)=>sum+x.price*x.quantity,0),[items]);
- const advance=Math.round(total*10)/100; const dueAtVenue=total-advance;
+ const advance=Math.round(total*10)/100; const amountToPay=paymentMode==='full'?total:advance; const dueAtVenue=total-amountToPay;
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(submitting||items.length===0)return;
@@ -60,7 +61,7 @@ export default function CartPage(){
   }
   setSubmitting(true);setCheckoutError('');
   try{
-   const response=await fetch('/api/payments/phonepe/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,name,phone,email,notes})});
+   const response=await fetch('/api/payments/phonepe/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,name,phone,email,notes,paymentMode})});
    const data=await response.json();
    if(!response.ok||!data.redirectUrl)throw new Error(data.error||'Unable to start secure checkout. Please try again.');
    window.location.assign(data.redirectUrl);
@@ -103,16 +104,24 @@ export default function CartPage(){
      <aside className="cart-checkout">
       <div className="checkout-card-heading"><p className="checkout-eyebrow">STEP 03 · PAYMENT</p><span className="checkout-lock">SECURE CHECKOUT</span></div>
       <h2>Booking summary</h2>
-      <p className="checkout-intro">A 10% advance secures your booking request. Pay the balance when you arrive.</p>
+      <p className="checkout-intro">Choose whether to pay a 10% booking advance or complete the full payment online.</p>
       <div className="checkout-total-row"><span>Total booking value</span><strong>{money(total)}</strong></div>
+      <div className="checkout-payment-choice" role="group" aria-label="Choose payment amount">
+       <button type="button" className={paymentMode==='advance'?'is-selected':''} aria-pressed={paymentMode==='advance'} onClick={()=>setPaymentMode('advance')}>
+        <span className="checkout-choice-radio" aria-hidden="true"/><span className="checkout-choice-copy"><b>Pay 10% advance</b><small>Remaining 90% at the activity location</small></span><strong>{money(advance)}</strong>
+       </button>
+       <button type="button" className={paymentMode==='full'?'is-selected':''} aria-pressed={paymentMode==='full'} onClick={()=>setPaymentMode('full')}>
+        <span className="checkout-choice-radio" aria-hidden="true"/><span className="checkout-choice-copy"><b>Pay full amount</b><small>Complete your payment online now</small></span><strong>{money(total)}</strong>
+       </button>
+      </div>
       <div className="checkout-payment-card">
-       <div className="checkout-pay-now"><div><span>Pay online now</span><small>10% advance</small></div><strong>{money(advance)}</strong></div>
-       <div className="checkout-pay-later"><div><span>Pay at the activity location</span><small>Remaining 90%</small></div><strong>{money(dueAtVenue)}</strong></div>
+       <div className="checkout-pay-now"><div><span>{paymentMode==='full'?'Pay online in full':'Pay online now'}</span><small>{paymentMode==='full'?'100% payment':'10% advance'}</small></div><strong>{money(amountToPay)}</strong></div>
+       <div className="checkout-pay-later"><div><span>Pay at the activity location</span><small>{paymentMode==='full'?'No balance remaining':'Remaining 90%'}</small></div><strong>{money(dueAtVenue)}</strong></div>
       </div>
       <div className="checkout-methods"><span>PAYMENT SECURED BY</span><div><b>PhonePe</b><i>UPI</i><i>Credit / Debit cards</i><i>Net banking</i></div></div>
       <div className="checkout-assurance"><span>✓</span><p>You'll be redirected to PhonePe's secure payment page. Your booking is confirmed after payment verification and availability checks.</p></div>
       {checkoutError&&<p className="cart-checkout-error" role="alert">{checkoutError}</p>}
-      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(advance)+' advance' } <span aria-hidden="true">↗</span></button>
+      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(amountToPay)+(paymentMode==='full'?' in full':' advance') } <span aria-hidden="true">↗</span></button>
       <p className="booking-secure-note">By continuing, you agree to the booking and cancellation terms.</p>
       <a className="checkout-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Need help? Chat with our team on WhatsApp ↗</a>
      </aside>
