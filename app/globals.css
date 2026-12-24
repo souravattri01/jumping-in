@@ -1771,3 +1771,16 @@ body{background:#fff;color:#17191c}
 .rafting-video-sound:hover{background:rgba(20,24,27,.95);transform:scale(1.05)}
 .rafting-video-sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rafting-video-sound:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* Checkout payment amount selector */
+.checkout-payment-choice{display:grid;gap:9px;margin:16px 0 12px}
+.checkout-payment-choice>button{width:100%;min-height:67px;display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px 13px;border:1px solid #e0e4e7;border-radius:8px;background:#fff;color:#27313a;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.checkout-payment-choice>button.is-selected{border-color:#a96d3b;background:#fbf8f5;box-shadow:0 0 0 1px rgba(169,109,59,.12)}
+.checkout-choice-radio{width:17px;height:17px;border:1.5px solid #aab2b9;border-radius:50%;display:grid;place-items:center}
+.checkout-payment-choice>button.is-selected .checkout-choice-radio{border-color:#a96d3b}
+.checkout-payment-choice>button.is-selected .checkout-choice-radio:after{content:"";width:8px;height:8px;border-radius:50%;background:#a96d3b}
+.checkout-choice-copy{display:grid;gap:4px;min-width:0}
+.checkout-choice-copy b{font-size:11px;font-weight:800}
+.checkout-choice-copy small{font-size:9px;line-height:1.4;color:#7d8790}
+.checkout-payment-choice>button>strong{font:800 14px 'Manrope',sans-serif;white-space:nowrap;color:#202831}
+@media(max-width:480px){.checkout-payment-choice>button{grid-template-columns:17px minmax(0,1fr) auto;padding:11px 10px;gap:8px}.checkout-choice-copy b{font-size:10px}.checkout-choice-copy small{font-size:8px}.checkout-payment-choice>button>strong{font-size:12px}}
