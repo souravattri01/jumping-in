@@ -12,7 +12,7 @@ type Booking = {
   total_amount: number; amount_paid: number; balance_amount: number; source: string | null;
 };
 type Staff = { user_id: string; full_name: string; role: string; is_active: boolean };
-const money = (n: number) => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n||0));
+const money = (n: number) => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n||0));
 const date = (s: string) => new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
 
 export default function AdminPage() {
