@@ -26,6 +26,25 @@ export default function CartPage(){
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(submitting||items.length===0)return;
+  const cleanName=name.trim();
+  const phoneDigits=phone.replace(/\\D/g,'');
+  const firstInvalidField = !cleanName || cleanName.length < 2
+    ? document.getElementById('cart-name')
+    : phoneDigits.length < 10 || phoneDigits.length > 13
+      ? document.getElementById('cart-phone')
+      : email.trim() && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())
+        ? document.getElementById('cart-email')
+        : null;
+  if(firstInvalidField){
+   setCheckoutError(!cleanName || cleanName.length < 2
+    ? 'Please enter your full name.'
+    : phoneDigits.length < 10 || phoneDigits.length > 13
+      ? 'Please enter a valid mobile number.'
+      : 'Please enter a valid email address.');
+   firstInvalidField.scrollIntoView({behavior:'smooth',block:'center'});
+   (firstInvalidField as HTMLInputElement).focus({preventScroll:true});
+   return;
+  }
   const invalidIndex=items.findIndex(item=>{
    if(!item.date||item.date<new Date().toISOString().slice(0,10))return true;
    if(isCombo(item.id))return !item.bungeeTime||!item.raftingTime;
@@ -55,7 +74,7 @@ export default function CartPage(){
   <section className="inner-hero cart-hero"><p className="kicker">YOUR ADVENTURE PLAN</p><h1>YOUR CART.<br/><em>YOUR DAY.</em></h1><p>Add multiple experiences, choose the date and select a time that matches each activity's operating schedule.</p></section>
   <section className="cart-content">
    {items.length>0&&<div className="checkout-progress" aria-label="Checkout progress"><div className="checkout-progress-step is-active"><span>01</span><b>Adventure details</b></div><i/><div className="checkout-progress-step is-active"><span>02</span><b>Secure payment</b></div><i/><div className="checkout-progress-step"><span>03</span><b>Confirmation</b></div></div>}
-   {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<form id="cart-checkout-form" className="checkout-form" onSubmit={submit}>
+   {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<form id="cart-checkout-form" className="checkout-form" onSubmit={submit} noValidate>
     <div className="cart-layout">
      <div className="cart-main-column">
       <div className="cart-items">
