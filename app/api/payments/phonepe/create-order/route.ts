@@ -44,6 +44,7 @@ export async function POST(request: NextRequest) {
     const digits = phone.replace(/\D/g, '');
     const email = String(body.email || '').trim().slice(0, 254) || null;
     const extraNotes = String(body.notes || '').trim().slice(0, 1000);
+    const paymentMode = body.paymentMode === 'full' ? 'full' : 'advance';
     const items = body.items as CartItem[];
     if (fullName.length < 2 || digits.length < 10 || digits.length > 13) return NextResponse.json({ error: 'Enter a valid name and mobile number.' }, { status: 400 });
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest) {
     });
     const totalRupees = normalizedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const totalPaise = totalRupees * 100;
-    const amountPaise = Math.round(totalPaise * 0.10);
+    const amountPaise = paymentMode === 'full' ? totalPaise : Math.round(totalPaise * 0.10);
     if (!Number.isSafeInteger(totalPaise) || !Number.isSafeInteger(amountPaise) || amountPaise < 100) return NextResponse.json({ error: 'Invalid advance payment amount.' }, { status: 400 });
 
     const supabase = createSupabaseClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false, autoRefreshToken: false } });
@@ -132,8 +133,8 @@ export async function POST(request: NextRequest) {
     createdBookingIds = bookingRows.map((row) => row.id);
 
     const transactions = bookingRows.map((row) => ({
-      booking_id: row.id, amount: Math.round(Number(row.total_amount) * 10) / 100, method: 'phonepe', status: 'pending',
-      gateway: 'phonepe', gateway_order_id: merchantOrderId, notes: '10% booking advance · PhonePe Standard Checkout v2',
+      booking_id: row.id, amount: paymentMode === 'full' ? Number(row.total_amount) : Math.round(Number(row.total_amount) * 10) / 100, method: 'phonepe', status: 'pending',
+      gateway: 'phonepe', gateway_order_id: merchantOrderId, notes: (paymentMode === 'full' ? '100% full payment' : '10% booking advance') + ' · PhonePe Standard Checkout v2',
     }));
     const { error: transactionError } = await supabase.from('payment_transactions').insert(transactions);
     if (transactionError) {
@@ -148,7 +149,7 @@ export async function POST(request: NextRequest) {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'O-Bearer ' + token },
       body: JSON.stringify({
         merchantOrderId, amount: amountPaise, expireAfter: 900,
-        paymentFlow: { type: 'PG_CHECKOUT', message: '10% booking advance for Jumping.in', merchantUrls: { redirectUrl } },
+        paymentFlow: { type: 'PG_CHECKOUT', message: paymentMode === 'full' ? 'Full booking payment for Jumping.in' : '10% booking advance for Jumping.in', merchantUrls: { redirectUrl } },
         metaInfo: { udf1: customerId, udf2: 'Jumping.in website booking' },
         prefillUserLoginDetails: { phoneNumber: normalizedPhone.slice(-10) },
       }),
@@ -163,7 +164,7 @@ export async function POST(request: NextRequest) {
       console.error('PhonePe checkout creation failed', { status: payResponse.status, code: payData.code || null, message: payData.message || null });
       throw new Error('PhonePe could not create a secure checkout session. Please try again in a moment.');
     }
-    return NextResponse.json({ redirectUrl: checkoutUrl, orderId: merchantOrderId, totalAmount: totalRupees, advanceAmount: amountPaise / 100, balanceAmount: (totalPaise - amountPaise) / 100 });
+    return NextResponse.json({ redirectUrl: checkoutUrl, orderId: merchantOrderId, totalAmount: totalRupees, paidAmount: amountPaise / 100, paymentMode, balanceAmount: (totalPaise - amountPaise) / 100 });
   } catch (error) {
     if (createdBookingIds.length) {
       try {
