@@ -5,7 +5,7 @@ import JsonLd from '../../components/JsonLd';
 export const metadata: Metadata = {
   title: 'River Rafting in Rishikesh: 12 KM, 16 KM & 26 KM Routes',
   description: 'Plan river rafting in Rishikesh on the Ganga. Compare 12 km Brahmpuri, 16 km Shivpuri and 26 km Marine Drive routes, inclusions and booking details.',
-  alternates: { canonical: '/guides/river-rafting-in-rishikesh' },
+  alternates: { canonical: 'https://www.jumping.co.in/guides/river-rafting-in-rishikesh' },
 };
 
 const faqs = [
