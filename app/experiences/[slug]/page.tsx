@@ -11,7 +11,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
     'freestyle-bungee-jump':{title:'Freestyle Bungee Jumping in Rishikesh | Jumping.in',description:'Explore the 160-foot freestyle bungee jump in Shivpuri, Rishikesh, with drone video included.'},
   };
   const page=pages[slug];
-  return page?{...page,alternates:{canonical:'/experiences/'+slug}}:{title:'Bungee Jumping Experiences | Jumping.in'};
+  return page?{...page,alternates:{canonical:'https://www.jumping.co.in/experiences/'+slug}}:{title:'Bungee Jumping Experiences | Jumping.in'};
 }
 
 export default async function ExperiencePage({params}:{params:Promise<{slug:string}>}) {
