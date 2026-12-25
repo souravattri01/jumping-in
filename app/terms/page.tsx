@@ -1,5 +1,12 @@
 import Link from 'next/link';
 
+export const metadata = {
+  title: "Booking Terms, Cancellation & Refund Policy | Jumping.in",
+  description: "Review Jumping.in booking terms, cancellation rules, advance payment refunds and customer responsibilities before requesting an adventure booking.",
+  alternates: { canonical: "/terms" },
+};
+
+
 const sections = [
   { title: '1. About Jumping.in', body: ['Jumping.in is an online platform that helps customers discover and request bookings for adventure experiences in Rishikesh, currently including Bungee Jumping and River Rafting. The website provides activity information and facilitates booking enquiries and communication with the relevant activity operator.', 'Jumping.in is not the on-site operator of these activities. The activity is conducted by the relevant independent operator or operating partner. A booking request through Jumping.in does not, by itself, mean that Jumping.in conducts, controls or supervises the activity.'] },
   { title: '2. Role and responsibility of the activity operator', body: ['The relevant activity operator is responsible for the actual conduct and delivery of the activity. This includes on-site operations, staff and supervision, equipment, safety briefings, participant checks, operational procedures, applicable permissions and compliance with laws and regulations.', 'The operator makes activity-level decisions, including whether a participant is eligible and whether an activity can proceed, be paused, rescheduled or stopped due to weather, river conditions, equipment, safety or other operational circumstances.', 'Jumping.in may assist with communication and booking coordination but does not direct the operator’s on-site activities or replace the operator’s safety assessment. Nothing in these Terms removes any legal duty that may apply to Jumping.in itself.'] },
