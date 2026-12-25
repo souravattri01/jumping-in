@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const base = 'https://jumping.co.in';
+const base = 'https://www.jumping.co.in';
 
 // Only public, canonical pages intended to appear in Google Search belong here.
 const publicRoutes = [
