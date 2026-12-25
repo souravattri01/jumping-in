@@ -13,6 +13,8 @@ const publicRoutes = [
   '/experiences/rafting/16-km',
   '/experiences/rafting/26-km',
   '/experiences/bungee-rafting-combo',
+  '/guides/bungee-jumping-in-rishikesh',
+  '/guides/river-rafting-in-rishikesh',
   '/safety',
   '/terms',
 ];
