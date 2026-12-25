@@ -72,14 +72,14 @@ export default function CartPage(){
  }
  return <main className="cart-page">
   <header className="site-header"><Link href="/" className="wordmark"><Image src="/images/jumping-logo.webp" alt="Jumping.in" width={180} height={52} className="brand-logo"/></Link><nav><Link href="/#experiences">Experiences</Link><Link href="/experiences/rafting">Rafting</Link><Link href="/safety">Safety</Link></nav><Link href="/cart" className="header-cart-icon" aria-label="Open shopping cart" title="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></Link></header>
-  <section className="inner-hero cart-hero"><p className="kicker">YOUR ADVENTURE PLAN</p><h1>YOUR CART.<br/><em>YOUR DAY.</em></h1><p>Add multiple experiences, choose the date and select a time that matches each activity's operating schedule.</p></section>
+  <section className="inner-hero cart-hero"><p className="kicker">JUMPING.IN · BOOKING</p><h1>Complete your <em>booking.</em></h1><p>Choose your activity details, add guest information and secure your adventure.</p></section>
   <section className="cart-content">
    {items.length>0&&<div className="checkout-progress" aria-label="Checkout progress"><div className="checkout-progress-step is-active"><span>01</span><b>Adventure details</b></div><i/><div className="checkout-progress-step is-active"><span>02</span><b>Secure payment</b></div><i/><div className="checkout-progress-step"><span>03</span><b>Confirmation</b></div></div>}
    {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<form id="cart-checkout-form" className="checkout-form" onSubmit={submit} noValidate>
     <div className="cart-layout">
      <div className="cart-main-column">
       <div className="cart-items">
-       <div className="cart-section-heading"><div><p className="checkout-eyebrow">STEP 01 · YOUR SELECTION</p><h2>Selected experiences</h2></div><span>{items.length} {items.length===1?'experience':'experiences'}</span></div>
+       <div className="cart-section-heading"><div><p className="checkout-eyebrow">01 / YOUR ACTIVITIES</p><h2>Your selected experiences</h2><p className="checkout-section-hint">Review your activities and choose a date and time for each.</p></div><span>{items.length} {items.length===1?'experience':'experiences'}</span></div>
        {items.map((item,i)=><article className="cart-item" key={item.id}>
         <div className="cart-item-top"><div><h3>{item.name}</h3>{item.detail&&<p>{item.detail}</p>}<strong>{money(item.price)} <small>per person / package</small></strong></div><button type="button" className="cart-remove" onClick={()=>save(items.filter((_,j)=>j!==i))}>Remove</button></div>
         <div className="cart-item-controls">
@@ -92,7 +92,7 @@ export default function CartPage(){
        <Link className="cart-continue" href="/#experiences">＋ Add another experience</Link>
       </div>
       <section className="checkout-customer-section">
-       <div className="checkout-section-title"><span>02</span><div><h3>Guest information</h3><p>Who should we contact about this booking?</p></div></div>
+       <div className="checkout-section-title"><span>02</span><div><h3>Guest details</h3><p>Enter the contact details for your booking confirmation.</p></div></div>
        <div className="checkout-fields-grid">
         <label htmlFor="cart-name">Full name<input id="cart-name" required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your full name"/></label>
         <label htmlFor="cart-phone">Mobile number<input id="cart-phone" required type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91 98765 43210"/></label>
@@ -102,9 +102,9 @@ export default function CartPage(){
       </section>
      </div>
      <aside className="cart-checkout">
-      <div className="checkout-card-heading"><p className="checkout-eyebrow">STEP 03 · PAYMENT</p><span className="checkout-lock">SECURE CHECKOUT</span></div>
+      <div className="checkout-card-heading"><p className="checkout-eyebrow">BOOKING TOTAL</p><span className="checkout-lock">SECURE CHECKOUT</span></div>
       <h2>Booking summary</h2>
-      <p className="checkout-intro">Choose whether to pay a 10% booking advance or complete the full payment online.</p>
+      <p className="checkout-intro">Choose how much you’d like to pay now. The balance can be paid at the activity location.</p>
       <div className="checkout-total-row"><span>Total booking value</span><strong>{money(total)}</strong></div>
       <div className="checkout-payment-choice" role="group" aria-label="Choose payment amount">
        <button type="button" className={paymentMode==='advance'?'is-selected':''} aria-pressed={paymentMode==='advance'} onClick={()=>setPaymentMode('advance')}>
