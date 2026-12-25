@@ -12,7 +12,7 @@ const faqs = [
   { question: 'Which river is used for rafting in Rishikesh?', answer: 'The rafting experiences listed on Jumping.in take place on the Ganga in the Rishikesh area.' },
   { question: 'What rafting distances are available?', answer: 'Jumping.in lists 12 km, 16 km and 26 km routes, with starting points at Brahmpuri, Shivpuri and Marine Drive respectively. All listed routes finish at Neem Beach.' },
   { question: 'What is included in the rafting experience?', answer: 'The listed inclusions include rafting equipment, safety briefing and guide support. Certain packages also describe drone and DSLR video coverage and guest facilities. Confirm current inclusions with the booking team.' },
-  { question: 'Can rafting be affected by weather or river conditions?', answer: 'Yes. Rafting depends on river conditions, weather, participant suitability and the operating team's safety decision.' },
+  { question: 'Can rafting be affected by weather or river conditions?', answer: 'Yes. Rafting depends on river conditions, weather, participant suitability and the operating team’s safety decision.' },
   { question: 'How do I book river rafting in Rishikesh?', answer: 'Choose a route, send your preferred date and participant details through the booking enquiry, and wait for the team to confirm availability and final terms.' },
 ];
 
