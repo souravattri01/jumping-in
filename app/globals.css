@@ -2047,3 +2047,78 @@ body{background:#fff;color:#17191c}
  .cart-page .cart-checkout{padding:16px 14px!important}
  .cart-page .checkout-customer-section .checkout-fields-grid label{font-size:10px!important}
 }
+
+
+/* Checkout containment fix: keep both columns and every nested card inside the checkout frame. */
+.cart-page .cart-content,
+.cart-page .checkout-form,
+.cart-page .cart-layout,
+.cart-page .cart-main-column,
+.cart-page .cart-items,
+.cart-page .checkout-customer-section,
+.cart-page .cart-checkout {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.cart-page .cart-content {
+  width: 100%;
+  max-width: 1000px !important;
+  margin-inline: auto !important;
+  padding-inline: 16px !important;
+}
+.cart-page .cart-layout {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, .95fr) !important;
+  gap: 14px !important;
+  align-items: start;
+}
+.cart-page .cart-main-column { width: 100%; }
+.cart-page .cart-items,
+.cart-page .checkout-customer-section,
+.cart-page .cart-checkout {
+  width: 100%;
+}
+.cart-page .cart-item-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.cart-page .cart-item-controls label,
+.cart-page .checkout-customer-section .checkout-fields-grid label {
+  min-width: 0;
+}
+.cart-page .cart-item-controls input,
+.cart-page .cart-item-controls select,
+.cart-page .checkout-customer-section .checkout-fields-grid input,
+.cart-page .checkout-customer-section .checkout-fields-grid textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.cart-page .cart-checkout {
+  position: sticky;
+  top: 92px;
+  overflow-wrap: anywhere;
+}
+.cart-page .checkout-payment-choice > button {
+  width: 100%;
+  min-width: 0;
+}
+.cart-page .checkout-choice-copy { min-width: 0; }
+.cart-page .checkout-methods > div { min-width: 0; }
+.cart-page .checkout-methods b,
+.cart-page .checkout-methods i { white-space: normal; }
+.cart-page .checkout-pay-button { max-width: 100%; }
+@media (max-width: 800px) {
+  .cart-page .cart-content { max-width: 680px !important; padding-inline: 14px !important; }
+  .cart-page .cart-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .cart-page .cart-checkout { position: static; }
+}
+@media (max-width: 560px) {
+  .cart-page .cart-item-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .cart-page .checkout-payment-choice > button {
+    grid-template-columns: 16px minmax(0, 1fr) auto !important;
+  }
+  .cart-page .checkout-payment-choice > button > strong { font-size: 12px !important; }
+}
