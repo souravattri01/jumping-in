@@ -2140,3 +2140,34 @@ body{background:#fff;color:#17191c}
  .premium-rafting-card-bottom{align-items:center;flex-wrap:wrap}
  .premium-rafting-card-bottom .product-card-actions{width:100%;justify-content:flex-start}
 }
+
+
+/* High-contrast booking CTA on experience and rafting cards */
+.product-card-actions .product-card-book-button{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  min-height:42px!important;
+  padding:11px 18px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  border:1px solid #17191c!important;
+  border-radius:999px!important;
+  background:#17191c!important;
+  color:#ffffff!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.06em!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.14)!important;
+}
+.product-card-actions .product-card-book-button:hover{
+  background:#343a40!important;
+  border-color:#343a40!important;
+  color:#fff!important;
+}
+@media(max-width:760px){
+ .product-card-actions .product-card-book-button{min-height:40px!important;padding:10px 14px!important}
+}
