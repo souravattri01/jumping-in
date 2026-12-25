@@ -3,7 +3,7 @@ import Image from 'next/image';
 export const metadata = {
   title: "Bungee Jumping & River Rafting Safety Information | Jumping.in",
   description: "Read important eligibility, equipment, briefing and operating-condition guidance before enquiring about bungee jumping or river rafting in Shivpuri, Rishikesh.",
-  alternates: { canonical: "/safety" },
+  alternates: { canonical: 'https://www.jumping.co.in/safety' },
 };
 
 import Link from 'next/link';
