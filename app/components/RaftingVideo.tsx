@@ -48,7 +48,17 @@ export default function RaftingVideo() {
         aria-label={muted ? 'Turn video sound on' : 'Turn video sound off'}
         title={muted ? 'Sound off — click to turn on' : 'Sound on — click to mute'}
       >
-        <span className="rafting-video-sound-glyph" aria-hidden="true">{muted ? '◖×' : '◖))'}</span>
+        {muted ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="m16 9 5 6m0-6-5 6" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+          </svg>
+        )}
       </button>
     </>
   );
