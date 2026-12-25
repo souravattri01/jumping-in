@@ -2171,3 +2171,26 @@ body{background:#fff;color:#17191c}
 @media(max-width:760px){
  .product-card-actions .product-card-book-button{min-height:40px!important;padding:10px 14px!important}
 }
+
+/* Accessibility fix: keep booking CTA text readable on every experience card */
+.experience-section .experience-card .feature-bottom .product-card-actions a.product-card-book-button,
+.premium-rafting-section .premium-rafting-card .product-card-actions a.product-card-book-button {
+  background-color: #17191c !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #17191c !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+  font-weight: 800 !important;
+}
+.experience-section .experience-card .feature-bottom .product-card-actions a.product-card-book-button:hover,
+.premium-rafting-section .premium-rafting-card .product-card-actions a.product-card-book-button:hover {
+  background-color: #343a40 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #343a40 !important;
+}
