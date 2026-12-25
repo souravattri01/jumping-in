@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import JsonLd from './components/JsonLd';
 
-const siteUrl = 'https://jumping.co.in';
+const siteUrl = 'https://www.jumping.co.in';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -41,10 +41,10 @@ export default function RootLayout({
         <JsonLd data={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          '@id': 'https://jumping.co.in/#organization',
+          '@id': 'https://www.jumping.co.in/#organization',
           name: 'Jumping.in',
           url: siteUrl,
-          logo: 'https://jumping.co.in/images/jumping-logo.webp',
+          logo: 'https://www.jumping.co.in/images/jumping-logo.webp',
           email: 'indiajumping.in@gmail.com',
           telephone: '+917889587969',
           description: 'Adventure activity booking and enquiry platform for bungee jumping and river rafting experiences in Shivpuri, Rishikesh, Uttarakhand, India.',
@@ -53,10 +53,10 @@ export default function RootLayout({
         <JsonLd data={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          '@id': 'https://jumping.co.in/#website',
+          '@id': 'https://www.jumping.co.in/#website',
           name: 'Jumping.in',
           url: siteUrl,
-          publisher: { '@id': 'https://jumping.co.in/#organization' },
+          publisher: { '@id': 'https://www.jumping.co.in/#organization' },
           inLanguage: 'en-IN',
         }} />
         {children}
