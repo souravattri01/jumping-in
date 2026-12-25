@@ -5,7 +5,7 @@ import JsonLd from '../../components/JsonLd';
 export const metadata: Metadata = {
   title: 'Bungee Jumping in Rishikesh: Heights, Prices & Booking Guide',
   description: 'Planning bungee jumping in Rishikesh? Compare Jumping.in experiences in Shivpuri, understand package inclusions, eligibility checks and how to send a booking enquiry.',
-  alternates: { canonical: '/guides/bungee-jumping-in-rishikesh' },
+  alternates: { canonical: 'https://www.jumping.co.in/guides/bungee-jumping-in-rishikesh' },
 };
 
 const faqs = [
