@@ -1822,6 +1822,3 @@ body{background:#fff;color:#17191c}
   }
 }
 
-
-/* Ensure the rafting audio state is visible even when inline SVG rendering is suppressed. */
-.rafting-video-sound-glyph{display:block;color:#fff;font:700 19px/1 Arial,sans-serif;letter-spacing:-3px;white-space:nowrap;transform:translateX(-1px)}
