@@ -4,7 +4,7 @@ import ExperienceChooser from './components/ExperienceChooser';
 import ReelGallery from './components/ReelGallery';
 import RaftingVideo from './components/RaftingVideo';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = { alternates: { canonical: 'https://www.jumping.co.in/' } };
 
 const experiences = [
   { number:'01', name:'India’s Highest Bungee Jump', price:'₹5,499', actualPrice:'₹6,500', discount:'15%', note:'Video included', image:'/images/IMG_6448%20(1).PNG', tag:'THE BIG LEAP · 230 METRES', href:'/experiences/230-metre-bungee-jump', copy:'Take on a 230-metre leap in Shivpuri, Rishikesh.' },
