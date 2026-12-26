@@ -2194,3 +2194,16 @@ body{background:#fff;color:#17191c}
   -webkit-text-fill-color: #ffffff !important;
   border-color: #343a40 !important;
 }
+
+
+/* Adventure operator trust strip */
+.operator-partners{width:min(1160px,calc(100% - 48px));margin:34px auto 54px;padding:34px 38px 30px;border:1px solid #e8e9eb;border-radius:22px;background:linear-gradient(135deg,#fbfbfa 0%,#f4f5f5 100%);display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);gap:34px;align-items:center}
+.operator-partners-heading .eyebrow{display:block;margin-bottom:12px}
+.operator-partners-heading h2{margin:0;color:#17191c;font-size:clamp(25px,3vw,38px);line-height:1.05;letter-spacing:-.045em}
+.operator-partners-heading p{max-width:330px;margin:12px 0 0;color:#68717a;font-size:13px;line-height:1.65}
+.operator-partners-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:18px}
+.operator-partner{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.operator-partner-logo{width:100%;min-height:142px;display:flex;align-items:center;justify-content:center;padding:14px 18px;border:1px solid #e6e8e9;border-radius:15px;background:#fff}
+.operator-partner-logo img{display:block;width:100%;max-width:280px;height:112px;object-fit:contain}
+.operator-partner>span{color:#59636d;font-size:9px;font-weight:800;letter-spacing:.12em;line-height:1.4}
+@media(max-width:760px){.operator-partners{width:calc(100% - 28px);margin:22px auto 38px;padding:24px 16px 20px;grid-template-columns:1fr;gap:20px;border-radius:17px}.operator-partners-heading{text-align:center}.operator-partners-heading p{margin:9px auto 0;font-size:12px}.operator-partners-logos{gap:10px}.operator-partner-logo{min-height:104px;padding:10px 8px;border-radius:12px}.operator-partner-logo img{height:76px}.operator-partner>span{font-size:8px;letter-spacing:.08em}}

@@ -25,6 +25,27 @@ function Header(){return <header className="site-header"><Wordmark/><nav aria-la
 function Footer(){return <footer className="site-footer"><div className="footer-top"><div><Wordmark/><p>Find your edge. Make the moment yours.</p></div><div><span className="footer-label">EXPLORE</span><Link href="/experiences/230-metre-bungee-jump">India’s Highest Bungee Jump</Link><Link href="/experiences/55-metre-bungee-jump">Bungee Jumping in Rishikesh</Link><Link href="/guides/bungee-jumping-in-rishikesh">Bungee jumping in Rishikesh guide</Link><Link href="/guides/river-rafting-in-rishikesh">River rafting in Rishikesh guide</Link><Link href="/safety">Safety information</Link><Link href="/book">Booking request</Link><Link href="/terms">Terms &amp; Conditions</Link></div><div><span className="footer-label">GET IN TOUCH</span><a href="tel:+917889587969">+91 78895 87969</a><a href="mailto:indiajumping.in@gmail.com">indiajumping.in@gmail.com</a><a href="https://wa.me/917889587969" target="_blank" rel="noreferrer">WhatsApp </a><span>Shivpuri, Rishikesh, Uttarakhand</span></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} JUMPING.IN</span><span>BOOKING SUBJECT TO OPERATOR CONFIRMATION</span><span>RISHIKESH · INDIA</span></div></footer>}
 export default function Home(){return <main className="home-page"><Header/>
 <section className="home-hero"><Image src="/images/Rishikesh%20Golden%20Hour%20with%20Bungee%20Tower.png" alt="Illustrative golden-hour scenic visualization of Rishikesh with the Ganga, temples and a bungee tower. The tower and exact location shown are not an existing site." fill priority sizes="100vw" className="home-hero-image"/><div className="hero-shade"/><div className="hero-copy"><span className="eyebrow">RISHIKESH · UTTARAKHAND</span><h1>Bungee Jumping<br/><em>in Rishikesh.</em></h1><p>Compare bungee jumping experiences, river rafting routes and adventure combos in Rishikesh. Explore packages and plan your trip with Jumping.in.</p><ExperienceChooser/></div><span className="hero-disclaimer">SCENIC VISUALIZATION · ILLUSTRATIVE IMAGE</span></section>
+<section className="operator-partners" aria-labelledby="operator-partners-title">
+  <div className="operator-partners-heading">
+    <span className="eyebrow">THE PEOPLE BEHIND THE ADVENTURE</span>
+    <h2 id="operator-partners-title">Our operating partners.</h2>
+    <p>Meet the adventure operators behind the experiences featured on Jumping.in.</p>
+  </div>
+  <div className="operator-partners-logos">
+    <div className="operator-partner">
+      <div className="operator-partner-logo operator-partner-logo-drone">
+        <Image src="/images/DRONE%20CRAFT%20LOGO%20PNGGG.png" alt="Drone Craft logo" width={360} height={160} />
+      </div>
+      <span>RAFTING &amp; CINEMATIC EXPERIENCES</span>
+    </div>
+    <div className="operator-partner">
+      <div className="operator-partner-logo operator-partner-logo-thrill">
+        <Image src="/images/Thrill%20Factory%20Logo.png" alt="The Shivpuri Thrill Factory logo" width={360} height={160} />
+      </div>
+      <span>ADVENTURE EXPERIENCES · SHIVPURI</span>
+    </div>
+  </div>
+</section>
 <section className="product-categories" aria-label="Shop adventure categories">
   <div className="product-categories-heading"><span className="eyebrow">EXPLORE BY CATEGORY</span><p>Choose your kind of adventure</p></div>
   <div className="product-category-grid">
