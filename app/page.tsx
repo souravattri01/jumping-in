@@ -25,27 +25,7 @@ function Header(){return <header className="site-header"><Wordmark/><nav aria-la
 function Footer(){return <footer className="site-footer"><div className="footer-top"><div><Wordmark/><p>Find your edge. Make the moment yours.</p></div><div><span className="footer-label">EXPLORE</span><Link href="/experiences/230-metre-bungee-jump">India’s Highest Bungee Jump</Link><Link href="/experiences/55-metre-bungee-jump">Bungee Jumping in Rishikesh</Link><Link href="/guides/bungee-jumping-in-rishikesh">Bungee jumping in Rishikesh guide</Link><Link href="/guides/river-rafting-in-rishikesh">River rafting in Rishikesh guide</Link><Link href="/safety">Safety information</Link><Link href="/book">Booking request</Link><Link href="/terms">Terms &amp; Conditions</Link></div><div><span className="footer-label">GET IN TOUCH</span><a href="tel:+917889587969">+91 78895 87969</a><a href="mailto:indiajumping.in@gmail.com">indiajumping.in@gmail.com</a><a href="https://wa.me/917889587969" target="_blank" rel="noreferrer">WhatsApp </a><span>Shivpuri, Rishikesh, Uttarakhand</span></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} JUMPING.IN</span><span>BOOKING SUBJECT TO OPERATOR CONFIRMATION</span><span>RISHIKESH · INDIA</span></div></footer>}
 export default function Home(){return <main className="home-page"><Header/>
 <section className="home-hero"><Image src="/images/Rishikesh%20Golden%20Hour%20with%20Bungee%20Tower.png" alt="Illustrative golden-hour scenic visualization of Rishikesh with the Ganga, temples and a bungee tower. The tower and exact location shown are not an existing site." fill priority sizes="100vw" className="home-hero-image"/><div className="hero-shade"/><div className="hero-copy"><span className="eyebrow">RISHIKESH · UTTARAKHAND</span><h1>Bungee Jumping<br/><em>in Rishikesh.</em></h1><p>Compare bungee jumping experiences, river rafting routes and adventure combos in Rishikesh. Explore packages and plan your trip with Jumping.in.</p><ExperienceChooser/></div><span className="hero-disclaimer">SCENIC VISUALIZATION · ILLUSTRATIVE IMAGE</span></section>
-<section className="operator-partners" aria-labelledby="operator-partners-title">
-  <div className="operator-partners-heading">
-    <span className="eyebrow">THE PEOPLE BEHIND THE ADVENTURE</span>
-    <h2 id="operator-partners-title">Our operating partners.</h2>
-    <p>Meet the adventure operators behind the experiences featured on Jumping.in.</p>
-  </div>
-  <div className="operator-partners-logos">
-    <div className="operator-partner">
-      <div className="operator-partner-logo operator-partner-logo-drone">
-        <Image src="/images/DRONE%20CRAFT%20LOGO%20PNGGG.png" alt="Drone Craft logo" width={360} height={160} />
-      </div>
-      <span>RAFTING &amp; CINEMATIC EXPERIENCES</span>
-    </div>
-    <div className="operator-partner">
-      <div className="operator-partner-logo operator-partner-logo-thrill">
-        <Image src="/images/Thrill%20Factory%20Logo.png" alt="The Shivpuri Thrill Factory logo" width={360} height={160} />
-      </div>
-      <span>ADVENTURE EXPERIENCES · SHIVPURI</span>
-    </div>
-  </div>
-</section>
+
 <section className="product-categories" aria-label="Shop adventure categories">
   <div className="product-categories-heading"><span className="eyebrow">EXPLORE BY CATEGORY</span><p>Choose your kind of adventure</p></div>
   <div className="product-category-grid">
@@ -106,4 +86,25 @@ export default function Home(){return <main className="home-page"><Header/>
 <section className="journey-section briefing-section" id="journey"><div className="briefing-heading"><div><span className="eyebrow"><i className="briefing-diamond"/> THE JUMPING.IN EXPERIENCE</span><h2>Big leaps.<br/><em>Clear guidance.</em></h2></div><p>Everything you need to know before choosing your experience and planning your jump.</p></div><div className="briefing-grid">{[['01','TWO WAYS TO JUMP','Choose the experience that feels right: India’s Highest Bungee Jump or Bungee Jumping in Rishikesh.','','230M / 55M'],['02','VIDEO TO REMEMBER','A jump video is included with the 230-metre experience. Bungee Jumping in Rishikesh includes a free DSLR video and a water-splash option.','▣','VIDEO INCLUDED'],['03','BOOKING SUPPORT','Tell our team your preferred date. They will confirm availability and share the booking details.','','TEAM ASSISTED'],['04','RISHIKESH, INDIA','Your bungee experience is in Shivpuri, Rishikesh, Uttarakhand.','','SHIVPURI']].map(x=><article className="briefing-card" key={x[0]}><div className="briefing-card-top"><span className="briefing-index">{x[0]}</span><span className="briefing-meta">{x[4]}</span></div><span className="briefing-icon" aria-hidden="true">{x[3]}</span><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div></section>
 <section className="safety-band" id="safety"><div className="safety-image"><Image src="/images/IMG_6448%20(1).PNG" alt="Bungee jumping experience in Rishikesh" fill sizes="(max-width: 760px) 100vw, 50vw" /></div><div className="safety-copy"><span className="eyebrow">GOOD TO KNOW</span><h2>Adventure with<br/><em>clear guidance.</em></h2><p>Participant eligibility, equipment procedures and permission to jump are determined by the on-site operating team. Read the guidance before requesting your booking.</p><Link className="text-link" href="/safety">Read safety information </Link></div></section>
 <section className="faq-section" id="faq"><div className="section-heading"><div><span className="eyebrow">NEED TO KNOW MORE?</span><h2>Frequently asked<br/>questions.</h2></div><p>Need more help? Our booking team is one message away.</p></div><div className="faq-items">{faqs.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></section>
-<section className="closing-band"><span className="eyebrow">YOUR NEXT STORY STARTS HERE</span><h2>Ready when<br/>you <em>are.</em></h2><Link className="primary-button" href="/book">Reserve your jump <span></span></Link></section><a className="floating-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20know%20more%20about%20your%20adventure%20experiences." target="_blank" rel="noopener noreferrer" aria-label="Chat with Jumping.in on WhatsApp" title="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.03 3.2A12.55 12.55 0 0 0 5.25 22.2L3.5 28.6l6.55-1.72A12.58 12.58 0 1 0 16.03 3.2Zm0 22.9c-1.9 0-3.76-.5-5.4-1.46l-.39-.23-3.89 1.02 1.04-3.79-.25-.4a10.34 10.34 0 1 1 8.89 4.86Zm5.68-7.75c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.49-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/></svg></a><Footer/></main>}
+<section className="closing-band"><span className="eyebrow">YOUR NEXT STORY STARTS HERE</span><h2>Ready when<br/>you <em>are.</em></h2><Link className="primary-button" href="/book">Reserve your jump <span></span></Link></section><section className="operator-partners" aria-labelledby="operator-partners-title">
+  <div className="operator-partners-heading">
+    <span className="eyebrow">THE PEOPLE BEHIND THE ADVENTURE</span>
+    <h2 id="operator-partners-title">Our operating partners.</h2>
+    <p>Meet the adventure operators behind the experiences featured on Jumping.in.</p>
+  </div>
+  <div className="operator-partners-logos">
+    <div className="operator-partner">
+      <div className="operator-partner-logo operator-partner-logo-drone">
+        <Image src="/images/DRONE%20CRAFT%20LOGO%20PNGGG.png" alt="Drone Craft logo" width={360} height={160} />
+      </div>
+      <span>RAFTING &amp; CINEMATIC EXPERIENCES</span>
+    </div>
+    <div className="operator-partner">
+      <div className="operator-partner-logo operator-partner-logo-thrill">
+        <Image src="/images/Thrill%20Factory%20Logo.png" alt="The Shivpuri Thrill Factory logo" width={360} height={160} />
+      </div>
+      <span>ADVENTURE EXPERIENCES · SHIVPURI</span>
+    </div>
+  </div>
+</section>
+<a className="floating-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20know%20more%20about%20your%20adventure%20experiences." target="_blank" rel="noopener noreferrer" aria-label="Chat with Jumping.in on WhatsApp" title="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.03 3.2A12.55 12.55 0 0 0 5.25 22.2L3.5 28.6l6.55-1.72A12.58 12.58 0 1 0 16.03 3.2Zm0 22.9c-1.9 0-3.76-.5-5.4-1.46l-.39-.23-3.89 1.02 1.04-3.79-.25-.4a10.34 10.34 0 1 1 8.89 4.86Zm5.68-7.75c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.49-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/></svg></a><Footer/></main>}
