@@ -75,7 +75,7 @@ export default function CartPage(){
   <section className="inner-hero cart-hero"><p className="kicker">JUMPING.IN · BOOKING</p><h1>Complete your <em>booking.</em></h1><p>Choose your activity details, add guest information and secure your adventure.</p></section>
   <section className="cart-content">
    {items.length>0&&<div className="checkout-progress" aria-label="Checkout progress"><div className="checkout-progress-step is-active"><span>01</span><b>Adventure details</b></div><i/><div className="checkout-progress-step is-active"><span>02</span><b>Secure payment</b></div><i/><div className="checkout-progress-step"><span>03</span><b>Confirmation</b></div></div>}
-   {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences ↗</Link></div>:<form id="cart-checkout-form" className="checkout-form" onSubmit={submit} noValidate>
+   {items.length===0?<div className="cart-empty"><h2>Your cart is waiting for an adventure.</h2><p>Explore bungee jumps and rafting routes to add your experiences.</p><Link className="primary-button" href="/#experiences">Explore experiences </Link></div>:<form id="cart-checkout-form" className="checkout-form" onSubmit={submit} noValidate>
     <div className="cart-layout">
      <div className="cart-main-column">
       <div className="cart-items">
@@ -121,9 +121,9 @@ export default function CartPage(){
       <div className="checkout-methods"><span>PAYMENT SECURED BY</span><div><b>PhonePe</b><i>UPI</i><i>Credit / Debit cards</i><i>Net banking</i></div></div>
       <div className="checkout-assurance"><span>✓</span><p>You'll be redirected to PhonePe's secure payment page. Your booking is confirmed after payment verification and availability checks.</p></div>
       {checkoutError&&<p className="cart-checkout-error" role="alert">{checkoutError}</p>}
-      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(amountToPay)+(paymentMode==='full'?' in full':' advance') } <span aria-hidden="true">↗</span></button>
+      <button className="product-book-cta checkout-pay-button" type="submit" disabled={submitting}>{submitting?'Connecting to PhonePe…':'Pay '+money(amountToPay)+(paymentMode==='full'?' in full':' advance') } <span aria-hidden="true"></span></button>
       <p className="booking-secure-note">By continuing, you agree to the booking and cancellation terms.</p>
-      <a className="checkout-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Need help? Chat with our team on WhatsApp ↗</a>
+      <a className="checkout-whatsapp" href="https://wa.me/917889587969?text=Hello%20Jumping.in%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noreferrer">Need help? Chat with our team on WhatsApp </a>
      </aside>
     </div>
    </form>}
