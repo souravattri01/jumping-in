@@ -29,11 +29,11 @@ export default function RaftingVideo() {
       <video
         ref={videoRef}
         className="premium-rafting-video"
-        autoPlay
+        controls
         muted={muted}
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         poster="/images/16%20km.png"
         aria-label="Vertical video of premium river rafting on the Ganga in Rishikesh"
       >

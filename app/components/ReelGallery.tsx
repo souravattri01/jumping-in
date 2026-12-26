@@ -19,25 +19,13 @@ export default function ReelGallery() {
     const section = sectionRef.current;
     if (!section) return;
     const observer = new IntersectionObserver(entries => {
-      const visible = entries[0]?.isIntersecting;
-      if (visible) {
-        refs.current.forEach((video, index) => {
-          if (!video) return;
-          video.muted = true;
-          void video.play().then(() => {
-            setPlaying(current => current.includes(index) ? current : [...current, index]);
-          }).catch(() => {
-            setPlaying(current => current.filter(item => item !== index));
-          });
-        });
-        setSoundOn(null);
-      } else {
+      if (!entries[0]?.isIntersecting) {
         refs.current.forEach(video => video?.pause());
-        setPlaying([]);
         refs.current.forEach(video => { if (video) video.muted = true; });
+        setPlaying([]);
         setSoundOn(null);
       }
-    }, { threshold: 0.18 });
+    }, { threshold: 0.05 });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
@@ -86,7 +74,7 @@ export default function ReelGallery() {
                 playsInline
                 muted
                 loop
-                preload="metadata"
+                preload="none"
                 onPlay={() => setPlaying(current => current.includes(index) ? current : [...current, index])}
                 onPause={() => setPlaying(current => current.filter(item => item !== index))}
               />
